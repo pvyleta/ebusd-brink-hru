@@ -129,6 +129,16 @@ brink_wtw_commands_list: list[EbusMessage] = [
     
     # This one does not reset after one minute, at least in my Sky300 with latest SW; this is the message sent by Brink AirControl wall panel
     EbusMessage('FanModeAlternative', 'parameterDescriptionFanMode', 0x40cb, 0x0101, 'w', [Field('', 'UIR', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel')], 'Alternative'),
+
+    # Releases the fixed mode set by FanModeAlternative (first byte after the ID 0x01 is an 'enable' flag: 01 = fixed mode, 00 = release with mode 0xffff).
+    # Sniffed from Brink Air Control 510498 and verified on Renovent Excellent 400 (Air Control disconnected): after the release the unit follows its own control again.
+    EbusMessage('FanModeAlternativeRelease', 'parameterDescriptionFanMode', 0x40cb, 0x0100, 'w', [Field('', 'UIR', 1, 1.0, '0xffff=Release', '', 'Releases the fixed mode set by FanModeAlternative')], 'AlternativeRelease'),
+
+    # WTWControlDemandStatus with sub-ID 0x02: requested air flow in m3/h. This is what Air Control 510498 sends every ~30 s in CO2 control mode.
+    # Verified on Renovent Excellent 400: the unit runs at the requested flow (minimum 50 m3/h, lower values are raised to 50); the demand times out
+    # when it is not repeated, so it must be re-sent periodically (we use 30 s). The byte after 0x02 was always 00 from Air Control, so it is part of the ID here.
+    # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
+    EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
     
     # The following message simply does not work. The last IGN bytes clearly can be zeroes only sometimes, in general they need to be filed with some value that I was not able to decode the meaning.
     # EbusMessage('FanMode', 'parameterDescriptionFanMode',0x40a3, 0x01, 'w', [Field('', 'UCH', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', ''), Field('', 'IGN:2', 2, 1.0, '', '')]),
@@ -142,7 +152,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
 
     # # WTWCommandControlMode_HandleResponse sends 0x03 - can we figure out the meaning?
     # w,,WTWControlMode,WTWControlMode,,,40A2,,,,UCH,,,
-    # w,,WTWControlDemandStatus,WTWControlDemandStatus,,,40A3,,,,HEX:4,,,
+    # w,,WTWControlDemandStatus,WTWControlDemandStatus,,,40A3,,,,HEX:4,,,   -> sub-ID 0x02 decoded as FlowDemand above
     
     BrinkConfigEbusMessage('FilterNotificationFlow', 'parameterSetDescriptionFilterMaximumFlow',0x1c, 'r', False, 1000, '', 'm³'),
     BrinkConfigEbusMessage('TotalFilterDays', 'parameterDescriptionFiltersUsedInDays', 0x22, 'r', False, 1.0, '', 'Days'),
@@ -165,4 +175,12 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # - ParameterEBusGroupNumber = "405001D0";
     # - ParameterEBusSlaveNumber = "405001D1";
     # - ParameterHeartBeatTimeout = "405001D2";
+]
+
+# Zone valve (ValveT01, slave 0x09 on the bus with Excellent 400). Sniffed from Brink Air Control 510498, verified with Air Control disconnected
+# (commands sent from master address 0x31). One data byte selects the position; the valve answers with 7 bytes 00 SS 01 00 PP xx yy, where
+# SS = 03 moving / 04 stopped and PP = 00 both zones (middle) / 01 zone 1 / 02 zone 2. Travel takes ~45 s end to end, ~25 s to the middle.
+# Air Control repeats the command periodically; sending it once is enough to move the valve, re-sending it also reads the current state.
+brink_valve_commands_list: list[EbusMessage] = [
+    EbusMessage('ZoneValve', 'ZoneValve', 0x40a1, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Both;1=Zone1;2=Zone2', '', 'Zone1 = living zone; Zone2 = sleeping (quiet) zone')]),
 ]
