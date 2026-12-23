@@ -10,7 +10,7 @@ from model import Sensor, INT16, UINT16, DeviceModel, VersionRange, VersionBase
 from parameter import Parameter
 from known_devices import known_devices
 from sw_version import sw_version_to_friendly_str
-from ebus_message import multiplier_to_divider, brink_wtw_commands_list
+from ebus_message import multiplier_to_divider, brink_wtw_commands_list, brink_valve_commands_list
 from parse_xaml import get_name
 from comments_translations import translations
 
@@ -215,6 +215,9 @@ def write_unknown_address_devices(device_models: dict[str, DeviceModel], languag
                             # Other than these messages are not meaningful for a valve
                             continue
                         file_str += msg.dump(language)
+                    if device_name == 'ValveT01':
+                        for msg in brink_valve_commands_list:
+                            file_str += msg.dump(language)
                     for version_range, sensors in device_model.sensors.items():
                         if version_range.contains(subversion):
                             file_str += translations[language]['COMMENT_CURRENT_STATE']
