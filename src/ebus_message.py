@@ -132,11 +132,13 @@ brink_wtw_commands_list: list[EbusMessage] = [
 
     # Releases the fixed mode set by FanModeAlternative (first byte after the ID 0x01 is an 'enable' flag: 01 = fixed mode, 00 = release with mode 0xffff).
     # Sniffed from Brink Air Control 510498 and verified on Renovent Excellent 400 (Air Control disconnected): after the release the unit follows its own control again.
-    EbusMessage('FanModeAlternativeRelease', 'parameterDescriptionFanMode', 0x40cb, 0x0100, 'w', [Field('', 'UIR', 1, 1.0, '0xffff=Release', '', 'Releases the fixed mode set by FanModeAlternative')], 'AlternativeRelease'),
+    # The mode 0xffff is part of the ID, because ebusd reserves 0xffff as the 'no value' replacement of UIR and refuses to load a file that lists it as a value.
+    EbusMessage('FanModeAlternativeRelease', 'parameterDescriptionFanMode', 0x40cb, 0x0100ffff, 'w', [], 'AlternativeRelease'),
 
     # WTWControlDemandStatus with sub-ID 0x02: requested air flow in m3/h. This is what Air Control 510498 sends every ~30 s in CO2 control mode.
     # Verified on Renovent Excellent 400: the unit runs at the requested flow (minimum 50 m3/h, lower values are raised to 50); the demand times out
-    # when it is not repeated, so it must be re-sent periodically (we use 30 s). The byte after 0x02 was always 00 from Air Control, so it is part of the ID here.
+    # when it is not repeated, so it must be re-sent periodically (we use 30 s). The byte after 0x02 varies in the frames from Air Control (meaning unknown);
+    # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
     

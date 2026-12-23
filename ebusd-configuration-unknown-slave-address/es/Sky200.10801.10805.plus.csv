@@ -22,7 +22,7 @@ w,,RestablecerNotificaciones,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x00
 r,,HistorialDeErrores,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ModoDeVentilador,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
 w,,ModoDeVentiladorAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
-w,,ModoDeVentiladorAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100,,,UIR,0xffff=Release,,Releases the fixed mode set by FanModeAlternative
+w,,ModoDeVentiladorAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
 r,,FlujoMáximoDeFiltro,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
 r,,UsoDelFiltroDías,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
