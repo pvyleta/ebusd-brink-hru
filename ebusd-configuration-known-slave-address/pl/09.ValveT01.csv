@@ -1,0 +1,80 @@
+# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+## Ta konfiguracja ebus może działać dla Ubbink, VisionAIR, serii WOLF CWL, Viessmann oraz niektórych innych systemów, które są po prostu przemarkowane urządzeniami Brink
+## źródła:
+## - Oryginalny pomysł i niektóre dzielniki: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
+## - Narzędzie serwisowe Brink (zdekompilowane przez Jetbrains DotPeak): https://www.brinkclimatesystems.nl/tools/software-brink-service-tool-en
+## - Karta katalogowa Renovent 150: https://manuals.plus/brink/renovent-sky-150-plus-mechanical-ventilation-with-heat-recovery-manual
+## - Karta katalogowa modułu Modbus: https://www.brinkclimatesystems.nl/documenten/modbus-uwa2-b-uwa2-e-installation-regulations-614882.pdf
+## Nazwy wiadomości bazują na oficjalnych tłumaczeniach Narzędzia serwisowego Brink z usuniętymi spacjami i znakami specjalnymi.
+## Komentarz wiadomości to nazwa parametru używana wewnętrznie w kodzie (aby pomóc, jeśli samo tłumaczenie jest mylące)
+## 
+## Aby uzyskać pliki konfiguracyjne ebusd dla całego portfolio Brink, przejdź do https://github.com/pvyleta/ebusd-brink-hru
+
+*r,ValveT01,,,,09,
+*w,ValveT01,,,,09,
+
+## WSPÓLNE KOMENDY HRU ## (WTWCommands.cs - Niektóre z nich mogą nie być odpowiednie dla tego urządzenia, używaj z ostrożnością)
+w,,PrzywracanieUstawienFabrycznych,FactoryReset,,,40ff,466163746f72795265736574
+w,,ResetujPowiadomienia,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
+r,,HistoriaBledow,RequestErrorList,,,4090,,,,HEX:18,,,
+w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
+r,,ZoneValveStatus,ZoneValveStatus,,,40a1,,,,IGN:1,,,,state,,UCH,3=Moving;4=InPosition,,,,,IGN:2,,,,zone,,UCH,0=Both;1=Zone1;2=Zone2,,
+
+## Aktualny stan i czujniki ##
+r,,WersjaOprogramowania,SoftwareVersion,,,4022,00,,,STR:13,,,
+r,,IDUrzadzenia,DeviceID,,,4022,80,,,UCH,,,
+r,,AdresowanieEBus,EBusAddressing,,,4022,50,,,ULR,,,
+r,,NumerSeryjny,SerialNumber,,,4022,51,,,STR:12,,,
+r,,CzasPracy,OperatingTime,,,4022,83,,,ULR,,h,
+r,,StatusZaworu,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
+r,,PozycjaZaworu,ValvePosition,,,4022,81,,,UIR,,,
+r,,LiczbaStopniPozycjiKoncowej,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
+r,,LiczbaStopniPozycji,PositionStepCount,,,4022,8a,,,UIR,,Steps,
+r,,KierunekBiegu,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
+r,,KonfiguracjaStrefyPoprawna,ConfigurationValid,,,4022,8c,,,UIR,,,
+
+## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
+w,,NumerGrupyEBus,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]
+r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,AdresUrzadzeniaPodrzednegoEBus,EBusSlaveNumber,,,4080,d1,,,UIR,,,[min:1;max:9;step:1;default:1]
+r,,AdresUrzadzeniaPodrzednegoEBus,EBusSlaveNumber,,,4050,d1,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:9],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,LimitCzasowyHeartbeat,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
+r,,LimitCzasowyHeartbeat,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
+w,,StrefaPozycji1,PositionZone01,,,4080,80,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,StrefaPozycji1,PositionZone01,,,4050,80,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,StrefaPozycji2,PositionZone02,,,4080,81,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,StrefaPozycji2,PositionZone02,,,4050,81,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,PozycjaBezpieczna,SafePosition,,,4080,82,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,PozycjaBezpieczna,SafePosition,,,4050,82,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,OczekiwanaPozycjaKoncowa,ExpectedEndPosition,,,4080,83,,,UIR,,,[min:0;max:6000;step:1;default:2825]
+r,,OczekiwanaPozycjaKoncowa,ExpectedEndPosition,,,4050,83,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6000],step,,UIR,,,[step:1],default,,UIR,,,[default:2825]
+w,,TolerancjaKalibracji,CalibrationTolerance,,,4080,84,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,TolerancjaKalibracji,CalibrationTolerance,,,4050,84,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,TolerancjePozycji,PositionTolerance,,,4080,85,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,TolerancjePozycji,PositionTolerance,,,4050,85,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,PrzeplywMaksymalny,FlowMaximum,,,4080,86,,,UIR,,m³/h,[min:0;max:400;step:5;default:100]
+r,,PrzeplywMaksymalny,FlowMaximum,,,4050,86,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:400],step,,UIR,,m³/h,[step:5],default,,UIR,,m³/h,[default:100]
+w,,KatPozycjiKoncowej,EndPositionAngle,,,4080,87,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,KatPozycjiKoncowej,EndPositionAngle,,,4050,87,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,LiczbaPozycji,NrOfPositions,,,4080,88,,,UIR,,,[min:2;max:10;step:1;default:2]
+r,,LiczbaPozycji,NrOfPositions,,,4050,88,,,UIR,,,,min,,UIR,,,[min:2],max,,UIR,,,[max:10],step,,UIR,,,[step:1],default,,UIR,,,[default:2]
+w,,PozycjaKatowa0,PositionAngle00,,,4080,89,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa0,PositionAngle00,,,4050,89,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa1,PositionAngle01,,,4080,8a,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa1,PositionAngle01,,,4050,8a,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa2,PositionAngle02,,,4080,8b,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa2,PositionAngle02,,,4050,8b,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa3,PositionAngle03,,,4080,8c,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa3,PositionAngle03,,,4050,8c,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa4,PositionAngle04,,,4080,8d,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa4,PositionAngle04,,,4050,8d,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa5,PositionAngle05,,,4080,8e,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa5,PositionAngle05,,,4050,8e,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa6,PositionAngle06,,,4080,8f,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa6,PositionAngle06,,,4050,8f,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa7,PositionAngle07,,,4080,90,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa7,PositionAngle07,,,4050,90,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa8,PositionAngle08,,,4080,91,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa8,PositionAngle08,,,4050,91,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,PozycjaKatowa9,PositionAngle09,,,4080,92,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,PozycjaKatowa9,PositionAngle09,,,4050,92,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
