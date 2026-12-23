@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 import re
+import unicodedata
 from typing import Dict
 
 # This functon was written by ChatGPT after pretty painful back and forth asking and me debugging the code...
@@ -67,3 +68,22 @@ def get_name(param_name: str, language: str):
         __languages_dict[language] = language_dict
     
     return to_camel_case(get_name_from_dict(param_name, language_dict))
+
+
+# Letters that Unicode decomposition does not turn into ASCII
+__ascii_map = str.maketrans({'ł': 'l', 'Ł': 'L', 'ß': 'ss'})
+# German umlauts have a conventional two-letter spelling
+__ascii_map_de = str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'Ä': 'Ae', 'Ö': 'Oe', 'Ü': 'Ue'})
+
+def to_ascii(text: str, language: str) -> str:
+    text = unicodedata.normalize('NFC', text)
+    if language == 'de':
+        text = text.translate(__ascii_map_de)
+    text = unicodedata.normalize('NFKD', text.translate(__ascii_map))
+    text = ''.join(char for char in text if not unicodedata.combining(char))
+    assert text.isascii(), f'No ASCII spelling for {text}'
+    return text
+
+# ebusd (26.1) accepts only ASCII letters, digits and underscores in message names, and stops loading the file otherwise
+def get_message_name(param_name: str, language: str) -> str:
+    return to_ascii(get_name(param_name, language), language)

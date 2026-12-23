@@ -17,32 +17,32 @@
 *w,MultiRoomCtrlT01,,,,[fill_your_slave_address_here],
 
 ## COMMANDES HRU COMMUNES ## (WTWCommands.cs - Certaines d'entre elles peuvent ne pas être applicables pour cet appareil, à utiliser avec prudence)
-w,,RéinitialiserRéglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
-w,,RéinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
+w,,ReinitialiserReglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
+w,,ReinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriqueDesErreurs,RequestErrorList,,,4090,,,,HEX:18,,,
 
 ## État actuel et capteurs ##
 r,,VersionDuLogiciel,SoftwareVersion,,,4022,00,,,STR:13,,,
-r,,IdentifiantDuPériphérique,DeviceID,,,4022,80,,,UCH,,,
+r,,IdentifiantDuPeripherique,DeviceID,,,4022,80,,,UCH,,,
 r,,AdressageEBus,EBusAddressing,,,4022,50,,,ULR,,,
-r,,NuméroDeSérie,SerialNumber,,,4022,51,,,STR:12,,,
+r,,NumeroDeSerie,SerialNumber,,,4022,51,,,STR:12,,,
 r,,TempsDeFonctionnement,OperatingTime,,,4022,83,,,ULR,,h,
-r,,ÉtatMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
+r,,EtatMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
 r,,StatutDeConfigurationMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
-r,,NuméroGroupeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+r,,NumeroGroupeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,SeuilPPMCuisine,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
 r,,SeuilPPMCuisine,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,SeuilPPMUnité6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,SeuilPPMUnité6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+w,,SeuilPPMUnite6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
+r,,SeuilPPMUnite6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]

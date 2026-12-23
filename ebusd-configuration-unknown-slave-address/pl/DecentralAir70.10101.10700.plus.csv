@@ -19,98 +19,98 @@
 *w,DecentralAir70,,,,[fill_your_slave_address_here],
 
 ## WSPÓLNE KOMENDY HRU ## (WTWCommands.cs - Niektóre z nich mogą nie być odpowiednie dla tego urządzenia, używaj z ostrożnością)
-w,,PrzywracanieUstawieńFabrycznych,FactoryReset,,,40ff,466163746f72795265736574
+w,,PrzywracanieUstawienFabrycznych,FactoryReset,,,40ff,466163746f72795265736574
 w,,ResetujPowiadomienia,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
-r,,HistoriaBłędów,RequestErrorList,,,4090,,,,HEX:18,,,
+r,,HistoriaBledow,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,TrybWentylatora,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
 w,,TrybWentylatoraDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,IGN:2,,,
 w,,TrybWentylatoraAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,TrybWentylatoraAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
-r,,ZużycieFiltraDni,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
-r,,ZużycieFiltra,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
+r,,ZuzycieFiltraDni,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
+r,,ZuzycieFiltra,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
 r,,CzasPracy,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,min,,UIR,-5,Hours,,max,,UIR,-5,Hours,,step,,UIR,-5,Hours,,default,,UIR,-5,Hours,
-r,,PrzepływCałkowity,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
+r,,PrzeplywCalkowity,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
 
 ## Aktualny stan i czujniki ##
 r,,WersjaOprogramowania,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,WersjaOprogramowaniaDodatkowego,PlusSoftwareVersion,,,4022,f0,,,STR:13,,,
 r,,TrybWentylatora,VentilationMode,,,4022,01,,,UIR,0=Off;1=Preset_01;1=Preset_01;2=Preset_02;3=Preset_03;4=Preset_04;5=Preset_05;240=AutoMode,,
-r,,PrędkośćWentylatora,SpeedFan,,,4022,02,,,UIR,,rpm,
-r,,Mikroprzełącznik,DipswitchValue,,,4022,04,,,UIR,,,
-r,,PrzełączyćPozycję,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
+r,,PredkoscWentylatora,SpeedFan,,,4022,02,,,UIR,,rpm,
+r,,Mikroprzelacznik,DipswitchValue,,,4022,04,,,UIR,,,
+r,,PrzelaczycPozycje,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,TempWewn,TemperatureInside,,,4022,07,,,SIR,10,°C,
 r,,TempZewn,TemperatureOutside,,,4022,08,,,SIR,10,°C,
-r,,NastawaPrzepływu,FlowSetpoint,,,4022,09,,,UIR,,m³/h,
-r,,PrzepływRzeczywisty,FlowActualValue,,,4022,0b,,,UIR,,m³/h,
+r,,NastawaPrzeplywu,FlowSetpoint,,,4022,09,,,UIR,,m³/h,
+r,,PrzeplywRzeczywisty,FlowActualValue,,,4022,0b,,,UIR,,m³/h,
 r,,StatusByPassu,BypassStatus,,,4022,0e,,,UIR,0=Initializing;1=Opening;2=Closing;3=Open;4=Closed;5=Error;6=Calibrating;255=Error,,
-r,,StatusNagrzewnicyWstępnej,PreheaterStatus,,,4022,0f,,,UIR,0=Initializing;1=Off;2=On,,
-r,,MocNagrzewnicyWstępnej,PreheaterPower,,,4022,10,,,UIR,,%,
-r,,StatusSystemuPrzeciwzamrożeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
+r,,StatusNagrzewnicyWstepnej,PreheaterStatus,,,4022,0f,,,UIR,0=Initializing;1=Off;2=On,,
+r,,MocNagrzewnicyWstepnej,PreheaterPower,,,4022,10,,,UIR,,%,
+r,,StatusSystemuPrzeciwzamrozeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
 r,,StatusZasilaniaEBus,EBusPowerStatus,,,4022,17,,,UIR,0=PowerUp;1=Initialize;2=PowerOff;3=PowerOn;4=WaitForPowerOff;5=SlavePowerOff;255=Error,,
-r,,PowiadomienieOStanieFiltrów,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
-r,,NaciśniętyPrzycisk,UIFButtons,,,4022,19,,,UIR,,,
-r,,StykZewnętrzny,ExternalContact1,,,4022,1b,,,UIR,0=Off;1=On,,
+r,,PowiadomienieOStanieFiltrow,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
+r,,NacisnietyPrzycisk,UIFButtons,,,4022,19,,,UIR,,,
+r,,StykZewnetrzny,ExternalContact1,,,4022,1b,,,UIR,0=Off;1=On,,
 r,,RelativeHumidity,RHSensorValue,,,4022,20,,,SIR,10,%,
 r,,HumidityBoostState,HumidityControlStatus,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
 r,,NastawaPWMWentylatora,PWMFan,,,4022,24,,,UIR,,,
 r,,StatusCzujnikaCO2,CO2SensorStatus,,,4022,38,,,UIR,0=Error;1=NotInitialized;2=Idle;3=WarmingUp;4=Running;5=Calibrating;6=SelfTest,,
-r,,WartośćCzujnikaCO2,CO2SensorValue,,,4022,39,,,UIR,,ppm,
-r,,StatusWentylatorów,FanStatus,,,4022,3a,,,UIR,0=Off;1=On;2=Blocked;255=Error,,
-r,,ZużycieFiltraDni,FilterUsedInDays,,,4022,3c,,,UIR,,d,
-r,,ZużycieFiltra1000m3,FilterUsedIn1000M3,,,4022,3d,,,UIR,-1000,m³,
-r,,PrzepływCałkowity1000m3,TotalFlowIn1000M3,,,4022,3e,,,UIR,-1000,m³,
-r,,ZużycieFiltra,FilterUsedInM3,,,4022,85,,,ULR,,m³,
-r,,PrzepływCałkowity,TotalFlowInM3,,,4022,84,,,ULR,,m³,
-r,,WykrywanieKołpaka,CapDetection,,,4022,42,,,UIR,0=Off;1=On,,
-r,,PozycjaStopniaObejścia,BypassStepPosition,,,4022,43,,,ULR,,,
+r,,WartoscCzujnikaCO2,CO2SensorValue,,,4022,39,,,UIR,,ppm,
+r,,StatusWentylatorow,FanStatus,,,4022,3a,,,UIR,0=Off;1=On;2=Blocked;255=Error,,
+r,,ZuzycieFiltraDni,FilterUsedInDays,,,4022,3c,,,UIR,,d,
+r,,ZuzycieFiltra1000m3,FilterUsedIn1000M3,,,4022,3d,,,UIR,-1000,m³,
+r,,PrzeplywCalkowity1000m3,TotalFlowIn1000M3,,,4022,3e,,,UIR,-1000,m³,
+r,,ZuzycieFiltra,FilterUsedInM3,,,4022,85,,,ULR,,m³,
+r,,PrzeplywCalkowity,TotalFlowInM3,,,4022,84,,,ULR,,m³,
+r,,WykrywanieKolpaka,CapDetection,,,4022,42,,,UIR,0=Off;1=On,,
+r,,PozycjaStopniaObejscia,BypassStepPosition,,,4022,43,,,ULR,,,
 r,,StatusSystemu,SystemStatus,,,4022,41,,,UIR,0=PowerUp;1=Off;2=TemporaryOff;3=Normal;4=CoolingDown;5=FrostMode;6=FrostModeReduced;7=FanOff;100=TestMode,,
 r,,NumerSeryjny,SerialNumber,,,4022,51,,,STR:12,,,
-r,,BłędyZłączaEBus,EBusSyncGenErrors,,,4022,64,,,UIR,,,
+r,,BledyZlaczaEBus,EBusSyncGenErrors,,,4022,64,,,UIR,,,
 r,,CzasPracy,OperatingTime,,,4022,83,,,ULR,,h,
 
 ## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
-w,,OstatniaWartośćUstawieniaWstępnegoPrzepływu,LastFlowPresetValue,,,4080,50,,,UIR,,,[min:0;max:5;step:1;default:3]
-r,,OstatniaWartośćUstawieniaWstępnegoPrzepływu,LastFlowPresetValue,,,4050,50,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:5],step,,UIR,,,[step:1],default,,UIR,,,[default:3]
-w,,UstawienieWstępnePrzepływu01,FlowPreset01,,,4080,51,,,UIR,,m³/h,[min:15;max:70;step:1;default:15]
-r,,UstawienieWstępnePrzepływu01,FlowPreset01,,,4050,51,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:15]
-w,,UstawienieWstępnePrzepływu02,FlowPreset02,,,4080,52,,,UIR,,m³/h,[min:15;max:70;step:1;default:25]
-r,,UstawienieWstępnePrzepływu02,FlowPreset02,,,4050,52,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:25]
-w,,UstawienieWstępnePrzepływu03,FlowPreset03,,,4080,53,,,UIR,,m³/h,[min:15;max:70;step:1;default:40]
-r,,UstawienieWstępnePrzepływu03,FlowPreset03,,,4050,53,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:40]
-w,,UstawienieWstępnePrzepływu04,FlowPreset04,,,4080,54,,,UIR,,m³/h,[min:15;max:70;step:1;default:55]
-r,,UstawienieWstępnePrzepływu04,FlowPreset04,,,4050,54,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:55]
-w,,UstawienieWstępnePrzepływu05,FlowPreset05,,,4080,55,,,UIR,,m³/h,[min:15;max:70;step:1;default:70]
-r,,UstawienieWstępnePrzepływu05,FlowPreset05,,,4050,55,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:70]
+w,,OstatniaWartoscUstawieniaWstepnegoPrzeplywu,LastFlowPresetValue,,,4080,50,,,UIR,,,[min:0;max:5;step:1;default:3]
+r,,OstatniaWartoscUstawieniaWstepnegoPrzeplywu,LastFlowPresetValue,,,4050,50,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:5],step,,UIR,,,[step:1],default,,UIR,,,[default:3]
+w,,UstawienieWstepnePrzeplywu01,FlowPreset01,,,4080,51,,,UIR,,m³/h,[min:15;max:70;step:1;default:15]
+r,,UstawienieWstepnePrzeplywu01,FlowPreset01,,,4050,51,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:15]
+w,,UstawienieWstepnePrzeplywu02,FlowPreset02,,,4080,52,,,UIR,,m³/h,[min:15;max:70;step:1;default:25]
+r,,UstawienieWstepnePrzeplywu02,FlowPreset02,,,4050,52,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:25]
+w,,UstawienieWstepnePrzeplywu03,FlowPreset03,,,4080,53,,,UIR,,m³/h,[min:15;max:70;step:1;default:40]
+r,,UstawienieWstepnePrzeplywu03,FlowPreset03,,,4050,53,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:40]
+w,,UstawienieWstepnePrzeplywu04,FlowPreset04,,,4080,54,,,UIR,,m³/h,[min:15;max:70;step:1;default:55]
+r,,UstawienieWstepnePrzeplywu04,FlowPreset04,,,4050,54,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:55]
+w,,UstawienieWstepnePrzeplywu05,FlowPreset05,,,4080,55,,,UIR,,m³/h,[min:15;max:70;step:1;default:70]
+r,,UstawienieWstepnePrzeplywu05,FlowPreset05,,,4050,55,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:15],max,,UIR,,m³/h,[max:70],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:70]
 w,,TemperaturaByPassu,BypassTemp,,,4080,04,,,SIR,10,°C,[min:150;max:350;step:5;default:240]
 r,,TemperaturaByPassu,BypassTemp,,,4050,04,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:350],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:240]
 w,,DaneDotByPassu,BypassMode,,,4080,1b,,,UIR,0=Auto;1=Closed;2=Open,,[min:0;max:2;step:1;default:0]
 r,,DaneDotByPassu,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,IGN:6,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
-w,,PrzepływMaksymalnyFiltra,FilterMaximumFlow,,,4080,1c,,,UIR,,m³/h,[min:0;max:2000;step:1;default:86]
-r,,PrzepływMaksymalnyFiltra,FilterMaximumFlow,,,4050,1c,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:2000],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:86]
-w,,JasnośćLED,LedIntensity,,,4080,1d,,,UIR,,%,[min:20;max:100;step:1;default:100]
-r,,JasnośćLED,LedIntensity,,,4050,1d,,,UIR,,%,,min,,UIR,,%,[min:20],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
+w,,PrzeplywMaksymalnyFiltra,FilterMaximumFlow,,,4080,1c,,,UIR,,m³/h,[min:0;max:2000;step:1;default:86]
+r,,PrzeplywMaksymalnyFiltra,FilterMaximumFlow,,,4050,1c,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:2000],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:86]
+w,,JasnoscLED,LedIntensity,,,4080,1d,,,UIR,,%,[min:20;max:100;step:1;default:100]
+r,,JasnoscLED,LedIntensity,,,4050,1d,,,UIR,,%,,min,,UIR,,%,[min:20],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
 w,,HisteryzaByPassu,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
 r,,HisteryzaByPassu,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
-w,,CzułośćCzujnikaWilgotnościWzględnej,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,CzułośćCzujnikaWilgotnościWzględnej,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
+w,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
+r,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
 w,,NiskiPoziomCzujnikaCO2,CO2SensorLowLevel,,,4080,48,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
 r,,NiskiPoziomCzujnikaCO2,CO2SensorLowLevel,,,4050,48,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
 w,,WysokiPoziomCzujnikaCO2,CO2SensorHighLevel,,,4080,49,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
 r,,WysokiPoziomCzujnikaCO2,CO2SensorHighLevel,,,4050,49,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,WyjścieOświetlenia,LightOutput,,,4080,56,,,UIR,,%,[min:0;max:100;step:1;default:0]
-r,,WyjścieOświetlenia,LightOutput,,,4050,56,,,UIR,,%,,min,,UIR,,%,[min:0],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:0]
-w,,AdresUrządzeniaPodrzędnegoModBus,ModbusSlaveAddress,,,4080,44,,,SIR,,,[min:1;max:247;step:1;default:20]
-r,,AdresUrządzeniaPodrzędnegoModBus,ModbusSlaveAddress,,,4050,44,,,SIR,,,,min,,SIR,,,[min:1],max,,SIR,,,[max:247],step,,SIR,,,[step:1],default,,SIR,,,[default:20]
-w,,PrędkośćModBus,ModbusSpeed,,,4080,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
-r,,PrędkośćModBus,ModbusSpeed,,,4050,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
-w,,ParzystośćModBus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
-r,,ParzystośćModBus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
+w,,WyjscieOswietlenia,LightOutput,,,4080,56,,,UIR,,%,[min:0;max:100;step:1;default:0]
+r,,WyjscieOswietlenia,LightOutput,,,4050,56,,,UIR,,%,,min,,UIR,,%,[min:0],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:0]
+w,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4080,44,,,SIR,,,[min:1;max:247;step:1;default:20]
+r,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4050,44,,,SIR,,,,min,,SIR,,,[min:1],max,,SIR,,,[max:247],step,,SIR,,,[step:1],default,,SIR,,,[default:20]
+w,,PredkoscModBus,ModbusSpeed,,,4080,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
+r,,PredkoscModBus,ModbusSpeed,,,4050,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
+w,,ParzystoscModBus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
+r,,ParzystoscModBus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
 w,,InterfejsModBus,ModbusInterface,,,4080,47,,,UIR,,,[min:0;max:1;step:1;default:1]
 r,,InterfejsModBus,ModbusInterface,,,4050,47,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,StrojeniePrzepływu,FlowTuning,,,4080,3d,,,UIR,,%,[min:75;max:125;step:1;default:100]
-r,,StrojeniePrzepływu,FlowTuning,,,4050,3d,,,UIR,,%,,min,,UIR,,%,[min:75],max,,UIR,,%,[max:125],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
-w,,KorekcjaPrzepływu,FlowCorrection,,,4080,3f,,,UIR,,%,[min:90;max:110;step:1;default:100]
-r,,KorekcjaPrzepływu,FlowCorrection,,,4050,3f,,,UIR,,%,,min,,UIR,,%,[min:90],max,,UIR,,%,[max:110],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
+w,,StrojeniePrzeplywu,FlowTuning,,,4080,3d,,,UIR,,%,[min:75;max:125;step:1;default:100]
+r,,StrojeniePrzeplywu,FlowTuning,,,4050,3d,,,UIR,,%,,min,,UIR,,%,[min:75],max,,UIR,,%,[max:125],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
+w,,KorekcjaPrzeplywu,FlowCorrection,,,4080,3f,,,UIR,,%,[min:90;max:110;step:1;default:100]
+r,,KorekcjaPrzeplywu,FlowCorrection,,,4050,3f,,,UIR,,%,,min,,UIR,,%,[min:90],max,,UIR,,%,[max:110],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
 w,,NumerGrupyEBus,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:8]
 r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:8]

@@ -17,21 +17,21 @@
 *w,MultiRoomCtrlT01,,,,[fill_your_slave_address_here],
 
 ## COMANDOS HRU COMUNES ## (WTWCommands.cs - Algunos de ellos pueden no ser aplicables para este dispositivo, usar con precaución)
-w,,RestablecimientoDeLosAjustesDeFábrica,FactoryReset,,,40ff,466163746f72795265736574
+w,,RestablecimientoDeLosAjustesDeFabrica,FactoryReset,,,40ff,466163746f72795265736574
 w,,RestablecerNotificaciones,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistorialDeErrores,RequestErrorList,,,4090,,,,HEX:18,,,
 
 ## Estado actual y sensores ##
-r,,VersiónDeSoftware,SoftwareVersion,,,4022,00,,,STR:13,,,
+r,,VersionDeSoftware,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,IDDeDispositivo,DeviceID,,,4022,80,,,UCH,,,
-r,,DirecciónDeEBus,EBusAddressing,,,4022,50,,,ULR,,,
-r,,NúmeroDeSerie,SerialNumber,,,4022,51,,,STR:12,,,
+r,,DireccionDeEBus,EBusAddressing,,,4022,50,,,ULR,,,
+r,,NumeroDeSerie,SerialNumber,,,4022,51,,,STR:12,,,
 r,,TiempoDeFuncionamiento,OperatingTime,,,4022,83,,,ULR,,h,
 r,,EstadoDeMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
-r,,EstadoDeConfiguraciónDeMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
+r,,EstadoDeConfiguracionDeMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
 
 ## Parámetros de configuración ## (los valores entre paréntesis junto al campo son definiciones de esos valores de campo del Herramienta de Servicio Brink.)
-r,,NúmeroDeGrupoDeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+r,,NumeroDeGrupoDeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,UmbralDePpmCocina,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
 r,,UmbralDePpmCocina,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
 w,,UmbralDePpmUnidad1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]

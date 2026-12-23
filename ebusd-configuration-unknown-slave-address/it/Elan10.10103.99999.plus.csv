@@ -34,7 +34,7 @@ r,,FlussoTotale,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UI
 ## Stato corrente e sensori ##
 r,,StatoElan,ElanStatus,,,4022,01,,,UCH,0=NotInitialized;1=UnknownError;2=PowerUp;3=ModeLow;4=ModeHigh;5=ModeNormal;6=ModeOffNormal;7=ModeCooling;8=ModeOutSideHigh;9=ErrorMinFlow;10=ErrorNoFlow,,
 r,,SetpointVentola,FanSetpoint,,,4022,09,,,UIR,,%,
-r,,VelocitàDellaVentola,FanRPMSpeed,,,4022,02,,,UIR,,rpm,
+r,,VelocitaDellaVentola,FanRPMSpeed,,,4022,02,,,UIR,,rpm,
 r,,StatoVentilatore,FanStatus,,,4022,11,,,UCH,0=NotInitialized;1=Initializing;2=Stopped;3=Running;4=Error,,
 r,,StatoFiltri,DirtyFilterState,,,4022,18,,,UCH,0=Clean;1=Dirty,,
 r,,GiorniRestantiPerFiltro,FilterDaysLeft,,,4022,26,,,UIR,,,

@@ -17,7 +17,7 @@
 *w,Elan4,,,,[fill_your_slave_address_here],
 
 ## ALLGEMEINE HRU BEFEHLE ## (WTWCommands.cs - Einige davon sind möglicherweise nicht für dieses Gerät anwendbar, mit Vorsicht verwenden)
-w,,RücksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
+w,,RuecksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
 w,,Fehlerliste,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,GespeicherteFehler,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,Ventilatorbetrieb,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
@@ -40,9 +40,9 @@ r,,Filterstatus,DirtyFilterState,,,4022,18,,,UCH,0=Clean;1=Dirty,,
 r,,VerbleibendeTageFilter,FilterDaysLeft,,,4022,26,,,UIR,,,
 r,,Ablufttemperatur,ExhaustTemperature,,,4022,07,,,SIR,10,°C,
 r,,Registertemperatur,CoilTemperature,,,4022,08,,,SIR,10,°C,
-r,,EingangKühlung,InputCooling,,,4022,1b,,,UCH,0=Off;1=On,,
+r,,EingangKuehlung,InputCooling,,,4022,1b,,,UCH,0=Off;1=On,,
 r,,FehlerEingang,InputError,,,4022,1c,,,UCH,0=Off;1=On,,
-r,,AusgangKühlung,OutputCooling,,,4022,24,,,UCH,0=Off;1=On,,
+r,,AusgangKuehlung,OutputCooling,,,4022,24,,,UCH,0=Off;1=On,,
 r,,AusgangFrostschutz,OutputFrostProtection,,,4022,25,,,UCH,0=Off;1=On,,
 r,,PositionStufenschalter,SwitchPosition,,,4022,03,,,UCH,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,EBusSchaltposition,EBusSwitchPosition,,,4022,04,,,UCH,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
@@ -50,7 +50,7 @@ r,,AktiveSchaltposition,ActiveSwitchPosition,,,4022,06,,,UCH,0=Position_0;1=Posi
 r,,Frostschutzstatus,FrostState,,,4022,16,,,UCH,0=NoFrost;1=FrostLevel_1;2=FrostLevel_2,,
 r,,BetriebsstatusEBus,EBusPowerState,,,4022,17,,,UCH,0=Off;1=On,,
 r,,SoftwareVersion,SoftwareVersion,,,4022,00,,,STR:13,,,
-r,,GeräteID,DeviceID,,,4022,80,,,UCH,,,
+r,,GeraeteID,DeviceID,,,4022,80,,,UCH,,,
 r,,Dipschalter,Dipswitch,,,4022,10,,,UCH,,,
 r,,Betriebsdauer,OperatingTime,,,4022,83,,,ULR,,h,
 r,,Seriennummer,SerialNumber,,,4022,51,,,STR:12,,,
@@ -66,10 +66,10 @@ r,,NiveauCO2Sensor4,CO2Sensor4Value,,,4022,2f,,,UIR,,ppm,
 ## Konfigurationsparameter ## (Werte in Klammern neben dem Feld sind Definitionen dieser Feldwerte aus dem Brink Service Tool.)
 w,,RegelungMindestdurchsatz,ControlFlowMinimum,,,4080,01,,,UIR,,%,[min:10;max:100;step:1;default:20]
 r,,RegelungMindestdurchsatz,ControlFlowMinimum,,,4050,01,,,UIR,,%,,min,,UIR,,%,[min:10],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:20]
-w,,RegelungHöchstdurchsatz,ControlFlowMaximum,,,4080,02,,,UIR,,%,[min:10;max:100;step:1;default:65]
-r,,RegelungHöchstdurchsatz,ControlFlowMaximum,,,4050,02,,,UIR,,%,,min,,UIR,,%,[min:10],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:65]
-w,,RegelungKühldurchsatz,ControlFlowCooling,,,4080,03,,,UIR,,%,[min:10;max:100;step:1;default:80]
-r,,RegelungKühldurchsatz,ControlFlowCooling,,,4050,03,,,UIR,,%,,min,,UIR,,%,[min:10],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:80]
+w,,RegelungHoechstdurchsatz,ControlFlowMaximum,,,4080,02,,,UIR,,%,[min:10;max:100;step:1;default:65]
+r,,RegelungHoechstdurchsatz,ControlFlowMaximum,,,4050,02,,,UIR,,%,,min,,UIR,,%,[min:10],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:65]
+w,,RegelungKuehldurchsatz,ControlFlowCooling,,,4080,03,,,UIR,,%,[min:10;max:100;step:1;default:80]
+r,,RegelungKuehldurchsatz,ControlFlowCooling,,,4050,03,,,UIR,,%,,min,,UIR,,%,[min:10],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:80]
 w,,RegelungStarttemperatur,ControlStartTemp10,,,4080,04,,,SIR,10,°C,[min:0;max:1000;step:5;default:300]
 r,,RegelungStarttemperatur,ControlStartTemp10,,,4050,04,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:1000],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:300]
 w,,RegelungEndtemperatur,ControlEndTemp10,,,4080,05,,,SIR,10,°C,[min:0;max:1000;step:5;default:600]
@@ -80,8 +80,8 @@ w,,AbschalttemperaturVentilator,FanOffTemp10,,,4080,07,,,SIR,10,°C,[min:0;max:1
 r,,AbschalttemperaturVentilator,FanOffTemp10,,,4050,07,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:1000],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:250]
 w,,HystereseStarttemperaturVentilator,FanStartTempHyst10,,,4080,08,,,SIR,10,°C,[min:0;max:50;step:1;default:10]
 r,,HystereseStarttemperaturVentilator,FanStartTempHyst10,,,4050,08,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:1],default,,SIR,10,°C,[default:10]
-w,,Lüftungsprogramm,VentilationProgram,,,4080,09,,,UIR,,,[min:0;max:2;step:1;default:0]
-r,,Lüftungsprogramm,VentilationProgram,,,4050,09,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,Lueftungsprogramm,VentilationProgram,,,4080,09,,,UIR,,,[min:0;max:2;step:1;default:0]
+r,,Lueftungsprogramm,VentilationProgram,,,4050,09,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,TemperaturFrostschutzgrenzeEins,FrostLimitOneTemp10,,,4080,0a,,,SIR,10,°C,[min:-200;max:300;step:5;default:50]
 r,,TemperaturFrostschutzgrenzeEins,FrostLimitOneTemp10,,,4050,0a,,,SIR,10,°C,,min,,SIR,10,°C,[min:-200],max,,SIR,10,°C,[max:300],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:50]
 w,,TemperaturFrostschutzgrenzeZwei,FrostLimitTwoTemp10,,,4080,0b,,,SIR,10,°C,[min:-200;max:300;step:5;default:0]

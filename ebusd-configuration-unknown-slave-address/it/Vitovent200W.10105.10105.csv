@@ -37,8 +37,8 @@ r,,ImpostazionePortataImmissione,SettingInletFlow,,,4022,09,,,UIR,,%,
 r,,ImpostazionePortataEstrazione,SettingExhaustFlow,,,4022,0a,,,UIR,,%,
 r,,PortataImmissione,InletFlow,,,4022,0b,,,UIR,,%,
 r,,PortataEstrazione,ExhaustFlow,,,4022,0c,,,UIR,,%,
-r,,VelocitàVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
-r,,VelocitàVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
+r,,VelocitaVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
+r,,VelocitaVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
 r,,PosizioneInterruttoreVisualiz,DispSwitchPosition,,,4022,30,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,PosizioneDelSelettore,SwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,PosizioneContatto1,Contact1Position,,,4022,1b,,,UIR,0=Off;1=On,,
@@ -58,8 +58,8 @@ r,,TemperaturaInterna,InsideTemperature,,,4022,07,,,SIR,10,°C,
 r,,TemperaturaEsterna,OutsideTemperature,,,4022,08,,,SIR,10,°C,
 r,,OpzioneTemperatura,OptionTemperature,,,4022,1a,,,SIR,10,°C,
 r,,NotificaFiltro,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
-r,,UmiditàRelativa,RelativeHumidity,,,4022,20,,,SIR,10,%,
-r,,UmiditàBoostStato,HumidityBoostState,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
+r,,UmiditaRelativa,RelativeHumidity,,,4022,20,,,SIR,10,%,
+r,,UmiditaBoostStato,HumidityBoostState,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
 r,,PressioneInImmissione,PressureInlet,,,4022,14,,,UIR,10,Pa,
 r,,PressioneInEstrazione,PressureExhaust,,,4022,15,,,UIR,10,Pa,
 r,,EBUSSincronizzazioneErrori,EBusSyncGenErrorCount,,,4022,64,,,UIR,,,
@@ -91,8 +91,8 @@ w,,PreriscaldatoreExtraPresente,ExtraPreheater,,,4080,0d,,,UIR,,,[min:0;max:1;st
 r,,PreriscaldatoreExtraPresente,ExtraPreheater,,,4050,0d,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,SensoreRHPresente,RHTSensorPresent,,,4080,0e,,,UIR,,,[min:0;max:1;step:1;default:0]
 r,,SensoreRHPresente,RHTSensorPresent,,,4050,0e,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4080,0f,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4050,0f,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
+w,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4080,0f,,,SIR,,,[min:-2;max:2;step:1;default:0]
+r,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4050,0f,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
 w,,PosizionePredefinitaInterruttore,SwitchDefaultPos,,,4080,10,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:1]
 r,,PosizionePredefinitaInterruttore,SwitchDefaultPos,,,4050,10,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:1] - min/max/step fields of enum message omitted
 w,,DisplaySwitchAttivato,DispSwitchActive,,,4080,2a,,,UIR,,,[min:0;max:1;step:1;default:0]

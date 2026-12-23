@@ -17,18 +17,18 @@
 *w,ValveT01,,,,[fill_your_slave_address_here],
 
 ## COMMANDES HRU COMMUNES ## (WTWCommands.cs - Certaines d'entre elles peuvent ne pas être applicables pour cet appareil, à utiliser avec prudence)
-w,,RéinitialiserRéglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
-w,,RéinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
+w,,ReinitialiserReglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
+w,,ReinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriqueDesErreurs,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
 
 ## État actuel et capteurs ##
 r,,VersionDuLogiciel,SoftwareVersion,,,4022,00,,,STR:13,,,
-r,,IdentifiantDuPériphérique,DeviceID,,,4022,80,,,UCH,,,
+r,,IdentifiantDuPeripherique,DeviceID,,,4022,80,,,UCH,,,
 r,,AdressageEBus,EBusAddressing,,,4022,50,,,ULR,,,
-r,,NuméroDeSérie,SerialNumber,,,4022,51,,,STR:12,,,
+r,,NumeroDeSerie,SerialNumber,,,4022,51,,,STR:12,,,
 r,,TempsDeFonctionnement,OperatingTime,,,4022,83,,,ULR,,h,
-r,,ÉtatSoupape,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
+r,,EtatSoupape,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
 r,,PositionSoupape,ValvePosition,,,4022,81,,,UIR,,,
 r,,NombreDePasPositionDeFin,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
 r,,NombreDePasPosition,PositionStepCount,,,4022,8a,,,UIR,,Steps,
@@ -36,24 +36,24 @@ r,,SensDeLaCourse,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
 r,,ConfigurationDeZoneValide,ConfigurationValid,,,4022,8c,,,UIR,,,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
-w,,NuméroGroupeEBus,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]
-r,,NuméroGroupeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,NuméroEsclaveEBus,EBusSlaveNumber,,,4080,d1,,,UIR,,,[min:1;max:9;step:1;default:1]
-r,,NuméroEsclaveEBus,EBusSlaveNumber,,,4050,d1,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:9],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,DélaiDAttenteHeartbeat,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
-r,,DélaiDAttenteHeartbeat,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
+w,,NumeroGroupeEBus,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]
+r,,NumeroGroupeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,NumeroEsclaveEBus,EBusSlaveNumber,,,4080,d1,,,UIR,,,[min:1;max:9;step:1;default:1]
+r,,NumeroEsclaveEBus,EBusSlaveNumber,,,4050,d1,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:9],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,DelaiDAttenteHeartbeat,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
+r,,DelaiDAttenteHeartbeat,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
 w,,PositionZone1,PositionZone01,,,4080,80,,,UIR,,,[min:0;max:3;step:1;default:0]
 r,,PositionZone1,PositionZone01,,,4050,80,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,PositionZone2,PositionZone02,,,4080,81,,,UIR,,,[min:0;max:3;step:1;default:0]
 r,,PositionZone2,PositionZone02,,,4050,81,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,PositionDeSécurité,SafePosition,,,4080,82,,,UIR,,,[min:0;max:3;step:1;default:0]
-r,,PositionDeSécurité,SafePosition,,,4050,82,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,PositionDeSecurite,SafePosition,,,4080,82,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,PositionDeSecurite,SafePosition,,,4050,82,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,PositionDeFinAttendue,ExpectedEndPosition,,,4080,83,,,UIR,,,[min:0;max:6000;step:1;default:2825]
 r,,PositionDeFinAttendue,ExpectedEndPosition,,,4050,83,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6000],step,,UIR,,,[step:1],default,,UIR,,,[default:2825]
-w,,ToléranceDeCalibrage,CalibrationTolerance,,,4080,84,,,UIR,,,[min:0;max:200;step:1;default:50]
-r,,ToléranceDeCalibrage,CalibrationTolerance,,,4050,84,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
-w,,ToléranceDePosition,PositionTolerance,,,4080,85,,,UIR,,,[min:0;max:200;step:1;default:50]
-r,,ToléranceDePosition,PositionTolerance,,,4050,85,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,ToleranceDeCalibrage,CalibrationTolerance,,,4080,84,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,ToleranceDeCalibrage,CalibrationTolerance,,,4050,84,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,ToleranceDePosition,PositionTolerance,,,4080,85,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,ToleranceDePosition,PositionTolerance,,,4050,85,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
 w,,FluxMaximum,FlowMaximum,,,4080,86,,,UIR,,m³/h,[min:0;max:400;step:5;default:100]
 r,,FluxMaximum,FlowMaximum,,,4050,86,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:400],step,,UIR,,m³/h,[step:5],default,,UIR,,m³/h,[default:100]
 w,,AngleDePositionDeFin,EndPositionAngle,,,4080,87,,,UIR,,°,[min:0;max:360;step:1;default:180]
