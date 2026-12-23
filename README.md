@@ -1,6 +1,8 @@
 # ebusd-brink-hru
 Collection of Brink HRU configuration files for ebusd
 
+Questions: ask in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
+
 The configuration files were created by parsing the [Brink Service Tool](https://www.brinkclimatesystems.nl/tools/software-brink-service-tool-en) decompiled through [JetBrains DotPeak](https://www.jetbrains.com/decompiler/). The decompiled source code is not distributed in this repo for it likely being a violation of the license agreement, though decompiling SW with the intention of interfacing to it can be considered legal. This is also a reason why parsing the code through independent python script was used, rather than re-using portions of the decompiled source code in a new C# binary.
 
 For few parameters, other sources than the decompiled Brink Service Tool was used, such as datasheets, random internet forums etc. This is always noted in the source code, or even in the produced files.
