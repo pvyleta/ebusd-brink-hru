@@ -9,6 +9,7 @@ import jsonpickle # type: ignore
 from model import Sensor, INT16, UINT16, DeviceModel, VersionRange, VersionBase
 from parameter import Parameter
 from known_devices import known_devices
+from co2_sensor import CO2Sensor, co2_sensors, co2_level_message
 from sw_version import sw_version_to_friendly_str
 from ebus_message import multiplier_to_divider, brink_wtw_commands_list
 from parse_xaml import get_name
@@ -176,6 +177,14 @@ def csv_known_device(sensors: list[Sensor], parameters: list[Parameter], device_
     return file_str
  
 
+def csv_co2_sensor(sensor: CO2Sensor, language: str) -> str:
+    slave_address = f'{sensor.slave_address:02x}'
+    file_str = translations[language]['COMMENT_HEADER'] + '\n' + str_slave_and_circuit_mask('r', sensor.device_name, slave_address)
+    file_str += translations[language]['COMMENT_CURRENT_STATE']
+    file_str += co2_level_message.dump(language)
+    return file_str
+
+
 def write_known_devices(device_models: dict[str, DeviceModel], language: str):
     recreate_dir(DEVICES_KNOWN_DIR, language)
     for known_device in known_devices:
@@ -185,6 +194,10 @@ def write_known_devices(device_models: dict[str, DeviceModel], language: str):
             latest_parameter_version_range = sorted(list(device_model.parameters.keys()))[-1]
             text_file.write(CSV_HEADER)
             text_file.write(csv_known_device(device_model.sensors[latest_sensor_version_range], device_model.parameters[latest_parameter_version_range], known_device.device_name, language, True, f'{known_device.slave_address:02x}'))
+    for sensor in co2_sensors:
+        with open(os.path.join(DEVICES_KNOWN_DIR, language, f'{sensor.slave_address:02x}.{sensor.device_name}.csv'), "w", encoding="utf-8", newline='\n') as text_file:
+            text_file.write(CSV_HEADER)
+            text_file.write(csv_co2_sensor(sensor, language))
 
 
 # For many devices we know exactly what parameters are present in what version, 
