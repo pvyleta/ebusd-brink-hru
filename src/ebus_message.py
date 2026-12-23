@@ -126,6 +126,11 @@ brink_wtw_commands_list: list[EbusMessage] = [
 
     # This one is only temporary and resets after one or two minutes 
     EbusMessage('FanMode', 'parameterDescriptionFanMode', 0x40a1, None, 'w', [Field('', 'ULR', 4, 1.0, '0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High', '', 'Temporary settings which resets after few minutes')]),
+
+    # Sub-ID 0x01 of WTWControlDemandStatus (40A3); Air Control sends it on manual changes. The two trailing bytes vary in its frames, but the unit ignores them.
+    # Verified on Renovent Excellent 400 without Air Control, where neither FanMode nor FanModeAlternative had any effect: https://github.com/pvyleta/ebusd-brink-hru/issues/5
+    # Did not work on Sky300. Air Control in CO2 mode overrides it with its own periodic 40A3 02 demand.
+    EbusMessage('FanModeDemand', 'parameterDescriptionFanMode', 0x40a3, 0x01, 'w', [Field('', 'UCH', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300'), Field('', 'IGN:2', 2, 1.0, '', '')], 'Demand'),
     
     # This one does not reset after one minute, at least in my Sky300 with latest SW; this is the message sent by Brink AirControl wall panel
     EbusMessage('FanModeAlternative', 'parameterDescriptionFanMode', 0x40cb, 0x0101, 'w', [Field('', 'UIR', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel')], 'Alternative'),
@@ -141,9 +146,6 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
-    
-    # The following message simply does not work. The last IGN bytes clearly can be zeroes only sometimes, in general they need to be filed with some value that I was not able to decode the meaning.
-    # EbusMessage('FanMode', 'parameterDescriptionFanMode',0x40a3, 0x01, 'w', [Field('', 'UCH', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', ''), Field('', 'IGN:2', 2, 1.0, '', '')]),
     
     # This is readable on Sky300, but it is virtual dpswitch on flair units, and seems to have no use elsewhere - definitely unable to figure out what it could mean...
     # BrinkConfigEbusMessage('DeviceType', 'parameterDescriptionDeviceType', 0x00, 'r', False, 1.0, '', ''),

@@ -1,0 +1,27 @@
+from ebus_message import EbusMessage, Field
+
+# Brink eBUS CO2 sensors are separate slaves on the bus. The Service Tool only knows the values the HRU itself reports (CO2Sensor[1-4]Value),
+# and those stay empty when the sensors are wired for demand ventilation (zone valve + Air Control).
+#
+# Decoded by users on Renovent Excellent 400: https://github.com/pvyleta/ebusd-brink-hru/issues/3
+# 40A1 without data is answered with 0n 04 00 00 HH LL ..., where n is the sensor number and HHLL the CO2 level in ppm.
+# The second byte was always 04, which might be the status (4=Running in CO2SensorStatus), but no other value was observed. Trailing bytes are not decoded.
+#
+# Not included: the sensors also keep their own lower (0x90) and upper (0x91) ppm limit, seen only as 4080 writes from Air Control.
+class CO2Sensor:
+    def __init__(self, number: int, slave_address: int):
+        self.device_name = f'CO2Sensor{number}'
+        self.slave_address = slave_address
+
+
+# 0a, 0b and 0d were reported from two installations, 0e from one
+co2_sensors = [
+    CO2Sensor(1, 0x0a),
+    CO2Sensor(2, 0x0b),
+    CO2Sensor(3, 0x0d),
+    CO2Sensor(4, 0x0e),
+]
+
+# There is no Service Tool translation for this name, so get_name falls back to it in all languages
+CO2_LEVEL_NAME = 'CO2Level'
+co2_level_message = EbusMessage(CO2_LEVEL_NAME, CO2_LEVEL_NAME, 0x40a1, None, 'r', [Field('', 'IGN:4', 4, 1.0, '', ''), Field('', 'UIR', 2, 1.0, '', 'ppm')])

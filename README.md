@@ -12,6 +12,7 @@ Currently, the ebusd-configuration for these heat recovery units is present:
  - Brink CWLF250
  - Brink CWLF350
  - Brink CWLTower300
+ - Brink CO2 sensors (eBUS, demand ventilation)
  - Brink ConstantRPM400
  - Brink DecentralAir70
  - Brink Elan10
@@ -51,6 +52,8 @@ Currently, the ebusd-configuration for these heat recovery units is present:
 If you find your device in this folder, you may consider yourself lucky - there can be used verbatim in ebusd. The files contain parameters for the latest SW version, for the 'Plus' variant of the HRU unit, so not all parameters might be applicable for your device. If you want a .csv file that matches your device perfectly, you need to look into `ebusd-configuration-unknown-slave-address`
 
 All files are provided with language mutations for English, German, French, Italian, Spanish, Dutch and Polish in the respective subdirectories.
+
+Besides the HRUs, there is one file per Brink eBUS CO2 sensor (`0a`, `0b`, `0d`, `0e` for sensors 1-4). Copy only those you have. These are the CO2 values when the sensors are wired for demand ventilation; the `CO2Sensor[1-4]Level` values of the HRU stay empty in that setup. The zone valve (`ValveT01`, in the folder below) was found at `09`.
 
 ## ebusd-configuration-unknown-slave-address
 This folder contains all known Brink devices in all known SW versions and basic/plus variants of HW. 
