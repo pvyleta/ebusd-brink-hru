@@ -17,31 +17,31 @@
 *w,ValveT01,,,,[fill_your_slave_address_here],
 
 ## ALLGEMEINE HRU BEFEHLE ## (WTWCommands.cs - Einige davon sind möglicherweise nicht für dieses Gerät anwendbar, mit Vorsicht verwenden)
-w,,RücksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
+w,,RuecksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
 w,,Fehlerliste,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,GespeicherteFehler,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
 
 ## Aktueller Zustand und Sensoren ##
 r,,SoftwareVersion,SoftwareVersion,,,4022,00,,,STR:13,,,
-r,,GeräteID,DeviceID,,,4022,80,,,UCH,,,
+r,,GeraeteID,DeviceID,,,4022,80,,,UCH,,,
 r,,EBusAdressierung,EBusAddressing,,,4022,50,,,ULR,,,
 r,,Seriennummer,SerialNumber,,,4022,51,,,STR:12,,,
 r,,Betriebsdauer,OperatingTime,,,4022,83,,,ULR,,h,
 r,,Ventilstatus,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
 r,,Ventilstellung,ValvePosition,,,4022,81,,,UIR,,,
-r,,EndpositionSchrittzähler,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
-r,,PositionSchrittzähler,PositionStepCount,,,4022,8a,,,UIR,,Steps,
+r,,EndpositionSchrittzaehler,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
+r,,PositionSchrittzaehler,PositionStepCount,,,4022,8a,,,UIR,,Steps,
 r,,Laufrichtung,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
-r,,ZonenkonfigurationGültig,ConfigurationValid,,,4022,8c,,,UIR,,,
+r,,ZonenkonfigurationGueltig,ConfigurationValid,,,4022,8c,,,UIR,,,
 
 ## Konfigurationsparameter ## (Werte in Klammern neben dem Feld sind Definitionen dieser Feldwerte aus dem Brink Service Tool.)
 w,,NummerEBusGruppe,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]
 r,,NummerEBusGruppe,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,NummerEBusSlave,EBusSlaveNumber,,,4080,d1,,,UIR,,,[min:1;max:9;step:1;default:1]
 r,,NummerEBusSlave,EBusSlaveNumber,,,4050,d1,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:9],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,ZeitüberschreitungHeartbeat,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
-r,,ZeitüberschreitungHeartbeat,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
+w,,ZeitueberschreitungHeartbeat,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
+r,,ZeitueberschreitungHeartbeat,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
 w,,PositionZone1,PositionZone01,,,4080,80,,,UIR,,,[min:0;max:3;step:1;default:0]
 r,,PositionZone1,PositionZone01,,,4050,80,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,PositionZone2,PositionZone02,,,4080,81,,,UIR,,,[min:0;max:3;step:1;default:0]

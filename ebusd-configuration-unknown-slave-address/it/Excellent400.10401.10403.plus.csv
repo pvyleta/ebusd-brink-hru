@@ -37,8 +37,8 @@ r,,ImpostazionePortataImmissione,SettingInletFlow,,,4022,09,,,UIR,,m³/h,
 r,,ImpostazionePortataEstrazione,SettingExhaustFlow,,,4022,0a,,,UIR,,m³/h,
 r,,PortataImmissione,InletFlow,,,4022,0b,,,UIR,,m³/h,
 r,,PortataEstrazione,ExhaustFlow,,,4022,0c,,,UIR,,m³/h,
-r,,VelocitàVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
-r,,VelocitàVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
+r,,VelocitaVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
+r,,VelocitaVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
 r,,PosizionePerilex,PerilexPosition,,,4022,05,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,PosizioneDelSelettore,SwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,PosizioneContatto1,Contact1Position,,,4022,1b,,,UIR,0=Off;1=On,,
@@ -95,10 +95,10 @@ w,,TensioneMassimaIngresso1,Input1VMax,,,4080,0e,,,SIR,10,V,[min:0;max:100;step:
 r,,TensioneMassimaIngresso1,Input1VMax,,,4050,0e,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:100]
 w,,CondizioniIngressoDiContatto1,CN1Coupling,,,4080,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
 r,,CondizioniIngressoDiContatto1,CN1Coupling,,,4050,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
-w,,ModalitàVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4080,10,,,UIR,,,[min:0;max:6;step:1;default:5]
-r,,ModalitàVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4050,10,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
-w,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4080,11,,,UIR,,,[min:0;max:6;step:1;default:5]
-r,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4050,11,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
+w,,ModalitaVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4080,10,,,UIR,,,[min:0;max:6;step:1;default:5]
+r,,ModalitaVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4050,10,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
+w,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4080,11,,,UIR,,,[min:0;max:6;step:1;default:5]
+r,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4050,11,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
 w,,SelezioneIngresso2,Input2Mode,,,4080,12,,,UIR,,,[min:0;max:1;step:1;default:1]
 r,,SelezioneIngresso2,Input2Mode,,,4050,12,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,TensioneMinimaIngresso2,Input2VMin,,,4080,13,,,SIR,10,V,[min:0;max:100;step:5;default:0]
@@ -107,10 +107,10 @@ w,,TensioneMassimaIngresso2,Input2VMax,,,4080,14,,,SIR,10,V,[min:0;max:100;step:
 r,,TensioneMassimaIngresso2,Input2VMax,,,4050,14,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:100]
 w,,CondizioniIngressoDiContatto2,CN2Coupling,,,4080,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
 r,,CondizioniIngressoDiContatto2,CN2Coupling,,,4050,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
-w,,ModalitàVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4080,16,,,UIR,,,[min:0;max:6;step:1;default:5]
-r,,ModalitàVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4050,16,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
-w,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4080,17,,,UIR,,,[min:0;max:6;step:1;default:5]
-r,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4050,17,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
+w,,ModalitaVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4080,16,,,UIR,,,[min:0;max:6;step:1;default:5]
+r,,ModalitaVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4050,16,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
+w,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4080,17,,,UIR,,,[min:0;max:6;step:1;default:5]
+r,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4050,17,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6],step,,UIR,,,[step:1],default,,UIR,,,[default:5]
 w,,ScambiatoreDiCaolreGeotermico,EWTMode,,,4080,18,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
 r,,ScambiatoreDiCaolreGeotermico,EWTMode,,,4050,18,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
 w,,TemperaturaMinimaScambiatoreDiCaloreGeotermico,EWTTempMin,,,4080,19,,,SIR,10,°C,[min:0;max:100;step:5;default:50]

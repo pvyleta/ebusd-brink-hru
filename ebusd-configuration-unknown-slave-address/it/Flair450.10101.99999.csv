@@ -34,8 +34,8 @@ r,,FlussoTotale,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UI
 ## Stato corrente e sensori ##
 r,,VersioneDelSoftware,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,PosizioneVentilatore,VentilationMode,,,4022,01,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High;4=Auto,,
-r,,VelocitàVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
-r,,VelocitàVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
+r,,VelocitaVentilatoreImmissione,InletFanSpeed,,,4022,02,,,UIR,,rpm,
+r,,VelocitaVentilatoreEstrazione,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
 r,,ValoreDipswitch,DipswitchValue,,,4022,04,,,UIR,,,
 r,,PosizioneDelSelettore,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,TemperaturaInterna,InsideTemperature,,,4022,08,,,SIR,10,°C,
@@ -63,8 +63,8 @@ r,,PosizioneContatto2,ExtContact2Position,,,4022,1c,,,UIR,0=Open;1=Closed,,
 r,,StatoRiscaldatoreEsterno,ExtHeaterStatus,,,4022,1d,,,UIR,0=Off;1=On;2=LockedValue;3=LockedValueMaximum,,
 r,,PotenzaRiscaldatoreEsterno,ExtHeaterPower,,,4022,1e,,,UIR,,%,
 r,,StatoEWT,EWTStatus,,,4022,1f,,,UIR,0=OpenLow;1=Closed;2=OpenHigh,,
-r,,UmiditàRelativa,RelativeHumidity,,,4022,20,,,SIR,10,%,
-r,,UmiditàBoostStato,HumidityBoostState,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
+r,,UmiditaRelativa,RelativeHumidity,,,4022,20,,,SIR,10,%,
+r,,UmiditaBoostStato,HumidityBoostState,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
 r,,SetpointPWMVentolaDiIngresso,InletFanPWMValue,,,4022,24,,,UIR,,PWM,
 r,,SetpointPWMVentolaDiEstrazione,ExhaustFanPWMValue,,,4022,25,,,UIR,,PWM,
 r,,FunzioneAttivaWTW,WTWActiveFunction,,,4022,25,,,UIR,0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal,Pa,
@@ -84,12 +84,12 @@ r,,RiduzioneVentolaCongelamento,FanFrostReduction,,,4022,3f,,,UIR,,%,
 r,,DeviceType,DeviceType,,,4022,40,,,UIR,,,
 r,,PosizioneFaseBypass,BypassStepPosition,,,4022,43,,,UIR,,,
 r,,Temperatura,InletFanSensorTemperature,,,4022,45,,,SIR,10,°C,
-r,,Umidità,InletFanSensorHumidity,,,4022,46,,,SIR,10,%,
+r,,Umidita,InletFanSensorHumidity,,,4022,46,,,SIR,10,%,
 r,,Temperatura,ExhaustFanSensorTemperature,,,4022,47,,,SIR,10,°C,
-r,,Umidità,ExhaustFanSensorHumidity,,,4022,48,,,SIR,10,%,
+r,,Umidita,ExhaustFanSensorHumidity,,,4022,48,,,SIR,10,%,
 r,,OutputSegnale,SignalOutput,,,4022,49,,,UIR,0=Off;1=On,,
-r,,UscitaRelè1,ExtRelayOutput_01,,,4022,4a,,,UIR,0=Off;1=On,,
-r,,UscitaRelè2,ExtRelayOutput_02,,,4022,4b,,,UIR,0=Off;1=On,,
+r,,UscitaRele1,ExtRelayOutput_01,,,4022,4a,,,UIR,0=Off;1=On,,
+r,,UscitaRele2,ExtRelayOutput_02,,,4022,4b,,,UIR,0=Off;1=On,,
 r,,IngressoAnalogico1,ExtAnaloqueInput_01,,,4022,4c,,,SIR,10,V,
 r,,IngressoAnalogico2,ExtAnaloqueInput_02,,,4022,4d,,,SIR,10,V,
 r,,UscitaAnalogica1,ExtAnaloqueOutput_01,,,4022,4e,,,SIR,10,V,
@@ -135,20 +135,20 @@ w,,TemperaturaBypassDallEsterno,BypassTempFromOutside,,,4080,05,,,SIR,10,°C,[mi
 r,,TemperaturaBypassDallEsterno,BypassTempFromOutside,,,4050,05,,,SIR,10,°C,,min,,SIR,10,°C,[min:70],max,,SIR,10,°C,[max:150],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:100]
 w,,IsteresiDiBypass,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
 r,,IsteresiDiBypass,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
-w,,ModalitàBoostBypass,BypassBoostMode,,,4080,4c,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModalitàBoostBypass,BypassBoostMode,,,4050,4c,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaBoostBypass,BypassBoostMode,,,4080,4c,,,UIR,,,[min:0;max:1;step:1;default:0]
+r,,ModalitaBoostBypass,BypassBoostMode,,,4050,4c,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,FlussoPreimpostatoBoostBypass,BypassBoostFlowPreset,,,4080,4d,,,UIR,,,[min:0;max:3;step:1;default:3]
 r,,FlussoPreimpostatoBoostBypass,BypassBoostFlowPreset,,,4050,4d,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:3]
-w,,TemperaturaAvvioModalitàCongelamento,FrostStartTemperature,,,4080,4e,,,SIR,10,°C,[min:-15;max:15;step:1;default:0]
-r,,TemperaturaAvvioModalitàCongelamento,FrostStartTemperature,,,4050,4e,,,SIR,10,°C,,min,,SIR,10,°C,[min:-15],max,,SIR,10,°C,[max:15],step,,SIR,10,°C,[step:1],default,,SIR,10,°C,[default:0]
+w,,TemperaturaAvvioModalitaCongelamento,FrostStartTemperature,,,4080,4e,,,SIR,10,°C,[min:-15;max:15;step:1;default:0]
+r,,TemperaturaAvvioModalitaCongelamento,FrostStartTemperature,,,4050,4e,,,SIR,10,°C,,min,,SIR,10,°C,[min:-15],max,,SIR,10,°C,[max:15],step,,SIR,10,°C,[step:1],default,,SIR,10,°C,[default:0]
 w,,TemperaturaDiMandataMinima,FrostMinInletTemperature,,,4080,62,,,SIR,10,°C,[min:70;max:220;step:5;default:100]
 r,,TemperaturaDiMandataMinima,FrostMinInletTemperature,,,4050,62,,,SIR,10,°C,,min,,SIR,10,°C,[min:70],max,,SIR,10,°C,[max:220],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:100]
 w,,GiorniPrimaDellAvvertimentoFiltro,FilterDaysBeforeWarning,,,4080,4f,,,UIR,,Day,[min:1;max:365;step:1;default:90]
 r,,GiorniPrimaDellAvvertimentoFiltro,FilterDaysBeforeWarning,,,4050,4f,,,UIR,,Day,,min,,UIR,,Day,[min:1],max,,UIR,,Day,[max:365],step,,UIR,,Day,[step:1],default,,UIR,,Day,[default:90]
-w,,ModalitàPreriscaldatoreEsterno,ExternalPreHeaterMode,,,4080,0a,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModalitàPreriscaldatoreEsterno,ExternalPreHeaterMode,,,4050,0a,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModalitàPostriscaldatoreEsterno,ExternalPostHeaterMode,,,4080,1e,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModalitàPostriscaldatoreEsterno,ExternalPostHeaterMode,,,4050,1e,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaPreriscaldatoreEsterno,ExternalPreHeaterMode,,,4080,0a,,,UIR,,,[min:0;max:1;step:1;default:0]
+r,,ModalitaPreriscaldatoreEsterno,ExternalPreHeaterMode,,,4050,0a,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaPostriscaldatoreEsterno,ExternalPostHeaterMode,,,4080,1e,,,UIR,,,[min:0;max:1;step:1;default:0]
+r,,ModalitaPostriscaldatoreEsterno,ExternalPostHeaterMode,,,4050,1e,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,TemperaturaPostRiscaldatore,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210]
 r,,TemperaturaPostRiscaldatore,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:300],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:210]
 w,,SensoriCO2Attivati,CO2SensorsActivated,,,4080,3c,,,UIR,0=no;1=yes,,[min:0;max:1;step:1;default:0]
@@ -171,40 +171,40 @@ w,,LimiteSuperioreSensoreCO24,CO2Sensor4UpperLimit,,,4080,3b,,,UIR,,ppm,[min:400
 r,,LimiteSuperioreSensoreCO24,CO2Sensor4UpperLimit,,,4050,3b,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
 w,,SensoreRHPresente,RHTSensorPresent,,,4080,32,,,UIR,,,[min:0;max:1;step:1;default:0]
 r,,SensoreRHPresente,RHTSensorPresent,,,4050,32,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
+w,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
+r,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
 w,,RiscaldamentoRecuperoCalore,CVWTWMode,,,4080,07,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
 r,,RiscaldamentoRecuperoCalore,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
 w,,TipoComunicazioneRS485,RS485Mode,,,4080,80,,,UIR,,,[min:0;max:2;step:1;default:1]
 r,,TipoComunicazioneRS485,RS485Mode,,,4050,80,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,IndirizzoSlaveModBus,ModbusSlaveAddress,,,4080,41,,,UIR,,,[min:1;max:247;step:1;default:20]
 r,,IndirizzoSlaveModBus,ModbusSlaveAddress,,,4050,41,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:247],step,,UIR,,,[step:1],default,,UIR,,,[default:20]
-w,,VelocitàModBus,ModbusSpeed,,,4080,42,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
-r,,VelocitàModBus,ModbusSpeed,,,4050,42,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
-w,,ParitàModBus,ModbusParity,,,4080,43,,,UIR,,,[min:0;max:2;step:1;default:1]
-r,,ParitàModBus,ModbusParity,,,4050,43,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,ModalitàOutputSegnale,SignalOutputMode,,,4080,61,,,UIR,,,[min:0;max:3;step:1;default:0]
-r,,ModalitàOutputSegnale,SignalOutputMode,,,4050,61,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,VelocitaModBus,ModbusSpeed,,,4080,42,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
+r,,VelocitaModBus,ModbusSpeed,,,4050,42,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
+w,,ParitaModBus,ModbusParity,,,4080,43,,,UIR,,,[min:0;max:2;step:1;default:1]
+r,,ParitaModBus,ModbusParity,,,4050,43,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,ModalitaOutputSegnale,SignalOutputMode,,,4080,61,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,ModalitaOutputSegnale,SignalOutputMode,,,4050,61,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,SelezioneIngresso1,Input1Mode,,,4080,0c,,,UIR,,,[min:0;max:1;step:1;default:0]
 r,,SelezioneIngresso1,Input1Mode,,,4050,0c,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,CondizioniIngressoDiContatto1,CN1Coupling,,,4080,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
 r,,CondizioniIngressoDiContatto1,CN1Coupling,,,4050,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
-w,,ModalitàVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4080,10,,,UIR,,,[min:0;max:8;step:1;default:0]
-r,,ModalitàVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4050,10,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4080,11,,,UIR,,,[min:0;max:8;step:1;default:0]
-r,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4050,11,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4080,10,,,UIR,,,[min:0;max:8;step:1;default:0]
+r,,ModalitaVentilatoreDiImmissioneIngressoDiContatto1,CN1Inlet,,,4050,10,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4080,11,,,UIR,,,[min:0;max:8;step:1;default:0]
+r,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto1,CN1Exhaust,,,4050,11,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,SelezioneIngresso2,Input2Mode,,,4080,12,,,UIR,,,[min:0;max:1;step:1;default:0]
 r,,SelezioneIngresso2,Input2Mode,,,4050,12,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,CondizioniIngressoDiContatto2,CN2Coupling,,,4080,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
 r,,CondizioniIngressoDiContatto2,CN2Coupling,,,4050,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
-w,,ModalitàVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4080,16,,,UIR,,,[min:0;max:8;step:1;default:0]
-r,,ModalitàVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4050,16,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4080,17,,,UIR,,,[min:0;max:8;step:1;default:0]
-r,,ModalitàVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4050,17,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModalitàIngressoAnalogico1,AnaInput1Mode,,,4080,70,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModalitàIngressoAnalogico1,AnaInput1Mode,,,4050,70,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModalitàIngressoAnalogico2,AnaInput2Mode,,,4080,71,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModalitàIngressoAnalogico2,AnaInput2Mode,,,4050,71,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4080,16,,,UIR,,,[min:0;max:8;step:1;default:0]
+r,,ModalitaVentilatoreDiImmissioneIngressoDiContatto2,CN2Inlet,,,4050,16,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4080,17,,,UIR,,,[min:0;max:8;step:1;default:0]
+r,,ModalitaVentilatoreDiEstrazioneIngressoDiContatto2,CN2Exhaust,,,4050,17,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaIngressoAnalogico1,AnaInput1Mode,,,4080,70,,,UIR,,,[min:0;max:1;step:1;default:0]
+r,,ModalitaIngressoAnalogico1,AnaInput1Mode,,,4050,70,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,ModalitaIngressoAnalogico2,AnaInput2Mode,,,4080,71,,,UIR,,,[min:0;max:1;step:1;default:0]
+r,,ModalitaIngressoAnalogico2,AnaInput2Mode,,,4050,71,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
 w,,TensioneMinimaIngresso1,Input1VMin,,,4080,0d,,,SIR,10,V,[min:0;max:100;step:5;default:0]
 r,,TensioneMinimaIngresso1,Input1VMin,,,4050,0d,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:0]
 w,,TensioneMassimaIngresso1,Input1VMax,,,4080,0e,,,SIR,10,V,[min:0;max:100;step:5;default:100]

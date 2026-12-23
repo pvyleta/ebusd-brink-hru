@@ -17,7 +17,7 @@
 *w,DecentralAir70,,,,[fill_your_slave_address_here],
 
 ## ALLGEMEINE HRU BEFEHLE ## (WTWCommands.cs - Einige davon sind möglicherweise nicht für dieses Gerät anwendbar, mit Vorsicht verwenden)
-w,,RücksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
+w,,RuecksetzenAufWerkseinstellung,FactoryReset,,,40ff,466163746f72795265736574
 w,,Fehlerliste,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,GespeicherteFehler,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,Ventilatorbetrieb,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
@@ -38,16 +38,16 @@ r,,Ventilatorgeschwindigkeit,SpeedFan,,,4022,02,,,UIR,,rpm,
 r,,Dipschalter,DipswitchValue,,,4022,04,,,UIR,,,
 r,,PositionStufenschalter,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,Ablufttemperatur,TemperatureInside,,,4022,07,,,SIR,10,°C,
-r,,Außenlufttemperatur,TemperatureOutside,,,4022,08,,,SIR,10,°C,
+r,,Aussenlufttemperatur,TemperatureOutside,,,4022,08,,,SIR,10,°C,
 r,,Durchsatzsollwert,FlowSetpoint,,,4022,09,,,UIR,,m³/h,
-r,,TatsächlicherDurchsatz,FlowActualValue,,,4022,0b,,,UIR,,m³/h,
+r,,TatsaechlicherDurchsatz,FlowActualValue,,,4022,0b,,,UIR,,m³/h,
 r,,StatusBypass,BypassStatus,,,4022,0e,,,UIR,0=Initializing;1=Opening;2=Closing;3=Open;4=Closed;5=Error;6=Calibrating;255=Error,,
 r,,StatusVorheizregister,PreheaterStatus,,,4022,0f,,,UIR,0=Initializing;1=Off;2=On,,
 r,,LeistungVorheizregister,PreheaterPower,,,4022,10,,,UIR,,%,
 r,,StatusFrostschutz,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
 r,,BetriebsstatusEBus,EBusPowerStatus,,,4022,17,,,UIR,0=PowerUp;1=Initialize;2=PowerOff;3=PowerOn;4=WaitForPowerOff;5=SlavePowerOff;255=Error,,
 r,,Filtermeldung,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
-r,,GedrückteTaste,UIFButtons,,,4022,19,,,UIR,,,
+r,,GedrueckteTaste,UIFButtons,,,4022,19,,,UIR,,,
 r,,ExternerKontakt,ExternalContact1,,,4022,1b,,,UIR,0=Off;1=On,,
 r,,RelativeFeuchteRHSensor,RHSensorValue,,,4022,20,,,SIR,10,%,
 r,,FeuchtesensorStatus,HumidityControlStatus,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
@@ -102,8 +102,8 @@ w,,AdresseModbusSlave,ModbusSlaveAddress,,,4080,44,,,SIR,,,[min:1;max:247;step:1
 r,,AdresseModbusSlave,ModbusSlaveAddress,,,4050,44,,,SIR,,,,min,,SIR,,,[min:1],max,,SIR,,,[max:247],step,,SIR,,,[step:1],default,,SIR,,,[default:20]
 w,,GeschwindigkeitModbus,ModbusSpeed,,,4080,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
 r,,GeschwindigkeitModbus,ModbusSpeed,,,4050,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
-w,,ParitätModbus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
-r,,ParitätModbus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
+w,,ParitaetModbus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
+r,,ParitaetModbus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
 w,,SchnittstelleModbus,ModbusInterface,,,4080,47,,,UIR,,,[min:0;max:1;step:1;default:1]
 r,,SchnittstelleModbus,ModbusInterface,,,4050,47,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,DurchsatzFeineinstellung,FlowTuning,,,4080,3d,,,UIR,,%,[min:75;max:125;step:1;default:100]

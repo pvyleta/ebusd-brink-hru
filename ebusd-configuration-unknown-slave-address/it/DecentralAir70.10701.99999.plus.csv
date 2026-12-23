@@ -34,7 +34,7 @@ r,,FlussoTotale,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UI
 r,,VersioneDelSoftware,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,VersioneSoftwarePlus,PlusSoftwareVersion,,,4022,f0,,,STR:13,,,
 r,,PosizioneVentilatore,VentilationMode,,,4022,01,,,UIR,0=Preset_01;1=Preset_02;2=Preset_03;3=Preset_04;4=Preset_05;240=AutoMode;254=Off,,
-r,,VelocitàDellaVentola,SpeedFan,,,4022,02,,,UIR,,rpm,
+r,,VelocitaDellaVentola,SpeedFan,,,4022,02,,,UIR,,rpm,
 r,,InterruttoreDip,DipswitchValue,,,4022,04,,,UIR,,,
 r,,PosizioneDelSelettore,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
 r,,TemperaturaInterna,TemperatureInside,,,4022,07,,,SIR,10,°C,
@@ -49,8 +49,8 @@ r,,StatoAlimentazioneEbus,EBusPowerStatus,,,4022,17,,,UIR,0=PowerUp;1=Initialize
 r,,NotificaFiltro,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
 r,,PulsantePremuto,UIFButtons,,,4022,19,,,UIR,,,
 r,,ContattoEsterno,ExternalContact1,,,4022,1b,,,UIR,0=Off;1=On,,
-r,,UmiditàRelativa,RHSensorValue,,,4022,20,,,SIR,10,%,
-r,,UmiditàBoostStato,HumidityControlStatus,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
+r,,UmiditaRelativa,RHSensorValue,,,4022,20,,,SIR,10,%,
+r,,UmiditaBoostStato,HumidityControlStatus,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,,
 r,,SetpointPWMVentola,PWMFan,,,4022,24,,,UIR,,,
 r,,StatoSensoreCO2,CO2SensorStatus,,,4022,38,,,UIR,0=Error;1=NotInitialized;2=Idle;3=WarmingUp;4=Running;5=Calibrating;6=SelfTest,,
 r,,ValoreSensoreCO2,CO2SensorValue,,,4022,39,,,UIR,,ppm,
@@ -86,12 +86,12 @@ w,,FunzionamentoValvolaBypass,BypassMode,,,4080,1b,,,UIR,0=Auto;1=Closed;2=Open,
 r,,FunzionamentoValvolaBypass,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,IGN:6,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
 w,,FlussoMassimoFiltro,FilterMaximumFlow,,,4080,1c,,,UIR,,m³/h,[min:0;max:2000;step:1;default:86]
 r,,FlussoMassimoFiltro,FilterMaximumFlow,,,4050,1c,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:2000],step,,UIR,,m³/h,[step:1],default,,UIR,,m³/h,[default:86]
-w,,IntensitàLed,LedIntensity,,,4080,1d,,,UIR,,%,[min:20;max:100;step:1;default:100]
-r,,IntensitàLed,LedIntensity,,,4050,1d,,,UIR,,%,,min,,UIR,,%,[min:20],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
+w,,IntensitaLed,LedIntensity,,,4080,1d,,,UIR,,%,[min:20;max:100;step:1;default:100]
+r,,IntensitaLed,LedIntensity,,,4050,1d,,,UIR,,%,,min,,UIR,,%,[min:20],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
 w,,IsteresiDiBypass,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
 r,,IsteresiDiBypass,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
-w,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,SensibilitàSensoreRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
+w,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
+r,,SensibilitaSensoreRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
 w,,LivelloSensoreCO2Basso,CO2SensorLowLevel,,,4080,48,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
 r,,LivelloSensoreCO2Basso,CO2SensorLowLevel,,,4050,48,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
 w,,LivelloSensoreCO2Alto,CO2SensorHighLevel,,,4080,49,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
@@ -100,10 +100,10 @@ w,,UscitaLuce,LightOutput,,,4080,56,,,UIR,,%,[min:0;max:100;step:1;default:0]
 r,,UscitaLuce,LightOutput,,,4050,56,,,UIR,,%,,min,,UIR,,%,[min:0],max,,UIR,,%,[max:100],step,,UIR,,%,[step:1],default,,UIR,,%,[default:0]
 w,,IndirizzoSlaveModBus,ModbusSlaveAddress,,,4080,44,,,SIR,,,[min:1;max:247;step:1;default:20]
 r,,IndirizzoSlaveModBus,ModbusSlaveAddress,,,4050,44,,,SIR,,,,min,,SIR,,,[min:1],max,,SIR,,,[max:247],step,,SIR,,,[step:1],default,,SIR,,,[default:20]
-w,,VelocitàModBus,ModbusSpeed,,,4080,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
-r,,VelocitàModBus,ModbusSpeed,,,4050,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
-w,,ParitàModBus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
-r,,ParitàModBus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
+w,,VelocitaModBus,ModbusSpeed,,,4080,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:4]
+r,,VelocitaModBus,ModbusSpeed,,,4050,45,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:4] - min/max/step fields of enum message omitted
+w,,ParitaModBus,ModbusParity,,,4080,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
+r,,ParitaModBus,ModbusParity,,,4050,46,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
 w,,InterfacciaModBus,ModbusInterface,,,4080,47,,,UIR,,,[min:0;max:1;step:1;default:1]
 r,,InterfacciaModBus,ModbusInterface,,,4050,47,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
 w,,RegolazioneDelFlusso,FlowTuning,,,4080,3d,,,UIR,,%,[min:75;max:125;step:1;default:100]

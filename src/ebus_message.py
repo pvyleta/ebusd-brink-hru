@@ -1,4 +1,4 @@
-from parse_xaml import get_name
+from parse_xaml import get_message_name
 
 MSG_TYPE_WRITE = 'w'
 MSG_TYPE_READ = 'r'
@@ -72,7 +72,7 @@ class EbusMessage:
     def dump(self, language: str, circuit: str = '', slave_address: str = '') -> str:
         # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
         id_str = pad_hex_string_from_number(self.id) if self.id else ''
-        result = f'{self.type},{circuit},{get_name(self.parameter_name, language)}{self.suffix},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
+        result = f'{self.type},{circuit},{get_message_name(self.parameter_name, language)}{self.suffix},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
         for field in self.fields:
             values_str = multiplier_to_divider(field.multiplier) if field.values == '' else field.values 
             result += f',{field.name},,{field.datatype},{values_str},{field.unit},{field.comment}'
