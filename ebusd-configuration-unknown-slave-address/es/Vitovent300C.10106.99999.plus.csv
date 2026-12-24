@@ -25,6 +25,7 @@ w,,ModoDeVentiladorDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=No
 w,,ModoDeVentiladorAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,ModoDeVentiladorAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
+w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
 r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,step,,UCH,,,,flow,,UIR,,m³/h,,unknown,,HEX:2,,,Not decoded yet
 r,,FlujoMaximoDeFiltro,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
 r,,UsoDelFiltroDias,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,

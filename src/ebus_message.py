@@ -147,6 +147,11 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
 
+    # Sets how the whole unit is controlled, not just the fan speed. Verified by altaraneu on Renovent Excellent 400 with Air Control disconnected (#3), read back
+    # with ControlStatus: 02 -> CO2, step 3, 85 m3/h; 00 -> standard, step 1, 50 m3/h; 02 -> back to CO2. Not known: whether it survives a power cut, and other units.
+    # Air Control also uses 01 (time program), but nobody has tried sending it, so it is not offered here.
+    EbusMessage('ControlType', 'ControlType', 0x40a2, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Standard;2=CO2', '', 'CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400')]),
+
     # Read-only. Air Control asks the unit this; the answer was seen on Excellent 300 (#4) and Excellent 400 (#3): TT SS FF FF xx xx
     # TT = control type as set with 40A2, SS = step (fan mode 1 = Reduced matched on Excellent 300), FFFF = air flow. The last two bytes are not understood
     # (30 00, 20 00 and 21 00 were seen), so they are given raw to help with decoding them.
@@ -160,7 +165,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # w,,ApplianceStatus,ApplianceStatus,,,40A1,,,,HEX:6,,,
 
     # # WTWCommandControlMode_HandleResponse sends 0x03 - can we figure out the meaning?
-    # w,,WTWControlMode,WTWControlMode,,,40A2,,,,UCH,,,
+    # w,,WTWControlMode,WTWControlMode,,,40A2,,,,UCH,,,   -> decoded as ControlType above
     # w,,WTWControlDemandStatus,WTWControlDemandStatus,,,40A3,,,,HEX:4,,,   -> sub-ID 0x02 decoded as FlowDemand above
     
     BrinkConfigEbusMessage('FilterNotificationFlow', 'parameterSetDescriptionFilterMaximumFlow',0x1c, 'r', False, 1000, '', 'm³'),
