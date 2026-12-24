@@ -1,0 +1,5 @@
+# Home Assistant's own rules for the entities ebusd announces over MQTT (tests/ha_check.py). Needs Python 3.14.
+# Raise the version from time to time: a newer Home Assistant can refuse what an older one accepted.
+homeassistant==2026.12.3
+# imported by Home Assistant's MQTT integration
+paho-mqtt==2.1.0

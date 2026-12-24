@@ -1,0 +1,58 @@
+name: Check configuration files
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ebusd ${{ matrix.ebusd }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest version the files are meant for, and the latest release
+        ebusd: ['23.3', '26.1']
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install mosquitto and what the ebusd build needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mosquitto mosquitto-clients libmosquitto-dev libssl-dev cmake g++
+
+      - name: Restore ebusd ${{ matrix.ebusd }}
+        id: ebusd
+        uses: actions/cache@v6
+        with:
+          path: ~/ebusd/ebusd
+          key: ebusd-${{ matrix.ebusd }}-ubuntu-24.04-${{ hashFiles('tests/build_ebusd.sh') }}
+
+      - name: Build ebusd ${{ matrix.ebusd }}
+        if: steps.ebusd.outputs.cache-hit != 'true'
+        run: tests/build_ebusd.sh ${{ matrix.ebusd }} ~/ebusd
+
+      - name: Install Home Assistant's rules
+        run: pip install -r tests/requirements.txt
+
+      - name: Check that the checks find planted mistakes
+        run: python tests/self_test.py --ebusd ~/ebusd/ebusd
+
+      - name: Check all configuration files
+        run: python tests/check.py --ebusd ~/ebusd/ebusd --require-ha

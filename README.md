@@ -97,6 +97,9 @@ Since Brink uses non-standard identification response (0704h message), it is not
 ## src
 Contains the python scripts used to parse the decompiled Brink Service Tool. They are not exactly pretty, but they do the jobs and they contain reasonable number of sanity checks. The scripts are expected to be run from the root repo directory, i.e. `python .\src\main.py`
 
+## tests
+Checks that run on every pull request with ebusd 23.3 and 26.1: every file is loaded, the English files are run against a simulated Brink device, and what ebusd announces to Home Assistant is checked with Home Assistant's own rules. See [tests/README.md](tests/README.md) for how to run them yourself and what to do when one fails.
+
 ## BCSServiceTool
 This folder is expected to be filled in with the decompiled binary.
 
