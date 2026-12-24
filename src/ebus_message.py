@@ -146,6 +146,11 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
+
+    # Read-only. Air Control asks the unit this; the answer was seen on Excellent 300 (#4) and Excellent 400 (#3): TT SS FF FF xx xx
+    # TT = control type as set with 40A2, SS = step (fan mode 1 = Reduced matched on Excellent 300), FFFF = air flow. The last two bytes are not understood
+    # (30 00, 20 00 and 21 00 were seen), so they are given raw to help with decoding them.
+    EbusMessage('ControlStatus', 'ControlStatus', 0x40ca, 0x01, 'r', [Field('type', 'UCH', 1, 1.0, '0=Standard;1=TimeProgram;2=CO2', ''), Field('step', 'UCH', 1, 1.0, '', ''), Field('flow', 'UIR', 2, 1.0, '', 'm³/h'), Field('unknown', 'HEX:2', 2, 1.0, '', '', 'Not decoded yet')]),
     
     # This is readable on Sky300, but it is virtual dpswitch on flair units, and seems to have no use elsewhere - definitely unable to figure out what it could mean...
     # BrinkConfigEbusMessage('DeviceType', 'parameterDescriptionDeviceType', 0x00, 'r', False, 1.0, '', ''),
