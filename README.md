@@ -53,7 +53,7 @@ If you find your device in this folder, you may consider yourself lucky - there 
 
 All files are provided with language mutations for English, German, French, Italian, Spanish, Dutch and Polish in the respective subdirectories.
 
-Besides the HRUs, there is one file per Brink eBUS CO2 sensor (`0a`, `0b`, `0d`, `0e` for sensors 1-4). Copy only those you have. These are the CO2 values when the sensors are wired for demand ventilation; the `CO2Sensor[1-4]Level` values of the HRU stay empty in that setup. The zone valve (`ValveT01`, in the folder below) was found at `09`.
+Besides the HRUs, there is one file per Brink eBUS CO2 sensor (`0a`, `0b`, `0d`, `0e` for sensors 1-4). Copy only those you have. These are the CO2 values when the sensors are wired for demand ventilation; the `CO2Sensor[1-4]Level` values of the HRU stay empty in that setup. The zone valve is `09.ValveT01.csv`; both users who reported its address found it at `09`. If yours is elsewhere, use the file from the folder below.
 
 ## ebusd-configuration-unknown-slave-address
 This folder contains all known Brink devices in all known SW versions and basic/plus variants of HW. 

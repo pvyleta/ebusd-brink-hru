@@ -165,11 +165,26 @@ def slave_and_circuit_comment(circuit: str, language: str) -> str:
     return comment
 
 
+def csv_common_commands(device_name: str, language: str) -> str:
+    file_str = ''
+    for msg in brink_wtw_commands_list:
+        if device_name == 'DecentralAir70' and msg.name == 'FilterNotificationFlow':
+            # This unit already defines this parameter later
+            continue
+        elif device_name in ['ValveT01', 'MultiRoomCtrlT01'] and msg.name not in ['FactoryReset', 'ResetNotifications', 'RequestErrorList']:
+            # Other than these messages are not meaningful for a valve
+            continue
+        file_str += msg.dump(language)
+    if device_name == 'ValveT01':
+        for msg in brink_valve_commands_list:
+            file_str += msg.dump(language)
+    return file_str
+
+
 def csv_known_device(sensors: list[Sensor], parameters: list[Parameter], device_name: str, language: str, is_plus: bool, slave_address: str = '') -> str:
     file_str = translations[language]['COMMENT_HEADER'] + '\n'+ str_slave_and_circuit_mask('r', device_name, slave_address) + str_slave_and_circuit_mask('w', device_name, slave_address)
     file_str += translations[language]['COMMENT_COMMON_COMMANDS']
-    for msg in brink_wtw_commands_list:
-        file_str += msg.dump(language)
+    file_str += csv_common_commands(device_name, language)
     file_str += translations[language]['COMMENT_CURRENT_STATE']
     file_str += csv_from_sensors(sensors, language)
     file_str += translations[language]['COMMENT_PARAMETERS']
@@ -220,17 +235,7 @@ def write_unknown_address_devices(device_models: dict[str, DeviceModel], languag
                     file_str += device_name_comment(device_name, subversion)
                     file_str += slave_and_circuit_comment(device_name, language)
                     file_str += translations[language]['COMMENT_COMMON_COMMANDS']
-                    for msg in brink_wtw_commands_list:
-                        if device_name == 'DecentralAir70' and msg.name == 'FilterNotificationFlow':
-                            # This unit already defines this parameter later
-                            continue
-                        elif device_name in ['ValveT01', 'MultiRoomCtrlT01'] and msg.name not in ['FactoryReset', 'ResetNotifications', 'RequestErrorList']:
-                            # Other than these messages are not meaningful for a valve
-                            continue
-                        file_str += msg.dump(language)
-                    if device_name == 'ValveT01':
-                        for msg in brink_valve_commands_list:
-                            file_str += msg.dump(language)
+                    file_str += csv_common_commands(device_name, language)
                     for version_range, sensors in device_model.sensors.items():
                         if version_range.contains(subversion):
                             file_str += translations[language]['COMMENT_CURRENT_STATE']

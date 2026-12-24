@@ -1,0 +1,80 @@
+# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+## Deze ebus-configuratie kan werken voor Ubbink, VisionAIR, WOLF CWL-serie, Viessmann en sommige andere systemen die gewoon opnieuw gelabelde Brink-apparaten zijn
+## bronnen:
+## - Origineel idee en enkele scheiders: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
+## - Brink Service Tool (gedecompileerd via Jetbrains DotPeak): https://www.brinkclimatesystems.nl/tools/software-brink-service-tool-en
+## - Renovent 150 Datasheet: https://manuals.plus/brink/renovent-sky-150-plus-mechanical-ventilation-with-heat-recovery-manual
+## - Modbus Module Datasheet: https://www.brinkclimatesystems.nl/documenten/modbus-uwa2-b-uwa2-e-installation-regulations-614882.pdf
+## Berichtnamen zijn gebaseerd op officiële Brink Service Tool vertalingen met verwijderde spaties en speciale tekens.
+## Berichtcommentaar is de naam van de parameter zoals intern in de code gebruikt (om te helpen als de vertaling zelf verwarrend is)
+## 
+## Voor ebusd-configuratiebestanden voor het complete Brink-portfolio ga naar https://github.com/pvyleta/ebusd-brink-hru
+
+*r,ValveT01,,,,09,
+*w,ValveT01,,,,09,
+
+## GEMEENSCHAPPELIJKE HRU COMMANDO'S ## (WTWCommands.cs - Sommige zijn mogelijk niet van toepassing op dit apparaat, gebruik met voorzichtigheid)
+w,,FabrieksinstellingenInstellen,FactoryReset,,,40ff,466163746f72795265736574
+w,,ResetMeldingen,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
+r,,FoutHistorie,RequestErrorList,,,4090,,,,HEX:18,,,
+w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
+r,,ZoneValveStatus,ZoneValveStatus,,,40a1,,,,IGN:1,,,,state,,UCH,3=Moving;4=InPosition,,,,,IGN:2,,,,zone,,UCH,0=Both;1=Zone1;2=Zone2,,
+
+## Huidige staat en sensoren ##
+r,,SoftwareVersie,SoftwareVersion,,,4022,00,,,STR:13,,,
+r,,ApparaatID,DeviceID,,,4022,80,,,UCH,,,
+r,,EBusAdressering,EBusAddressing,,,4022,50,,,ULR,,,
+r,,Serienummer,SerialNumber,,,4022,51,,,STR:12,,,
+r,,Bedieningstijd,OperatingTime,,,4022,83,,,ULR,,h,
+r,,StatusKlep,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
+r,,PositieKlep,ValvePosition,,,4022,81,,,UIR,,,
+r,,EindpositieStaptelling,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
+r,,PositieStaptelling,PositionStepCount,,,4022,8a,,,UIR,,Steps,
+r,,Looprichting,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
+r,,ZoneConfiguratieGeldig,ConfigurationValid,,,4022,8c,,,UIR,,,
+
+## Configuratieparameters ## (waarden tussen haakjes naast veld zijn definities van die veldwaarden uit Brink Service Tool.)
+w,,EBusGroepnummer,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]
+r,,EBusGroepnummer,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,EBusSlaveNummer,EBusSlaveNumber,,,4080,d1,,,UIR,,,[min:1;max:9;step:1;default:1]
+r,,EBusSlaveNummer,EBusSlaveNumber,,,4050,d1,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:9],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+w,,HeartbeatTimeOut,HeartBeatTimeout,,,4080,d2,,,UIR,,Minutes,[min:0;max:60;step:1;default:15]
+r,,HeartbeatTimeOut,HeartBeatTimeout,,,4050,d2,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:15]
+w,,PositieZone1,PositionZone01,,,4080,80,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,PositieZone1,PositionZone01,,,4050,80,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,PositieZone2,PositionZone02,,,4080,81,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,PositieZone2,PositionZone02,,,4050,81,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,VeiligePositie,SafePosition,,,4080,82,,,UIR,,,[min:0;max:3;step:1;default:0]
+r,,VeiligePositie,SafePosition,,,4050,82,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+w,,VerwachteEindpositie,ExpectedEndPosition,,,4080,83,,,UIR,,,[min:0;max:6000;step:1;default:2825]
+r,,VerwachteEindpositie,ExpectedEndPosition,,,4050,83,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:6000],step,,UIR,,,[step:1],default,,UIR,,,[default:2825]
+w,,Kalibreertolerantie,CalibrationTolerance,,,4080,84,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,Kalibreertolerantie,CalibrationTolerance,,,4050,84,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,Positietolerantie,PositionTolerance,,,4080,85,,,UIR,,,[min:0;max:200;step:1;default:50]
+r,,Positietolerantie,PositionTolerance,,,4050,85,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:200],step,,UIR,,,[step:1],default,,UIR,,,[default:50]
+w,,MaximaalDebiet,FlowMaximum,,,4080,86,,,UIR,,m³/h,[min:0;max:400;step:5;default:100]
+r,,MaximaalDebiet,FlowMaximum,,,4050,86,,,UIR,,m³/h,,min,,UIR,,m³/h,[min:0],max,,UIR,,m³/h,[max:400],step,,UIR,,m³/h,[step:5],default,,UIR,,m³/h,[default:100]
+w,,HoekEindpositie,EndPositionAngle,,,4080,87,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekEindpositie,EndPositionAngle,,,4050,87,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,AantalPosities,NrOfPositions,,,4080,88,,,UIR,,,[min:2;max:10;step:1;default:2]
+r,,AantalPosities,NrOfPositions,,,4050,88,,,UIR,,,,min,,UIR,,,[min:2],max,,UIR,,,[max:10],step,,UIR,,,[step:1],default,,UIR,,,[default:2]
+w,,HoekPositie0,PositionAngle00,,,4080,89,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie0,PositionAngle00,,,4050,89,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie1,PositionAngle01,,,4080,8a,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie1,PositionAngle01,,,4050,8a,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie2,PositionAngle02,,,4080,8b,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie2,PositionAngle02,,,4050,8b,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie3,PositionAngle03,,,4080,8c,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie3,PositionAngle03,,,4050,8c,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie4,PositionAngle04,,,4080,8d,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie4,PositionAngle04,,,4050,8d,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie5,PositionAngle05,,,4080,8e,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie5,PositionAngle05,,,4050,8e,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie6,PositionAngle06,,,4080,8f,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie6,PositionAngle06,,,4050,8f,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie7,PositionAngle07,,,4080,90,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie7,PositionAngle07,,,4050,90,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie8,PositionAngle08,,,4080,91,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie8,PositionAngle08,,,4050,91,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]
+w,,HoekPositie9,PositionAngle09,,,4080,92,,,UIR,,°,[min:0;max:360;step:1;default:180]
+r,,HoekPositie9,PositionAngle09,,,4050,92,,,UIR,,°,,min,,UIR,,°,[min:0],max,,UIR,,°,[max:360],step,,UIR,,°,[step:1],default,,UIR,,°,[default:180]

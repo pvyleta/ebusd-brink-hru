@@ -21,6 +21,7 @@ w,,ReinitialiserReglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
 w,,ReinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriqueDesErreurs,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
+r,,ZoneValveStatus,ZoneValveStatus,,,40a1,,,,IGN:1,,,,state,,UCH,3=Moving;4=InPosition,,,,,IGN:2,,,,zone,,UCH,0=Both;1=Zone1;2=Zone2,,
 
 ## État actuel et capteurs ##
 r,,VersionDuLogiciel,SoftwareVersion,,,4022,00,,,STR:13,,,

@@ -187,4 +187,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
 # Air Control repeats the command periodically; sending it once is enough to move the valve, re-sending it also reads the current state.
 brink_valve_commands_list: list[EbusMessage] = [
     EbusMessage('ZoneValve', 'ZoneValve', 0x40a1, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Both;1=Zone1;2=Zone2', '', 'Zone1 = living zone; Zone2 = sleeping (quiet) zone')]),
+    # Same message without data: the answer has the same format, but the valve should not move. This form comes from issue #3, where two users run it.
+    # Do not read with a data byte instead, as that is the command above.
+    EbusMessage('ZoneValveStatus', 'ZoneValveStatus', 0x40a1, None, 'r', [Field('', 'IGN:1', 1, 1.0, '', ''), Field('state', 'UCH', 1, 1.0, '3=Moving;4=InPosition', ''), Field('', 'IGN:2', 2, 1.0, '', ''), Field('zone', 'UCH', 1, 1.0, '0=Both;1=Zone1;2=Zone2', '')]),
 ]
