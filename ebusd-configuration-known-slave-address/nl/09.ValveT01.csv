@@ -17,7 +17,7 @@
 w,,FabrieksinstellingenInstellen,FactoryReset,,,40ff,466163746f72795265736574
 w,,ResetMeldingen,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,FoutHistorie,RequestErrorList,,,4090,,,,HEX:18,,,
-w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
+w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone; repeat every 1-2 min or the valve returns to SafePosition after HeartBeatTimeout
 
 ## Huidige staat en sensoren ##
 r,,SoftwareVersie,SoftwareVersion,,,4022,00,,,STR:13,,,
@@ -29,8 +29,8 @@ r,,StatusKlep,ValveStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=NotCalibrat
 r,,PositieKlep,ValvePosition,,,4022,81,,,UCH,,,
 r,,EindpositieStaptelling,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
 r,,PositieStaptelling,PositionStepCount,,,4022,8a,,,UIR,,Steps,
-r,,Looprichting,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
-r,,ZoneConfiguratieGeldig,ConfigurationValid,,,4022,8c,,,UIR,,,
+r,,Looprichting,RunDirection,,,4022,8b,,,UCH,0=CW;1=CCW,,
+r,,ZoneConfiguratieGeldig,ConfigurationValid,,,4022,8c,,,UCH,,,
 
 ## Configuratieparameters ## (waarden tussen haakjes naast veld zijn definities van die veldwaarden uit Brink Service Tool.)
 w,,EBusGroepnummer,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]

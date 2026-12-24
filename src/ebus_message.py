@@ -187,11 +187,12 @@ brink_wtw_commands_list: list[EbusMessage] = [
 ]
 
 # Zone valve (ValveT01, slave 0x09 on the bus with Excellent 400). Sniffed from Brink Air Control 510498, verified with Air Control disconnected
-# (commands sent from master address 0x31). One data byte selects the position; the valve answers with 7 bytes 00 SS 01 00 PP xx yy, where
-# SS = 03 moving / 04 stopped and PP = 00 both zones (middle) / 01 zone 1 / 02 zone 2. Travel takes ~45 s end to end, ~25 s to the middle.
-# Air Control repeats the command periodically; sending it once is enough to move the valve, re-sending it also reads the current state.
+# (commands sent from master address 0x31). One data byte selects the zone; the valve answers with 7 bytes 00 SS 01 00 ZZ PP MM, where
+# SS = 03 moving / 04 stopped, ZZ = zone (the one it is leaving while it moves), PP = position as in ValvePosition, MM = 01 while moving.
+# Travel takes about 35 s (both - zone 1), 55 s (zone 1 - zone 2) or 85 s (both - zone 2). Sending the same command again does not move a standing valve.
+# Without any message for HeartBeatTimeout (5 minutes on the tested valve) the valve goes back to SafePosition, so ZoneValve has to be repeated.
 brink_valve_commands_list: list[EbusMessage] = [
-    EbusMessage('ZoneValve', 'ZoneValve', 0x40a1, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Both;1=Zone1;2=Zone2', '', 'Zone1 = living zone; Zone2 = sleeping (quiet) zone')]),
-    # Do not add a read without data: it is answered with the same 7 bytes, but it also makes the valve move (tested on a real valve, issue #3).
+    EbusMessage('ZoneValve', 'ZoneValve', 0x40a1, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Both;1=Zone1;2=Zone2', '', 'Zone1 = living zone; Zone2 = sleeping (quiet) zone; repeat every 1-2 min or the valve returns to SafePosition after HeartBeatTimeout')]),
+    # Do not add a read without data: the valve treats it as 0 (both zones) and moves there (tested on a real valve, issue #3).
     # ValveStatus and ValvePosition (4022) read the state without moving it.
 ]

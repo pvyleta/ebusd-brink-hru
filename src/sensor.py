@@ -109,7 +109,7 @@ def check_converter(sensor: Sensor, device_name: str):
         sensor.converter = copy.deepcopy(converters_map['ConverterUInt16DipswitchValue'])
         sensor.converter_match = "patched"
     # The Service Tool data says two bytes, but a real valve answers with one: https://github.com/pvyleta/ebusd-brink-hru/issues/3
-    elif device_name == 'ValveT01' and sensor.name_current in ['CurrentValveStatus', 'CurrentValvePosition']:
+    elif device_name == 'ValveT01' and sensor.name_current in ['CurrentValveStatus', 'CurrentValvePosition', 'CurrentRunDirection', 'CurrentConfigurationValid']:
         sensor.converter.length = 1
         sensor.converter.type = "UCH"
         sensor.converter_match = "patched"
