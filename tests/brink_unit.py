@@ -1,0 +1,255 @@
+"""A simulated Brink device for the bus simulator.
+
+What it knows does not come from the CSV files under test:
+ - sensors (4022) and parameters (4050 read, 4080 write) come from dump/, the data parsed from the Brink Service Tool,
+ - everything else comes from the tables below, which hold only telegrams that were seen on a real device.
+
+A telegram the device does not know gets no answer, as on a real bus, and the check of that message fails.
+To add a message that is not in the Service Tool, add the telegram you saw on your device to COMMANDS.
+"""
+
+import json
+import os
+import re
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+LATEST = 99999
+UINT16_NONE = 0xFFFF  # ebusd shows these two as 'no value'
+INT16_NONE = -0x8000
+
+
+ANYTHING = object()  # for a value the checks cannot predict
+
+
+class Item:
+    """One value in an answer: where it is, and what ebusd should show for it (None: no value, ANYTHING: not checked)."""
+
+    def __init__(self, offset: int, length: int, expected):
+        self.offset = offset
+        self.length = length
+        self.expected = expected
+
+
+class Sensor:
+    def __init__(self, record: dict):
+        self.name: str = record['name']
+        self.id = int(record['id'], 16)
+        self.length = int(record['length'])
+        self.multiplier = float(record['multiplier'])
+        self.datatype: str | None = record['datatype']
+        self.values = parse_values(record['values'])
+
+    def raw(self):
+        """A value that tells a wrong type apart: negative where the device sends a signed number, large where unsigned.
+        It differs from sensor to sensor, so that a mixed up ID shows."""
+        if self.opaque():
+            return ('V1.08.06' + ' ' * self.length)[:self.length]
+        if self.values:
+            return max(self.values)
+        if self.datatype == 'Int16' and self.length == 2:
+            return -100 - self.id
+        if self.datatype == 'UInt16' and self.length > 1:
+            return 40000 + self.id
+        return 100 + self.id % 100  # one byte, or the Service Tool does not say whether it is signed
+
+    def opaque(self) -> bool:
+        """Text, or bytes the Service Tool gives no number format for."""
+        return self.datatype == 'String' or (self.datatype is None and self.length not in (1, 2, 4))
+
+    def answer(self) -> bytes:
+        raw = self.raw()
+        if isinstance(raw, str):
+            return raw.encode('ascii')
+        return raw.to_bytes(self.length, 'big', signed=raw < 0)
+
+    def items(self) -> list[Item]:
+        raw = self.raw()
+        if self.datatype is None and isinstance(raw, str):
+            return [Item(0, self.length, ANYTHING)]
+        return [Item(0, self.length, raw.strip() if isinstance(raw, str) else raw * self.multiplier)]
+
+
+class Parameter:
+    FIELDS = ['current', 'min', 'max', 'step', 'default']
+
+    def __init__(self, record: dict):
+        self.name: str = record['name']
+        self.id = int(record['id'], 16)
+        self.multiplier = float(record['multiplier'])
+        self.signed = record['datatype'] == 'Int16'
+        self.values = parse_values(record['values'])
+        self.raw = {field: int(record['field_' + field]) for field in self.FIELDS}
+
+    def answer(self) -> bytes:
+        return b''.join(self.raw[field].to_bytes(2, 'big', signed=self.signed) for field in self.FIELDS)
+
+    def items(self) -> list[Item]:
+        return [Item(2 * index, 2, self.shown(self.raw[field])) for index, field in enumerate(self.FIELDS)]
+
+    def shown(self, raw: int):
+        if raw == (INT16_NONE if self.signed else UINT16_NONE):
+            return None
+        return raw * self.multiplier
+
+    def accepts(self, raw: int) -> bool:
+        return self.raw['min'] <= raw <= self.raw['max']
+
+
+def parse_values(values: str | None) -> dict[int, str]:
+    result: dict[int, str] = {}
+    for pair in (values or '').split(';'):
+        if '=' in pair:
+            number, name = pair.split('=', 1)
+            result[int(number, 0)] = name
+    return result
+
+
+class Command:
+    """A telegram outside of the Service Tool data: PBSB, a pattern for the data in hex, the answer, and what the answer means."""
+
+    def __init__(self, pbsb: int, data: str, answer: str = '', items: list[Item] | None = None, seen_on: str = ''):
+        self.pbsb = pbsb
+        self.data = re.compile(data)
+        self.answer = bytes.fromhex(answer)
+        self.items = items or []
+        self.seen_on = seen_on
+
+
+# Telegrams of the heat recovery units. Sources are in src/ebus_message.py next to each message.
+HRU_COMMANDS = [
+    Command(0x40ff, '466163746f72795265736574', seen_on='Service Tool: factory reset is the text FactoryReset'),
+    Command(0x4091, '0000|0001|0100|0101', seen_on='Service Tool: reset of errors and of the filter warning'),
+    Command(0x4090, '', '00' * 18, [Item(0, 18, '00' * 18)], seen_on='Service Tool: error history'),
+    Command(0x40a1, '00000000|00010001|00020002|00030003', seen_on='Sky300: fan mode'),
+    Command(0x40a3, '01(00|01|02|03)[0-9a-f]{4}', seen_on='Excellent 400, issue #5: fan mode demand, last two bytes ignored'),
+    Command(0x40a3, '0200[0-9a-f]{4}', seen_on='Excellent 400, PR #7: flow demand in m3/h'),
+    Command(0x40cb, '0101000[0-3]', seen_on='Sky300 and Air Control: fixed fan mode'),
+    Command(0x40cb, '0100ffff', seen_on='Excellent 400, PR #7: release of the fixed fan mode'),
+    Command(0x40a2, '00|02', seen_on='Excellent 400, issue #3: control type; 01 was never sent to a unit'),
+    Command(0x40ca, '01', '020300553000', [Item(0, 1, 2), Item(1, 1, 3), Item(2, 2, 85), Item(4, 2, '3000')],
+            seen_on='Excellent 400, issue #3: CO2 control, step 3, 85 m3/h'),
+]
+
+# Zone valve: one data byte selects the zone, the valve answers 00 SS 01 00 ZZ PP MM. Without the data byte it moves to both zones,
+# so a telegram without data is not known here on purpose (issue #3).
+VALVE_COMMANDS = [
+    Command(0x40ff, '466163746f72795265736574', seen_on='Service Tool'),
+    Command(0x4091, '0000|0001|0100|0101', seen_on='Service Tool'),
+    Command(0x4090, '', '00' * 18, [Item(0, 18, '00' * 18)], seen_on='Service Tool'),
+    Command(0x40a1, '00|01|02', '00040100010200', seen_on='ValveT01, issue #3'),
+]
+
+# CO2 sensor: the level is the last two of six bytes; the limits are parameters 0x90 and 0x91 (src/co2_sensor.py, issue #3).
+CO2_SENSOR_COMMANDS = [
+    Command(0x40a1, '', '000000000258', [Item(4, 2, 600)], seen_on='CO2 sensor, issue #2'),
+]
+CO2_SENSOR_PARAMETERS = [
+    {'name': 'CO2LowerLimit', 'id': '0x90', 'multiplier': '1.0', 'datatype': 'UInt16', 'values': None,
+     'field_current': '800', 'field_min': '0', 'field_max': '2000', 'field_step': '10', 'field_default': '800'},
+    {'name': 'CO2UpperLimit', 'id': '0x91', 'multiplier': '1.0', 'datatype': 'UInt16', 'values': None,
+     'field_current': '1000', 'field_min': '0', 'field_max': '2000', 'field_step': '10', 'field_default': '1000'},
+]
+
+# Parameters that are read like the others but are not in the parameter tables of the Service Tool (src/ebus_message.py).
+# Raw values as a unit sends them: thousands of m3, days, 5 hours, thousands of m3.
+HRU_COUNTERS = [
+    {'name': 'FilterNotificationFlow', 'id': '0x1c', 'multiplier': '1000', 'field_current': '150'},
+    {'name': 'TotalFilterDays', 'id': '0x22', 'multiplier': '1', 'field_current': '42'},
+    {'name': 'TotalFilterFlow', 'id': '0x23', 'multiplier': '1000', 'field_current': '97'},
+    {'name': 'TotalOperatingHours', 'id': '0x24', 'multiplier': '5', 'field_current': '5800'},
+    {'name': 'TotalFlow', 'id': '0x25', 'multiplier': '1000', 'field_current': '4321'},
+]
+for _counter in HRU_COUNTERS:
+    _counter.update({'datatype': 'UInt16', 'values': None, 'field_min': '0', 'field_max': '65000', 'field_step': '1', 'field_default': '0'})
+
+# Where the datatype in dump/ is not what a device sends. Sensor name -> corrected fields of the record.
+# The Service Tool declares the duct pressures as Int16 but converts them with its UInt16 pressure converter (src/sensor.py).
+SENSOR_CORRECTIONS: dict[str, dict] = {
+    'PressureInlet': {'datatype': 'UInt16'},
+    'PressureExhaust': {'datatype': 'UInt16'},
+    'InletPressure': {'datatype': 'UInt16'},
+    'ExhaustPressure': {'datatype': 'UInt16'},
+}
+
+NOT_HRU = ('ValveT01', 'MultiRoomCtrlT01')
+
+
+class BrinkUnit:
+    def __init__(self, device: str, sensors: list[Sensor], parameters: list[Parameter], commands: list[Command]):
+        self.device = device
+        self.sensors = {sensor.id: sensor for sensor in sensors}
+        self.parameters = {parameter.id: parameter for parameter in parameters}
+        self.names: dict[tuple[type, int], set[str]] = {}  # the Service Tool has some IDs under two names
+        for item in sensors + parameters:
+            self.names.setdefault((type(item), item.id), set()).add(item.name)
+        self.commands = commands
+
+    def names_of(self, item) -> set[str]:
+        return self.names.get((type(item), item.id), set())
+
+    def find(self, pbsb: int, data: bytes):
+        """What answers this telegram: a Sensor, a Parameter, a Command, or None."""
+        if pbsb == 0x4022 and len(data) == 1:
+            return self.sensors.get(data[0])
+        if pbsb == 0x4050 and len(data) == 1:
+            return self.parameters.get(data[0])
+        if pbsb == 0x4080 and len(data) == 3:
+            return self.parameters.get(data[0])
+        for command in self.commands:
+            if command.pbsb == pbsb and command.data.fullmatch(data.hex()):
+                return command
+        return None
+
+    def answer(self, telegram) -> bytes | None:
+        pbsb = telegram.pb << 8 | telegram.sb
+        found = self.find(pbsb, telegram.data)
+        if found is None:
+            return None
+        if pbsb == 0x4080:
+            raw = int.from_bytes(telegram.data[1:], 'big', signed=found.signed)
+            if found.accepts(raw):  # a value out of the limits is acknowledged but not stored
+                found.raw['current'] = raw
+            return b''
+        if isinstance(found, Command):
+            return found.answer
+        return found.answer()
+
+
+_dump: dict[str, list[dict]] = {}
+
+
+def dump(name: str) -> list[dict]:
+    if name not in _dump:
+        with open(os.path.join(REPO, 'dump', name + '.json'), encoding='utf-8') as file:
+            _dump[name] = json.load(file)
+    return _dump[name]
+
+
+def versions_of(device: str) -> list[tuple[int, int]]:
+    """The software version ranges the dump has parameters for."""
+    return sorted({(int(r['first_version']), int(r['last_version'])) for r in dump('params') if r['device_name'] == device})
+
+
+def unit_for(device: str, first_version: int | None = None, last_version: int | None = None) -> BrinkUnit:
+    """The device as the Service Tool describes it for a range of software versions; without a range, the latest software."""
+    co2_sensor = re.fullmatch(r'CO2Sensor[1-4]', device)
+    if co2_sensor:
+        return BrinkUnit(device, [], [Parameter(record) for record in CO2_SENSOR_PARAMETERS], CO2_SENSOR_COMMANDS)
+    if first_version is None or last_version is None:
+        first_version = last_version = LATEST
+
+    def matching(records: list[dict]) -> list[dict]:
+        return [r for r in records if r['device_name'] == device
+                and int(r['first_version']) <= first_version and last_version <= int(r['last_version'])]
+
+    sensors = []
+    for record in matching(dump('sensors')):
+        record = dict(record, **SENSOR_CORRECTIONS.get(record['name'], {}))
+        sensors.append(Sensor(record))
+    parameters = [Parameter(record) for record in matching(dump('params'))]
+    if not sensors and not parameters:
+        raise LookupError(f'dump/ has nothing for {device} {first_version}-{last_version}')
+    if device not in NOT_HRU:
+        parameters += [Parameter(record) for record in HRU_COUNTERS]
+    return BrinkUnit(device, sensors, parameters, VALVE_COMMANDS if device == 'ValveT01' else HRU_COMMANDS)

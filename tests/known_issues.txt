@@ -1,0 +1,16 @@
+# Findings of tests/check.py that are known and do not fail the checks.
+# One per line: FILE-PATTERN :: TEXT          or, for one ebusd version only: FILE-PATTERN :: TEXT :: ebusd VERSION
+# A finding is known when its file matches the pattern (* matches anything) and the finding contains the text.
+# Remove a line when its finding is fixed; the report lists lines that matched nothing.
+
+# These files define a message name or a telegram twice. A running ebusd stops reading such a file at the second
+# definition, so only the first part of the file is in use (--checkconfig reads on and reports nothing).
+ebusd-configuration-unknown-slave-address/*/DecentralAir70.*.csv :: ERR: duplicate name
+ebusd-configuration-unknown-slave-address/*/Elan10.*.csv :: ERR: duplicate name
+ebusd-configuration-unknown-slave-address/*/Elan4.*.csv :: ERR: duplicate name
+ebusd-configuration-unknown-slave-address/*/Flair*.csv :: ERR: duplicate entry
+ebusd-configuration-unknown-slave-address/*/Vitovent300WH32S*.csv :: ERR: duplicate entry
+
+# ebusd 23.3 does not know %fieldnamemult of mqtt-hassio.cfg, so all fields of a message get the same name in Home Assistant.
+# Pull request 18 fixes it.
+ebusd-configuration-*/en/*.csv :: of the same device :: ebusd 23.3
