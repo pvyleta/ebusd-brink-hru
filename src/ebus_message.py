@@ -190,7 +190,8 @@ brink_wtw_commands_list: list[EbusMessage] = [
 
     # Sub-ID 0x01 of WTWControlDemandStatus (40A3); Air Control sends it on manual changes. The two trailing bytes vary in its frames, but the unit ignores them.
     # Verified on Renovent Excellent 400 without Air Control, where neither FanMode nor FanModeAlternative had any effect: https://github.com/pvyleta/ebusd-brink-hru/issues/5
-    # Did not work on Sky300. Air Control in CO2 mode overrides it with its own periodic 40A3 02 demand.
+    # Did not work on Sky300 (again on 2026-12-24: Sky300 Basic, S1.08.18, control type Standard - acknowledged, mode unchanged).
+    # Air Control in CO2 mode overrides it with its own periodic 40A3 02 demand.
     EbusMessage('FanModeDemand', 'parameterDescriptionFanMode', 0x40a3, 0x01, 'w', [Field('', 'UCH', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300'), Field('', 'IGN:2', 2, 1.0, '', '')], 'Demand'),
     
     # This one does not reset after one minute, at least in my Sky300 with latest SW; this is the message sent by Brink AirControl wall panel
@@ -199,6 +200,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # Releases the fixed mode set by FanModeAlternative (first byte after the ID 0x01 is an 'enable' flag: 01 = fixed mode, 00 = release with mode 0xffff).
     # Sniffed from Brink Air Control 510498 and verified on Renovent Excellent 400 (Air Control disconnected): after the release the unit follows its own control again.
     # The mode 0xffff is part of the ID, because ebusd reserves 0xffff as the 'no value' replacement of UIR and refuses to load a file that lists it as a value.
+    # Sky300 Basic (S1.08.18, 2026-12-24): acknowledged, but nothing visible when sent in High - mode and flow settings stayed for 2 minutes.
     EbusMessage('FanModeAlternativeRelease', 'parameterDescriptionFanMode', 0x40cb, 0x0100ffff, 'w', [], 'AlternativeRelease'),
 
     # WTWControlDemandStatus with sub-ID 0x02: requested air flow in m3/h. This is what Air Control 510498 sends every ~30 s in CO2 control mode.
@@ -206,6 +208,8 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # when it is not repeated, so it must be re-sent periodically (we use 30 s). The byte after 0x02 varies in the frames from Air Control (meaning unknown);
     # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
+    # No effect on Sky300 Basic (S1.08.18, 2026-12-24) in control type Standard: 120 m3/h sent three times 30 s apart, acknowledged, flow settings unchanged.
+    # Not tried there in control type CO2, which is what Air Control uses when it sends this.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
 
     # Sets how the whole unit is controlled, not just the fan speed. Verified by altaraneu on Renovent Excellent 400 with Air Control disconnected (#3), read back
@@ -216,6 +220,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # Read-only. Air Control asks the unit this; the answer was seen on Excellent 300 (#4) and Excellent 400 (#3): TT SS FF FF xx xx
     # TT = control type as set with 40A2, SS = step (fan mode 1 = Reduced matched on Excellent 300), FFFF = air flow. The last two bytes are not understood
     # (30 00, 20 00 and 21 00 were seen), so they are given raw to help with decoding them.
+    # Sky300 Basic (S1.08.18, 2026-12-24): 00 03 5a 00 20 00 in High with flow settings 80 in / 90 out, so the flow is the exhaust one; reading it changed nothing.
     EbusMessage('ControlStatus', 'ControlStatus', 0x40ca, 0x01, 'r', [Field('type', 'UCH', 1, 1.0, '0=Standard;1=TimeProgram;2=CO2', ''), Field('step', 'UCH', 1, 1.0, '', ''), Field('flow', 'UIR', 2, 1.0, '', 'm³/h'), Field('unknown', 'HEX:2', 2, 1.0, '', '', 'Not decoded yet')]),
     
     # This is readable on Sky300, but it is virtual dpswitch on flair units, and seems to have no use elsewhere - definitely unable to figure out what it could mean...

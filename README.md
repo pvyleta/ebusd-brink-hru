@@ -79,6 +79,20 @@ A message is named by the translation of its name in the Brink Service Tool, and
  - A common counter (`4050` `22`-`25`) is left out where the device has a sensor with the same name, e.g. the operating time of Flair (`4022 83`).
  - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are left out. The Service Tool gives them the ID of another sensor, and their real ID is not known.
 
+## Messages tried on real units
+The fan and control messages below are not in the Service Tool data. They were decoded from what Brink Air Control sends, and not every unit reacts to them. A unit acknowledges them even when it does nothing.
+
+| Message | Telegram | Works on | No effect on |
+|---|---|---|---|
+| `FanModeAlternative` | `40CB 0101` + mode | Sky300, one Excellent 400 | another Excellent 400 ([#5](https://github.com/pvyleta/ebusd-brink-hru/issues/5)) |
+| `FanModeAlternativeRelease` | `40CB 0100FFFF` | Excellent 400 | Sky300 (nothing visible when sent in High) |
+| `FanModeDemand` | `40A3 01` + mode | Excellent 400 | Sky300 |
+| `FlowDemand` | `40A3 0200` + m³/h | Excellent 400 | Sky300 in control type Standard |
+| `ControlType` | `40A2` + type | Excellent 400 | not tried elsewhere |
+| `ControlStatus` (read) | `40CA 01` | Excellent 300, Excellent 400, Sky300 | |
+
+Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
+
 ## Limits of written values
 Writable numbers carry their limits from the Brink Service Tool in the `range` column, in the unit of the value (e.g. `15-35:0.5` for the bypass temperature). ebusd 25.1 and newer refuse a write outside of these limits and pass min, max and step on to Home Assistant; older versions ignore the column. The limits belong to the SW version the file is made for, so with a file from `ebusd-configuration-known-slave-address` (latest SW, 'Plus' variant) they may differ from your unit. The `min` and `max` fields of the read message show what your unit reports itself.
 
