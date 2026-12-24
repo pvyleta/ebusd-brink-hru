@@ -99,7 +99,7 @@ CASES = [
          mqtt_change=replace('sensor,volume,total = m³$', 'sensor,volume,measurement = m³$')),
     Case('mqtt-hassio.cfg: the same name for every field of a message', SKY300,
          None, 'is also used by',
-         mqtt_change=replace('"name":"%name %fieldnamemult"', '"name":"%name"')),
+         mqtt_change=replace('"name":"%name %fieldname"', '"name":"%name"')),
 ]
 
 

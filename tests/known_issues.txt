@@ -10,7 +10,3 @@ ebusd-configuration-unknown-slave-address/*/Elan10.*.csv :: ERR: duplicate name
 ebusd-configuration-unknown-slave-address/*/Elan4.*.csv :: ERR: duplicate name
 ebusd-configuration-unknown-slave-address/*/Flair*.csv :: ERR: duplicate entry
 ebusd-configuration-unknown-slave-address/*/Vitovent300WH32S*.csv :: ERR: duplicate entry
-
-# ebusd 23.3 does not know %fieldnamemult of mqtt-hassio.cfg, so all fields of a message get the same name in Home Assistant.
-# Pull request 18 fixes it.
-ebusd-configuration-*/en/*.csv :: of the same device :: ebusd 23.3
