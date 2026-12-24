@@ -20,7 +20,7 @@
 w,,RestablecimientoDeLosAjustesDeFabrica,FactoryReset,,,40ff,466163746f72795265736574
 w,,RestablecerNotificaciones,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistorialDeErrores,RequestErrorList,,,4090,,,,HEX:18,,,
-w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
+w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone; repeat every 1-2 min or the valve returns to SafePosition after HeartBeatTimeout
 
 ## Estado actual y sensores ##
 r,,VersionDeSoftware,SoftwareVersion,,,4022,00,,,STR:13,,,
@@ -32,8 +32,8 @@ r,,EstadoDeValvula,ValveStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=NotCal
 r,,PosicionDeValvula,ValvePosition,,,4022,81,,,UCH,,,
 r,,RecuentoDePasosDePosicionFinal,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
 r,,RecuentoDePasosDePosicion,PositionStepCount,,,4022,8a,,,UIR,,Steps,
-r,,SentidoDeCarrera,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,
-r,,ConfiguracionDeZonaValida,ConfigurationValid,,,4022,8c,,,UIR,,,
+r,,SentidoDeCarrera,RunDirection,,,4022,8b,,,UCH,0=CW;1=CCW,,
+r,,ConfiguracionDeZonaValida,ConfigurationValid,,,4022,8c,,,UCH,,,
 
 ## Parámetros de configuración ## (los valores entre paréntesis junto al campo son definiciones de esos valores de campo del Herramienta de Servicio Brink.)
 w,,NumeroDeGrupoDeEBus,EBusGroupNumber,,,4080,d0,,,UIR,,,[min:1;max:8;step:1;default:1]

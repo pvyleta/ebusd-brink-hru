@@ -1385,13 +1385,13 @@ Sky300,10604,99999,SettingExhaustFlow,ExhaustFlowSetting,Abluftmenge,AjusteDeFlu
 Sky300,10604,99999,SettingInletFlow,InletFlowSetting,Zuluftmenge,AjusteDeFlujoDeEntrada,RéglageDuDébitDEntrée,ImpostazionePortataImmissione,ToevoerFlowSetting,UstawieniaNawiewu,0x09,m³/h,UInt16,1.0,,2
 Sky300,10604,99999,SoftwareVersion,SoftwareVersion,SoftwareVersion,VersiónDeSoftware,VersionDuLogiciel,VersioneDelSoftware,SoftwareVersie,WersjaOprogramowania,0x00,,String,1.0,,13
 Sky300,10604,99999,SwitchPosition,SwitchPosition,PositionStufenschalter,PosiciónDelInterruptor,PositionDuCommutateur,PosizioneDelSelettore,SchakelaarPositie,PrzełączyćPozycję,0x06,,UInt16,1.0,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,2
-ValveT01,0,99999,ConfigurationValid,ZoneConfigurationValid,ZonenkonfigurationGültig,ConfiguraciónDeZonaVálida,ConfigurationDeZoneValide,ConfigurazioneZonaValida,ZoneConfiguratieGeldig,KonfiguracjaStrefyPoprawna,0x8c,,UInt16,1.0,,2
+ValveT01,0,99999,ConfigurationValid,ZoneConfigurationValid,ZonenkonfigurationGültig,ConfiguraciónDeZonaVálida,ConfigurationDeZoneValide,ConfigurazioneZonaValida,ZoneConfiguratieGeldig,KonfiguracjaStrefyPoprawna,0x8c,,UInt16,1.0,,1
 ValveT01,0,99999,DeviceID,DeviceID,GeräteID,IDDeDispositivo,IdentifiantDuPériphérique,IDDispositivo,ApparaatID,IDUrządzenia,0x80,,UInt16,1.0,,1
 ValveT01,0,99999,EBusAddressing,EBusAddressing,EBusAdressierung,DirecciónDeEBus,AdressageEBus,IndirizzamentoEBus,EBusAdressering,AdresowanieEBus,0x50,,,1.0,,4
 ValveT01,0,99999,EndPositionStepCount,EndPositionStepCount,EndpositionSchrittzähler,RecuentoDePasosDePosiciónFinal,NombreDePasPositionDeFin,ConteggioFasiPosizioneFinale,EindpositieStaptelling,LiczbaStopniPozycjiKońcowej,0x89,Steps,UInt16,1.0,,2
 ValveT01,0,99999,OperatingTime,OperatingTime,Betriebsdauer,TiempoDeFuncionamiento,TempsDeFonctionnement,DurataDiFunzionamento,Bedieningstijd,CzasPracy,0x83,h,Int16,1.0,,4
 ValveT01,0,99999,PositionStepCount,PositionStepCount,PositionSchrittzähler,RecuentoDePasosDePosición,NombreDePasPosition,ConteggioFasiPosizione,PositieStaptelling,LiczbaStopniPozycji,0x8a,Steps,UInt16,1.0,,2
-ValveT01,0,99999,RunDirection,RunDirection,Laufrichtung,SentidoDeCarrera,SensDeLaCourse,DirezioneDiFunzionamento,Looprichting,KierunekBiegu,0x8b,,UInt16,1.0,0=CW;1=CCW,2
+ValveT01,0,99999,RunDirection,RunDirection,Laufrichtung,SentidoDeCarrera,SensDeLaCourse,DirezioneDiFunzionamento,Looprichting,KierunekBiegu,0x8b,,UInt16,1.0,0=CW;1=CCW,1
 ValveT01,0,99999,SerialNumber,SerialNumber,Seriennummer,NúmeroDeSerie,NuméroDeSérie,NumeroDiSerie,Serienummer,NumerSeryjny,0x51,,String,1.0,,12
 ValveT01,0,99999,SoftwareVersion,SoftwareVersion,SoftwareVersion,VersiónDeSoftware,VersionDuLogiciel,VersioneDelSoftware,SoftwareVersie,WersjaOprogramowania,0x00,,String,1.0,,13
 ValveT01,0,99999,ValvePosition,ValvePosition,Ventilstellung,PosiciónDeVálvula,PositionSoupape,PosizioneValvola,PositieKlep,PozycjaZaworu,0x81,,UInt16,1.0,,1

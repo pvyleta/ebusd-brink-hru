@@ -11,10 +11,13 @@
 ## Aby uzyskać pliki konfiguracyjne ebusd dla całego portfolio Brink, przejdź do https://github.com/pvyleta/ebusd-brink-hru
 
 *r,CO2Sensor1,,,,0a,
+*w,CO2Sensor1,,,,0a,
 
 ## Aktualny stan i czujniki ##
 r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,UIR,,ppm,
 
 ## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
+w,,CO2LowerLimit,CO2LowerLimit,,,4080,90,,,UIR,,ppm,[min:0;max:2000;step:10;default:800]
 r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
+w,,CO2UpperLimit,CO2UpperLimit,,,4080,91,,,UIR,,ppm,[min:0;max:2000;step:10;default:1000]
 r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,

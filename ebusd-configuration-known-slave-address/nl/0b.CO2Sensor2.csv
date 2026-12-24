@@ -11,10 +11,13 @@
 ## Voor ebusd-configuratiebestanden voor het complete Brink-portfolio ga naar https://github.com/pvyleta/ebusd-brink-hru
 
 *r,CO2Sensor2,,,,0b,
+*w,CO2Sensor2,,,,0b,
 
 ## Huidige staat en sensoren ##
 r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,UIR,,ppm,
 
 ## Configuratieparameters ## (waarden tussen haakjes naast veld zijn definities van die veldwaarden uit Brink Service Tool.)
+w,,CO2LowerLimit,CO2LowerLimit,,,4080,90,,,UIR,,ppm,[min:0;max:2000;step:10;default:800]
 r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
+w,,CO2UpperLimit,CO2UpperLimit,,,4080,91,,,UIR,,ppm,[min:0;max:2000;step:10;default:1000]
 r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,

@@ -194,7 +194,7 @@ def csv_known_device(sensors: list[Sensor], parameters: list[Parameter], device_
 
 def csv_co2_sensor(sensor: CO2Sensor, language: str) -> str:
     slave_address = f'{sensor.slave_address:02x}'
-    file_str = translations[language]['COMMENT_HEADER'] + '\n' + str_slave_and_circuit_mask('r', sensor.device_name, slave_address)
+    file_str = translations[language]['COMMENT_HEADER'] + '\n' + str_slave_and_circuit_mask('r', sensor.device_name, slave_address) + str_slave_and_circuit_mask('w', sensor.device_name, slave_address)
     file_str += translations[language]['COMMENT_CURRENT_STATE']
     file_str += co2_level_message.dump(language)
     file_str += translations[language]['COMMENT_PARAMETERS']
