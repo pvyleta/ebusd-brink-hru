@@ -78,6 +78,8 @@ Writable numbers carry their limits from the Brink Service Tool in the `range` c
 ## ebusd-mqtt
 Contains useful adaptation of the `mqtt-hassio.cfg` file from the ebus repo, that is suitable for controlling Brink HRUs. The original is aimed mostly at water heaters and not ventilation units, so it was extended.
 
+It is the file shipped with ebusd 26.1 with these changes: more message names pass the filter, writable messages are included, and air flow (m³/h), volume (m³), pressure (Pa), CO2 (ppm) and counters of hours and days get a matching Home Assistant device class.
+
 ## ebusd-scan
 This is work-in-progress. The hope is, that we would be able to automate the selection of right file in ebusd through properly scanning various fields in this file, however, after several tries, this looks like way more difficult thing to achieve, than originally thought. 
  
