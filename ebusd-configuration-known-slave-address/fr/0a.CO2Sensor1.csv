@@ -9,10 +9,13 @@
 ## Le commentaire du message est le nom du paramètre tel qu'utilisé en interne dans le code (pour aider si la traduction elle-même est déroutante)
 
 *r,CO2Sensor1,,,,0a,
+*w,CO2Sensor1,,,,0a,
 
 ## État actuel et capteurs ##
 r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,UIR,,ppm,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
+w,,CO2LowerLimit,CO2LowerLimit,,,4080,90,,,UIR,,ppm,[min:0;max:2000;step:10;default:800]
 r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
+w,,CO2UpperLimit,CO2UpperLimit,,,4080,91,,,UIR,,ppm,[min:0;max:2000;step:10;default:1000]
 r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
