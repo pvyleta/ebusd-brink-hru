@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Ta konfiguracja ebus może działać dla Ubbink, VisionAIR, serii WOLF CWL, Viessmann oraz niektórych innych systemów, które są po prostu przemarkowane urządzeniami Brink
 ## źródła:
 ## - Oryginalny pomysł i niektóre dzielniki: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -33,26 +33,26 @@ r,,StatusMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp
 r,,StatusKonfiguracjiMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
 
 ## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
-r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,LazienkaOpoznienieUruchomienia,BathroomStartDelay,,,4080,ab,,,UIR,,Minutes,[min:0;max:10;step:1;default:6]
-r,,LazienkaOpoznienieUruchomienia,BathroomStartDelay,,,4050,ab,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:10],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:6]
-w,,LazienkaCzasWybiegu,BathroomRunoutTime,,,4080,ac,,,UIR,,Minutes,[min:15;max:60;step:1;default:20]
-r,,LazienkaCzasWybiegu,BathroomRunoutTime,,,4050,ac,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:15],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:20]
-w,,KuchniaCzasWybiegu,KitchenRunoutTime,,,4080,ad,,,UIR,,Minutes,[min:0;max:60;step:1;default:30]
-r,,KuchniaCzasWybiegu,KitchenRunoutTime,,,4050,ad,,,UIR,,Minutes,,min,,UIR,,Minutes,[min:0],max,,UIR,,Minutes,[max:60],step,,UIR,,Minutes,[step:1],default,,UIR,,Minutes,[default:30]
-w,,KuchniaTypLacznikaWzmocnienia,KitchenSwitchType,,,4080,ae,,,UIR,,,[min:0;max:1;step:1;default:1]
-r,,KuchniaTypLacznikaWzmocnienia,KitchenSwitchType,,,4050,ae,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
+r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:8],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]
+w,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,LazienkaOpoznienieUruchomienia,BathroomStartDelay,,,4080,ab,,,UIR,,Minutes,[min:0;max:10;step:1;default:6],0-10:1
+r,,LazienkaOpoznienieUruchomienia,BathroomStartDelay,,,4050,ab,,,UIR,,Minutes,,,min,,UIR,,Minutes,[min:0],,max,,UIR,,Minutes,[max:10],,step,,UIR,,Minutes,[step:1],,default,,UIR,,Minutes,[default:6]
+w,,LazienkaCzasWybiegu,BathroomRunoutTime,,,4080,ac,,,UIR,,Minutes,[min:15;max:60;step:1;default:20],15-60:1
+r,,LazienkaCzasWybiegu,BathroomRunoutTime,,,4050,ac,,,UIR,,Minutes,,,min,,UIR,,Minutes,[min:15],,max,,UIR,,Minutes,[max:60],,step,,UIR,,Minutes,[step:1],,default,,UIR,,Minutes,[default:20]
+w,,KuchniaCzasWybiegu,KitchenRunoutTime,,,4080,ad,,,UIR,,Minutes,[min:0;max:60;step:1;default:30],0-60:1
+r,,KuchniaCzasWybiegu,KitchenRunoutTime,,,4050,ad,,,UIR,,Minutes,,,min,,UIR,,Minutes,[min:0],,max,,UIR,,Minutes,[max:60],,step,,UIR,,Minutes,[step:1],,default,,UIR,,Minutes,[default:30]
+w,,KuchniaTypLacznikaWzmocnienia,KitchenSwitchType,,,4080,ae,,,UIR,,,[min:0;max:1;step:1;default:1],0-1:1
+r,,KuchniaTypLacznikaWzmocnienia,KitchenSwitchType,,,4050,ae,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]

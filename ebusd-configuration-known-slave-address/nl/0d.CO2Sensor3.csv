@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Deze ebus-configuratie kan werken voor Ubbink, VisionAIR, WOLF CWL-serie, Viessmann en sommige andere systemen die gewoon opnieuw gelabelde Brink-apparaten zijn
 ## bronnen:
 ## - Origineel idee en enkele scheiders: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -14,10 +14,10 @@
 *w,CO2Sensor3,,,,0d,
 
 ## Huidige staat en sensoren ##
-r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,UIR,,ppm,
+r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,,UIR,,ppm,
 
 ## Configuratieparameters ## (waarden tussen haakjes naast veld zijn definities van die veldwaarden uit Brink Service Tool.)
-w,,CO2LowerLimit,CO2LowerLimit,,,4080,90,,,UIR,,ppm,[min:0;max:2000;step:10;default:800]
-r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
-w,,CO2UpperLimit,CO2UpperLimit,,,4080,91,,,UIR,,ppm,[min:0;max:2000;step:10;default:1000]
-r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
+w,,CO2LowerLimit,CO2LowerLimit,,,4080,90,,,UIR,,ppm,[min:0;max:2000;step:10;default:800],0-2000:10
+r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,,min,,UIR,,ppm,,,max,,UIR,,ppm,,,step,,UIR,,ppm,,,default,,UIR,,ppm,
+w,,CO2UpperLimit,CO2UpperLimit,,,4080,91,,,UIR,,ppm,[min:0;max:2000;step:10;default:1000],0-2000:10
+r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,,min,,UIR,,ppm,,,max,,UIR,,ppm,,,step,,UIR,,ppm,,,default,,UIR,,ppm,

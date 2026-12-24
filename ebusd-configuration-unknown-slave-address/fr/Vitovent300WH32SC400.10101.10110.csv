@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Cette configuration ebus peut fonctionner pour Ubbink, VisionAIR, les séries WOLF CWL, Viessmann et certains autres systèmes qui sont juste des dispositifs Brink re-marqués
 ## sources :
 ## - Idée originale et certains séparateurs : https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -21,17 +21,17 @@ w,,ReinitialiserReglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
 w,,ReinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriqueDesErreurs,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ModeVentilateur,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
-w,,ModeVentilateurDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,IGN:2,,,
+w,,ModeVentilateurDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,ModeVentilateurAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,ModeVentilateurAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
 w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,step,,UCH,,,,flow,,UIR,,m³/h,,unknown,,HEX:2,,,Not decoded yet
-r,,FiltreFluxMaximum,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,UtilisationDuFiltreJours,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
-r,,UtilisationDuFiltre,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,TempsDeFonctionnement,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,min,,UIR,-5,Hours,,max,,UIR,-5,Hours,,step,,UIR,-5,Hours,,default,,UIR,-5,Hours,
-r,,FluxTotal,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+r,,FiltreFluxMaximum,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,UtilisationDuFiltreJours,TotalFilterDays,,,4050,22,,,UIR,,Days,,,min,,UIR,,Days,,,max,,UIR,,Days,,,step,,UIR,,Days,,,default,,UIR,,Days,
+r,,UtilisationDuFiltre,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,TempsDeFonctionnement,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,,min,,UIR,-5,Hours,,,max,,UIR,-5,Hours,,,step,,UIR,-5,Hours,,,default,,UIR,-5,Hours,
+r,,FluxTotal,TotalFlow,,,4050,25,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
 
 ## État actuel et capteurs ##
 r,,VersionDuLogiciel,SoftwareVersion,,,4022,00,,,STR:13,,,
@@ -110,69 +110,69 @@ r,,VersionDuLogiciel,SoftwareVersionExtensionModule,,,4022,f6,,,STR:13,,,
 r,,VersionMateriel,HardwareVersionExtensionModule,,,4022,f7,,,STR:4,,,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
-w,,DebitDAirPosition0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50]
-r,,DebitDAirPosition0,FlowMode0,,,4050,21,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:0],max,,SIR,,m³/h,[max:50],step,,SIR,,m³/h,[step:50],default,,SIR,,m³/h,[default:50]
-w,,DebitDAirPosition1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:400;step:5;default:100]
-r,,DebitDAirPosition1,FlowMode1,,,4050,01,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:400],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:100]
-w,,DebitDAirPosition2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:400;step:5;default:200]
-r,,DebitDAirPosition2,FlowMode2,,,4050,02,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:400],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:200]
-w,,DebitDAirPosition3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:400;step:5;default:300]
-r,,DebitDAirPosition3,FlowMode3,,,4050,03,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:400],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:300]
+w,,DebitDAirPosition0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50],0-50:50
+r,,DebitDAirPosition0,FlowMode0,,,4050,21,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:0],,max,,SIR,,m³/h,[max:50],,step,,SIR,,m³/h,[step:50],,default,,SIR,,m³/h,[default:50]
+w,,DebitDAirPosition1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:400;step:5;default:100],50-400:5
+r,,DebitDAirPosition1,FlowMode1,,,4050,01,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:400],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:100]
+w,,DebitDAirPosition2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:400;step:5;default:200],50-400:5
+r,,DebitDAirPosition2,FlowMode2,,,4050,02,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:400],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:200]
+w,,DebitDAirPosition3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:400;step:5;default:300],50-400:5
+r,,DebitDAirPosition3,FlowMode3,,,4050,03,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:400],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:300]
 w,,DesequilibreAutorise,UnbalanceMode,,,4080,08,,,UIR,0=Not Permitted;1=Permitted,,[min:0;max:1;step:1;default:1]
-r,,DesequilibreAutorise,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,IGN:6,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
-w,,DesequilibreFixe,UnbalanceFlow,,,4080,09,,,UIR,10,%,[min:0;max:200;step:1;default:0]
-r,,DesequilibreFixe,UnbalanceFlow,,,4050,09,,,UIR,10,%,,min,,UIR,10,%,[min:0],max,,UIR,10,%,[max:200],step,,UIR,10,%,[step:1],default,,UIR,10,%,[default:0]
-w,,DecalageFluxEntree,FlowOffsetInlet,,,4080,4a,,,SIR,10,%,[min:-150;max:150;step:1;default:0]
-r,,DecalageFluxEntree,FlowOffsetInlet,,,4050,4a,,,SIR,10,%,,min,,SIR,10,%,[min:-150],max,,SIR,10,%,[max:150],step,,SIR,10,%,[step:1],default,,SIR,10,%,[default:0]
-w,,DecalageFluxEchappement,FlowOffsetExhaust,,,4080,4b,,,SIR,10,%,[min:-150;max:150;step:1;default:0]
-r,,DecalageFluxEchappement,FlowOffsetExhaust,,,4050,4b,,,SIR,10,%,,min,,SIR,10,%,[min:-150],max,,SIR,10,%,[max:150],step,,SIR,10,%,[step:1],default,,SIR,10,%,[default:0]
+r,,DesequilibreAutorise,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,,IGN:6,,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
+w,,DesequilibreFixe,UnbalanceFlow,,,4080,09,,,UIR,10,%,[min:0;max:200;step:1;default:0],0-20:0.1
+r,,DesequilibreFixe,UnbalanceFlow,,,4050,09,,,UIR,10,%,,,min,,UIR,10,%,[min:0],,max,,UIR,10,%,[max:200],,step,,UIR,10,%,[step:1],,default,,UIR,10,%,[default:0]
+w,,DecalageFluxEntree,FlowOffsetInlet,,,4080,4a,,,SIR,10,%,[min:-150;max:150;step:1;default:0],-15-15:0.1
+r,,DecalageFluxEntree,FlowOffsetInlet,,,4050,4a,,,SIR,10,%,,,min,,SIR,10,%,[min:-150],,max,,SIR,10,%,[max:150],,step,,SIR,10,%,[step:1],,default,,SIR,10,%,[default:0]
+w,,DecalageFluxEchappement,FlowOffsetExhaust,,,4080,4b,,,SIR,10,%,[min:-150;max:150;step:1;default:0],-15-15:0.1
+r,,DecalageFluxEchappement,FlowOffsetExhaust,,,4050,4b,,,SIR,10,%,,,min,,SIR,10,%,[min:-150],,max,,SIR,10,%,[max:150],,step,,SIR,10,%,[step:1],,default,,SIR,10,%,[default:0]
 w,,InterrupteurPositionParDefaut,SwitchDefaultPos,,,4080,40,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:1]
-r,,InterrupteurPositionParDefaut,SwitchDefaultPos,,,4050,40,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:1] - min/max/step fields of enum message omitted
+r,,InterrupteurPositionParDefaut,SwitchDefaultPos,,,4050,40,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:1] - min/max/step fields of enum message omitted
 w,,FonctionnementBypass,BypassMode,,,4080,1b,,,UIR,0=Auto;1=Closed;2=Open,,[min:0;max:2;step:1;default:0]
-r,,FonctionnementBypass,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,IGN:6,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
-w,,TemperatureDeDerivationDeLExterieur,BypassTempFromOutside,,,4080,05,,,SIR,10,°C,[min:70;max:150;step:1;default:100]
-r,,TemperatureDeDerivationDeLExterieur,BypassTempFromOutside,,,4050,05,,,SIR,10,°C,,min,,SIR,10,°C,[min:70],max,,SIR,10,°C,[max:150],step,,SIR,10,°C,[step:1],default,,SIR,10,°C,[default:100]
-w,,BypassHysteresis,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
-r,,BypassHysteresis,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
-w,,DerivationModeSuralimentation,BypassBoostMode,,,4080,4c,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,DerivationModeSuralimentation,BypassBoostMode,,,4050,4c,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,DerivationPrereglageFluxSuralimentation,BypassBoostFlowPreset,,,4080,4d,,,UIR,,,[min:0;max:3;step:1;default:3]
-r,,DerivationPrereglageFluxSuralimentation,BypassBoostFlowPreset,,,4050,4d,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:3]
-w,,TemperatureDeDepartModeGel,FrostStartTemperature,,,4080,4e,,,SIR,10,°C,[min:-15;max:15;step:1;default:0]
-r,,TemperatureDeDepartModeGel,FrostStartTemperature,,,4050,4e,,,SIR,10,°C,,min,,SIR,10,°C,[min:-15],max,,SIR,10,°C,[max:15],step,,SIR,10,°C,[step:1],default,,SIR,10,°C,[default:0]
-w,,TemperatureDAdmissionMinimum,FrostMinInletTemperature,,,4080,62,,,SIR,10,°C,[min:70;max:220;step:5;default:100]
-r,,TemperatureDAdmissionMinimum,FrostMinInletTemperature,,,4050,62,,,SIR,10,°C,,min,,SIR,10,°C,[min:70],max,,SIR,10,°C,[max:220],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:100]
-w,,JoursFiltreAvantAvertissement,FilterDaysBeforeWarning,,,4080,4f,,,UIR,,Day,[min:1;max:365;step:1;default:365]
-r,,JoursFiltreAvantAvertissement,FilterDaysBeforeWarning,,,4050,4f,,,UIR,,Day,,min,,UIR,,Day,[min:1],max,,UIR,,Day,[max:365],step,,UIR,,Day,[step:1],default,,UIR,,Day,[default:365]
-w,,ModePrechauffageExterne,ExternalPreHeaterMode,,,4080,0a,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModePrechauffageExterne,ExternalPreHeaterMode,,,4050,0a,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,ModePostChauffageExterne,ExternalPostHeaterMode,,,4080,1e,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,ModePostChauffageExterne,ExternalPostHeaterMode,,,4050,1e,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,TemperaturePostChauffage,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210]
-r,,TemperaturePostChauffage,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:300],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:210]
+r,,FonctionnementBypass,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,,IGN:6,,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
+w,,TemperatureDeDerivationDeLExterieur,BypassTempFromOutside,,,4080,05,,,SIR,10,°C,[min:70;max:150;step:1;default:100],7-15:0.1
+r,,TemperatureDeDerivationDeLExterieur,BypassTempFromOutside,,,4050,05,,,SIR,10,°C,,,min,,SIR,10,°C,[min:70],,max,,SIR,10,°C,[max:150],,step,,SIR,10,°C,[step:1],,default,,SIR,10,°C,[default:100]
+w,,BypassHysteresis,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20],0-5:0.5
+r,,BypassHysteresis,BypassTempHyst,,,4050,30,,,SIR,10,°C,,,min,,SIR,10,°C,[min:0],,max,,SIR,10,°C,[max:50],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:20]
+w,,DerivationModeSuralimentation,BypassBoostMode,,,4080,4c,,,UIR,,,[min:0;max:1;step:1;default:0],0-1:1
+r,,DerivationModeSuralimentation,BypassBoostMode,,,4050,4c,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,DerivationPrereglageFluxSuralimentation,BypassBoostFlowPreset,,,4080,4d,,,UIR,,,[min:0;max:3;step:1;default:3],0-3:1
+r,,DerivationPrereglageFluxSuralimentation,BypassBoostFlowPreset,,,4050,4d,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:3],,step,,UIR,,,[step:1],,default,,UIR,,,[default:3]
+w,,TemperatureDeDepartModeGel,FrostStartTemperature,,,4080,4e,,,SIR,10,°C,[min:-15;max:15;step:1;default:0],-1.5-1.5:0.1
+r,,TemperatureDeDepartModeGel,FrostStartTemperature,,,4050,4e,,,SIR,10,°C,,,min,,SIR,10,°C,[min:-15],,max,,SIR,10,°C,[max:15],,step,,SIR,10,°C,[step:1],,default,,SIR,10,°C,[default:0]
+w,,TemperatureDAdmissionMinimum,FrostMinInletTemperature,,,4080,62,,,SIR,10,°C,[min:70;max:220;step:5;default:100],7-22:0.5
+r,,TemperatureDAdmissionMinimum,FrostMinInletTemperature,,,4050,62,,,SIR,10,°C,,,min,,SIR,10,°C,[min:70],,max,,SIR,10,°C,[max:220],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:100]
+w,,JoursFiltreAvantAvertissement,FilterDaysBeforeWarning,,,4080,4f,,,UIR,,Day,[min:1;max:365;step:1;default:365],1-365:1
+r,,JoursFiltreAvantAvertissement,FilterDaysBeforeWarning,,,4050,4f,,,UIR,,Day,,,min,,UIR,,Day,[min:1],,max,,UIR,,Day,[max:365],,step,,UIR,,Day,[step:1],,default,,UIR,,Day,[default:365]
+w,,ModePrechauffageExterne,ExternalPreHeaterMode,,,4080,0a,,,UIR,,,[min:0;max:1;step:1;default:0],0-1:1
+r,,ModePrechauffageExterne,ExternalPreHeaterMode,,,4050,0a,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,ModePostChauffageExterne,ExternalPostHeaterMode,,,4080,1e,,,UIR,,,[min:0;max:1;step:1;default:0],0-1:1
+r,,ModePostChauffageExterne,ExternalPostHeaterMode,,,4050,1e,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,TemperaturePostChauffage,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210],15-30:0.5
+r,,TemperaturePostChauffage,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:300],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:210]
 w,,CapteursDeCO2Actives,CO2SensorsActivated,,,4080,3c,,,UIR,0=no;1=yes,,[min:0;max:1;step:1;default:0]
-r,,CapteursDeCO2Actives,CO2SensorsActivated,,,4050,3c,,,UIR,0=no;1=yes,,,,,IGN:6,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
-w,,CapteurDeCO21LimiteInferieure,CO2Sensor1LowerLimit,,,4080,34,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,CapteurDeCO21LimiteInferieure,CO2Sensor1LowerLimit,,,4050,34,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,CapteurDeCO21LimiteSuperieure,CO2Sensor1UpperLimit,,,4080,35,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,CapteurDeCO21LimiteSuperieure,CO2Sensor1UpperLimit,,,4050,35,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,CapteurDeCO22LimiteInferieure,CO2Sensor2LowerLimit,,,4080,36,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,CapteurDeCO22LimiteInferieure,CO2Sensor2LowerLimit,,,4050,36,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,CapteurDeCO22LimiteSuperieure,CO2Sensor2UpperLimit,,,4080,37,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,CapteurDeCO22LimiteSuperieure,CO2Sensor2UpperLimit,,,4050,37,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,CapteurDeCO23LimiteInferieure,CO2Sensor3LowerLimit,,,4080,38,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,CapteurDeCO23LimiteInferieure,CO2Sensor3LowerLimit,,,4050,38,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,CapteurDeCO23LimiteSuperieure,CO2Sensor3UpperLimit,,,4080,39,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,CapteurDeCO23LimiteSuperieure,CO2Sensor3UpperLimit,,,4050,39,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,CapteurDeCO24LimiteInferieure,CO2Sensor4LowerLimit,,,4080,3a,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,CapteurDeCO24LimiteInferieure,CO2Sensor4LowerLimit,,,4050,3a,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,CapteurDeCO24LimiteSuperieure,CO2Sensor4UpperLimit,,,4080,3b,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,CapteurDeCO24LimiteSuperieure,CO2Sensor4UpperLimit,,,4050,3b,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,CapteurRHPresent,RHTSensorPresent,,,4080,32,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,CapteurRHPresent,RHTSensorPresent,,,4050,32,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,SensibiliteCapteurRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,SensibiliteCapteurRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
+r,,CapteursDeCO2Actives,CO2SensorsActivated,,,4050,3c,,,UIR,0=no;1=yes,,,,,,IGN:6,,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
+w,,CapteurDeCO21LimiteInferieure,CO2Sensor1LowerLimit,,,4080,34,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,CapteurDeCO21LimiteInferieure,CO2Sensor1LowerLimit,,,4050,34,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,CapteurDeCO21LimiteSuperieure,CO2Sensor1UpperLimit,,,4080,35,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,CapteurDeCO21LimiteSuperieure,CO2Sensor1UpperLimit,,,4050,35,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,CapteurDeCO22LimiteInferieure,CO2Sensor2LowerLimit,,,4080,36,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,CapteurDeCO22LimiteInferieure,CO2Sensor2LowerLimit,,,4050,36,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,CapteurDeCO22LimiteSuperieure,CO2Sensor2UpperLimit,,,4080,37,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,CapteurDeCO22LimiteSuperieure,CO2Sensor2UpperLimit,,,4050,37,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,CapteurDeCO23LimiteInferieure,CO2Sensor3LowerLimit,,,4080,38,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,CapteurDeCO23LimiteInferieure,CO2Sensor3LowerLimit,,,4050,38,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,CapteurDeCO23LimiteSuperieure,CO2Sensor3UpperLimit,,,4080,39,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,CapteurDeCO23LimiteSuperieure,CO2Sensor3UpperLimit,,,4050,39,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,CapteurDeCO24LimiteInferieure,CO2Sensor4LowerLimit,,,4080,3a,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,CapteurDeCO24LimiteInferieure,CO2Sensor4LowerLimit,,,4050,3a,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,CapteurDeCO24LimiteSuperieure,CO2Sensor4UpperLimit,,,4080,3b,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,CapteurDeCO24LimiteSuperieure,CO2Sensor4UpperLimit,,,4050,3b,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,CapteurRHPresent,RHTSensorPresent,,,4080,32,,,UIR,,,[min:0;max:1;step:1;default:0],0-1:1
+r,,CapteurRHPresent,RHTSensorPresent,,,4050,32,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,SensibiliteCapteurRH,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0],-2-2:1
+r,,SensibiliteCapteurRH,RHTSensorSensitivity,,,4050,33,,,SIR,,,,,min,,SIR,,,[min:-2],,max,,SIR,,,[max:2],,step,,SIR,,,[step:1],,default,,SIR,,,[default:0]
 w,,CCRecuperationDeChaleur,CVWTWMode,,,4080,07,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
-r,,CCRecuperationDeChaleur,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
-w,,ModeSortieSignal,SignalOutputMode,,,4080,61,,,UIR,,,[min:0;max:3;step:1;default:0]
-r,,ModeSortieSignal,SignalOutputMode,,,4050,61,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
+r,,CCRecuperationDeChaleur,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
+w,,ModeSortieSignal,SignalOutputMode,,,4080,61,,,UIR,,,[min:0;max:3;step:1;default:0],0-3:1
+r,,ModeSortieSignal,SignalOutputMode,,,4050,61,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:3],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]

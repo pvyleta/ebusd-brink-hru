@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Ta konfiguracja ebus może działać dla Ubbink, VisionAIR, serii WOLF CWL, Viessmann oraz niektórych innych systemów, które są po prostu przemarkowane urządzeniami Brink
 ## źródła:
 ## - Oryginalny pomysł i niektóre dzielniki: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -33,18 +33,18 @@ r,,StatusMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp
 r,,StatusKonfiguracjiMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
 
 ## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
-r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:8],step,,UIR,,,[step:1],default,,UIR,,,[default:1]
-w,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
-w,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600]
-r,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,min,,UIR,,ppm,[min:0],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:10],default,,UIR,,ppm,[default:600]
+r,,NumerGrupyEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:8],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]
+w,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4080,a0,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMKuchnia,PPMThresholdKitchen,,,4050,a0,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4080,a1,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka1,PPMThresholdUnit01,,,4050,a1,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4080,a2,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka2,PPMThresholdUnit02,,,4050,a2,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4080,a3,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka3,PPMThresholdUnit03,,,4050,a3,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4080,a4,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka4,PPMThresholdUnit04,,,4050,a4,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4080,a5,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka5,PPMThresholdUnit05,,,4050,a5,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]
+w,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4080,a6,,,UIR,,ppm,[min:0;max:2000;step:10;default:600],0-2000:10
+r,,WartoscProgowaPPMJednostka6,PPMThresholdUnit06,,,4050,a6,,,UIR,,ppm,,,min,,UIR,,ppm,[min:0],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:10],,default,,UIR,,ppm,[default:600]

@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Cette configuration ebus peut fonctionner pour Ubbink, VisionAIR, les séries WOLF CWL, Viessmann et certains autres systèmes qui sont juste des dispositifs Brink re-marqués
 ## sources :
 ## - Idée originale et certains séparateurs : https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -21,17 +21,17 @@ w,,ReinitialiserReglagesDUsine,FactoryReset,,,40ff,466163746f72795265736574
 w,,ReinitialiserLesNotifications,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriqueDesErreurs,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ModeVentilateur,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
-w,,ModeVentilateurDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,IGN:2,,,
+w,,ModeVentilateurDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,ModeVentilateurAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,ModeVentilateurAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
 w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,step,,UCH,,,,flow,,UIR,,m³/h,,unknown,,HEX:2,,,Not decoded yet
-r,,FiltreFluxMaximum,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,UtilisationDuFiltreJours,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
-r,,UtilisationDuFiltre,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,TempsDeFonctionnement,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,min,,UIR,-5,Hours,,max,,UIR,-5,Hours,,step,,UIR,-5,Hours,,default,,UIR,-5,Hours,
-r,,FluxTotal,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+r,,FiltreFluxMaximum,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,UtilisationDuFiltreJours,TotalFilterDays,,,4050,22,,,UIR,,Days,,,min,,UIR,,Days,,,max,,UIR,,Days,,,step,,UIR,,Days,,,default,,UIR,,Days,
+r,,UtilisationDuFiltre,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,TempsDeFonctionnement,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,,min,,UIR,-5,Hours,,,max,,UIR,-5,Hours,,,step,,UIR,-5,Hours,,,default,,UIR,-5,Hours,
+r,,FluxTotal,TotalFlow,,,4050,25,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
 
 ## État actuel et capteurs ##
 r,,ModeVentilateur,FanMode,,,4022,01,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High;4=Auto,,
@@ -75,29 +75,29 @@ r,,StatutCapteurDeCO24,CO2Sensor4Status,,,4022,2e,,,UIR,0=Error;1=NotInitialized
 r,,NiveauCapteurDeCO24,CO2Sensor4Value,,,4022,2f,,,UIR,,ppm,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
-w,,DebitDAirPosition0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50]
-r,,DebitDAirPosition0,FlowMode0,,,4050,21,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:0],max,,SIR,,m³/h,[max:50],step,,SIR,,m³/h,[step:50],default,,SIR,,m³/h,[default:50]
-w,,DebitDAirPosition1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:300;step:5;default:100]
-r,,DebitDAirPosition1,FlowMode1,,,4050,01,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:100]
-w,,DebitDAirPosition2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:300;step:5;default:150]
-r,,DebitDAirPosition2,FlowMode2,,,4050,02,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:150]
-w,,DebitDAirPosition3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:300;step:5;default:225]
-r,,DebitDAirPosition3,FlowMode3,,,4050,03,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:225]
-w,,TemperatureDeBypass,BypassTemp,,,4080,04,,,SIR,10,°C,[min:150;max:350;step:5;default:240]
-r,,TemperatureDeBypass,BypassTemp,,,4050,04,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:350],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:240]
-w,,BypassHysteresis,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
-r,,BypassHysteresis,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
+w,,DebitDAirPosition0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50],0-50:50
+r,,DebitDAirPosition0,FlowMode0,,,4050,21,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:0],,max,,SIR,,m³/h,[max:50],,step,,SIR,,m³/h,[step:50],,default,,SIR,,m³/h,[default:50]
+w,,DebitDAirPosition1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:300;step:5;default:100],50-300:5
+r,,DebitDAirPosition1,FlowMode1,,,4050,01,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:100]
+w,,DebitDAirPosition2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:300;step:5;default:150],50-300:5
+r,,DebitDAirPosition2,FlowMode2,,,4050,02,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:150]
+w,,DebitDAirPosition3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:300;step:5;default:225],50-300:5
+r,,DebitDAirPosition3,FlowMode3,,,4050,03,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:225]
+w,,TemperatureDeBypass,BypassTemp,,,4080,04,,,SIR,10,°C,[min:150;max:350;step:5;default:240],15-35:0.5
+r,,TemperatureDeBypass,BypassTemp,,,4050,04,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:350],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:240]
+w,,BypassHysteresis,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20],0-5:0.5
+r,,BypassHysteresis,BypassTempHyst,,,4050,30,,,SIR,10,°C,,,min,,SIR,10,°C,[min:0],,max,,SIR,10,°C,[max:50],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:20]
 w,,FonctionnementBypass,BypassMode,,,4080,1b,,,UIR,0=Auto;1=Closed;2=Open,,[min:0;max:2;step:1;default:0]
-r,,FonctionnementBypass,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,IGN:6,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
+r,,FonctionnementBypass,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,,IGN:6,,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
 w,,CCRecuperationDeChaleur,CVWTWMode,,,4080,07,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
-r,,CCRecuperationDeChaleur,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
+r,,CCRecuperationDeChaleur,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
 w,,DesequilibreAutorise,UnbalanceMode,,,4080,08,,,UIR,0=Not Permitted;1=Permitted,,[min:0;max:1;step:1;default:1]
-r,,DesequilibreAutorise,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,IGN:6,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
-w,,DesequilibreFixe,UnbalanceFlow,,,4080,09,,,SIR,,m³/h,[min:-100;max:100;step:1;default:0]
-r,,DesequilibreFixe,UnbalanceFlow,,,4050,09,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:-100],max,,SIR,,m³/h,[max:100],step,,SIR,,m³/h,[step:1],default,,SIR,,m³/h,[default:0]
-w,,TypeDeChauffageSupplementaire,ExtraHeaterType,,,4080,0a,,,UIR,,,[min:0;max:2;step:1;default:0]
-r,,TypeDeChauffageSupplementaire,ExtraHeaterType,,,4050,0a,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,TemperaturePostChauffage,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210]
-r,,TemperaturePostChauffage,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:300],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:210]
+r,,DesequilibreAutorise,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,,IGN:6,,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
+w,,DesequilibreFixe,UnbalanceFlow,,,4080,09,,,SIR,,m³/h,[min:-100;max:100;step:1;default:0],-100-100:1
+r,,DesequilibreFixe,UnbalanceFlow,,,4050,09,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:-100],,max,,SIR,,m³/h,[max:100],,step,,SIR,,m³/h,[step:1],,default,,SIR,,m³/h,[default:0]
+w,,TypeDeChauffageSupplementaire,ExtraHeaterType,,,4080,0a,,,UIR,,,[min:0;max:2;step:1;default:0],0-2:1
+r,,TypeDeChauffageSupplementaire,ExtraHeaterType,,,4050,0a,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:2],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,TemperaturePostChauffage,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210],15-30:0.5
+r,,TemperaturePostChauffage,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:300],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:210]
 w,,SelectionDEntree1,Input1Mode,,,4080,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[min:0;max:4;step:1;default:0]
-r,,SelectionDEntree1,Input1Mode,,,4050,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,IGN:6,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:0] - min/max/step fields of enum message omitted
+r,,SelectionDEntree1,Input1Mode,,,4050,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,,IGN:6,,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:0] - min/max/step fields of enum message omitted
