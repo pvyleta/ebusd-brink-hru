@@ -9,7 +9,7 @@ import jsonpickle # type: ignore
 from model import Sensor, INT16, UINT16, DeviceModel, VersionRange, VersionBase
 from parameter import Parameter
 from known_devices import known_devices
-from co2_sensor import CO2Sensor, co2_sensors, co2_level_message
+from co2_sensor import CO2Sensor, co2_sensors, co2_level_message, co2_limit_messages
 from sw_version import sw_version_to_friendly_str
 from ebus_message import multiplier_to_divider, brink_wtw_commands_list, brink_valve_commands_list
 from parse_xaml import get_name, get_message_name
@@ -197,6 +197,9 @@ def csv_co2_sensor(sensor: CO2Sensor, language: str) -> str:
     file_str = translations[language]['COMMENT_HEADER'] + '\n' + str_slave_and_circuit_mask('r', sensor.device_name, slave_address)
     file_str += translations[language]['COMMENT_CURRENT_STATE']
     file_str += co2_level_message.dump(language)
+    file_str += translations[language]['COMMENT_PARAMETERS']
+    for msg in co2_limit_messages:
+        file_str += msg.dump(language)
     return file_str
 
 

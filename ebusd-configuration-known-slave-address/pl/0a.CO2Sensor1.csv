@@ -14,3 +14,7 @@
 
 ## Aktualny stan i czujniki ##
 r,,CO2Level,CO2Level,,,40a1,,,,IGN:4,,,,,,UIR,,ppm,
+
+## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
+r,,CO2LowerLimit,CO2LowerLimit,,,4050,90,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
+r,,CO2UpperLimit,CO2UpperLimit,,,4050,91,,,UIR,,ppm,,min,,UIR,,ppm,,max,,UIR,,ppm,,step,,UIR,,ppm,,default,,UIR,,ppm,
