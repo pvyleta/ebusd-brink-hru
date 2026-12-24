@@ -11,7 +11,7 @@ from parameter import Parameter
 from known_devices import known_devices
 from co2_sensor import CO2Sensor, co2_sensors, co2_level_message, co2_limit_messages
 from sw_version import sw_version_to_friendly_str
-from ebus_message import multiplier_to_divider, brink_wtw_commands_list, brink_valve_commands_list
+from ebus_message import multiplier_to_divider, range_from_limits, csv_fields, brink_wtw_commands_list, brink_valve_commands_list
 from parse_xaml import get_name, get_message_name
 from comments_translations import translations
 
@@ -19,7 +19,9 @@ DEPRECATED_DIR = "ebusd-configuration-deprecated"
 DUMP_DIR = "dump"
 DEVICES_UNKNOWN_DIR = "ebusd-configuration-unknown-slave-address"
 DEVICES_KNOWN_DIR = "ebusd-configuration-known-slave-address"
-CSV_HEADER = '# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment\n'
+# The first line of a file names the columns for ebusd; a line starting with # would not count. The columns from *name on repeat for every field.
+# ebusd older than 25.1 does not know the range column and ignores it.
+CSV_HEADER = 'type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range\n'
 
 
 SensorDump = namedtuple('SensorDump', ['device_name', 'first_version', 'last_version', 'name', 'display_name_en', 'display_name_de', 'display_name_es', 'display_name_fr', 'display_name_it', 'display_name_nl', 'display_name_pl', 'id', 'unit', 'datatype', 'multiplier', 'values', 'length'])
@@ -103,22 +105,36 @@ def csv_line_sensor(sensor: Sensor, language: str, device_name: str, slave_addre
 
 
 def csv_line_parameters_read(param: Parameter, language: str, device_name: str, slave_address: str) -> str:
-    # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
+    # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,range
     datatype = convert_to_ebus_datatype(param.datatype)
     if values := param.values:
         comment = f'[default:{param.field_default}] - min/max/step fields of enum message omitted'
-        return f'r,{device_name},{get_message_name('parameterSetDescription' + param.name, language)},{param.name},,{slave_address},4050,{param.id:02x},,,{datatype},{values},{param.unit},,,,IGN:6,,,,default,,{datatype},{values},{param.unit},{comment}\n'
+        fields = [
+            ['', '', datatype, values, param.unit, '', ''],
+            ['', '', 'IGN:6', '', '', '', ''],
+            ['default', '', datatype, values, param.unit, comment, ''],
+        ]
     else:
         values = multiplier_to_divider(param.multiplier)
-        return f'r,{device_name},{get_message_name('parameterSetDescription' + param.name, language)},{param.name},,{slave_address},4050,{param.id:02x},,,{datatype},{values},{param.unit},,min,,{datatype},{values},{param.unit},[min:{param.field_min}],max,,{datatype},{values},{param.unit},[max:{param.field_max}],step,,{datatype},{values},{param.unit},[step:{param.field_step}],default,,{datatype},{values},{param.unit},[default:{param.field_default}]\n'
+        fields = [
+            ['', '', datatype, values, param.unit, '', ''],
+            ['min', '', datatype, values, param.unit, f'[min:{param.field_min}]', ''],
+            ['max', '', datatype, values, param.unit, f'[max:{param.field_max}]', ''],
+            ['step', '', datatype, values, param.unit, f'[step:{param.field_step}]', ''],
+            ['default', '', datatype, values, param.unit, f'[default:{param.field_default}]', ''],
+        ]
+    return f'r,{device_name},{get_message_name('parameterSetDescription' + param.name, language)},{param.name},,{slave_address},4050,{param.id:02x}{csv_fields(fields)}\n'
 
 
 def csv_line_parameters_write(param: Parameter, language: str, device_name: str, slave_address: str) -> str:
-    # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
+    # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,range
     datatype = convert_to_ebus_datatype(param.datatype)
+    range = ''
     if not (values := param.values):
         values = multiplier_to_divider(param.multiplier)
-    return f'w,{device_name},{get_message_name('parameterSetDescription' + param.name, language)},{param.name},,{slave_address},4080,{param.id:02x},,,{datatype},{values},{param.unit},[min:{param.field_min};max:{param.field_max};step:{param.field_step};default:{param.field_default}]\n'
+        range = range_from_limits(param.field_min, param.field_max, param.field_step, param.field_default, param.multiplier)
+    comment = f'[min:{param.field_min};max:{param.field_max};step:{param.field_step};default:{param.field_default}]'
+    return f'w,{device_name},{get_message_name('parameterSetDescription' + param.name, language)},{param.name},,{slave_address},4080,{param.id:02x}{csv_fields([['', '', datatype, values, param.unit, comment, range]])}\n'
 
 
 def convert_to_ebus_datatype(datatype: str) -> str:

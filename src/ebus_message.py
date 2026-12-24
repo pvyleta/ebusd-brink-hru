@@ -12,6 +12,34 @@ def multiplier_to_divider(multiplier: float) -> str:
     else:
         return ""
     
+def format_number(value: float) -> str:
+    return f'{value:.4f}'.rstrip('0').rstrip('.')
+
+
+# Limits of a written value for the 'range' column (from-to:step), which ebusd 25.1 and newer use to refuse a value out of the limits
+# and to give min/max/step to Home Assistant. ebusd takes it in the unit of the value, so the raw Service Tool limits are multiplied here.
+# The step is left out when max or default cannot be reached with it from min (such steps were seen, e.g. min 0, max 3, step 2, default 1).
+def range_from_limits(min: int, max: int, step: int, default: int, multiplier: float) -> str:
+    divider = multiplier_to_divider(multiplier)
+    scale = 1.0 if divider == '' else (1 / int(divider) if int(divider) > 0 else -int(divider))
+    result = f'{format_number(min * scale)}-{format_number(max * scale)}'
+    if step > 0 and (max - min) % step == 0 and (default - min) % step == 0:
+        result += f':{format_number(step * scale)}'
+    return result
+
+
+# Columns of one field: name,part,type,divisor/values,unit,comment,range
+# The range of the last field is left out when empty, so that lines without any range stay as short as they were.
+def csv_fields(fields: list[list[str]]) -> str:
+    result = ''
+    for index, columns in enumerate(fields):
+        assert len(columns) == 7
+        if index == len(fields) - 1 and columns[6] == '':
+            columns = columns[:6]
+        result += ',' + ','.join(columns)
+    return result
+
+
 def pad_hex_string_from_number(number: int):
     hex_string = f'{number:x}'
     # Add a leading zero if the length is odd
@@ -20,7 +48,7 @@ def pad_hex_string_from_number(number: int):
     return hex_string
 
 class Field:
-    def __init__(self, name: str, datatype: str, length: int, multiplier: float, values: str, unit: str, comment: str = ''):
+    def __init__(self, name: str, datatype: str, length: int, multiplier: float, values: str, unit: str, comment: str = '', range: str = ''):
         self.name: str = name
         self.datatype: str = datatype
         self.length: int = length
@@ -28,6 +56,7 @@ class Field:
         self.values: str = values
         self.unit: str = unit
         self.comment: str = comment
+        self.range: str = range
 
     def __str__(self):
         return str([vars(self)[key] for key in sorted(vars(self).keys())])
@@ -70,13 +99,14 @@ class EbusMessage:
         return str(self)
     
     def dump(self, language: str, circuit: str = '', slave_address: str = '') -> str:
-        # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
+        # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,range
         id_str = pad_hex_string_from_number(self.id) if self.id else ''
         result = f'{self.type},{circuit},{get_message_name(self.parameter_name, language)}{self.suffix},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
+        fields: list[list[str]] = []
         for field in self.fields:
             values_str = multiplier_to_divider(field.multiplier) if field.values == '' else field.values 
-            result += f',{field.name},,{field.datatype},{values_str},{field.unit},{field.comment}'
-        return result + '\n'
+            fields.append([field.name, '', field.datatype, values_str, field.unit, field.comment, field.range])
+        return result + csv_fields(fields) + '\n'
 
 
 class BrinkConfigEbusMessage(EbusMessage):

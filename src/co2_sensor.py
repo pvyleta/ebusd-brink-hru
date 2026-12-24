@@ -1,4 +1,4 @@
-from ebus_message import BrinkConfigEbusMessage, EbusMessage, Field
+from ebus_message import BrinkConfigEbusMessage, EbusMessage, Field, range_from_limits
 
 # Brink eBUS CO2 sensors are separate slaves on the bus. The Service Tool only knows the values the HRU itself reports (CO2Sensor[1-4]Value),
 # and those stay empty when the sensors are wired for demand ventilation (zone valve + Air Control).
@@ -27,8 +27,8 @@ CO2_LEVEL_NAME = 'CO2Level'
 co2_level_message = EbusMessage(CO2_LEVEL_NAME, CO2_LEVEL_NAME, 0x40a1, None, 'r', [Field('', 'IGN:4', 4, 1.0, '', ''), Field('', 'UIR', 2, 1.0, '', 'ppm')])
 
 co2_limit_messages = [
-    EbusMessage('CO2LowerLimit', 'CO2LowerLimit', 0x4080, 0x90, 'w', [Field('', 'UIR', 2, 1.0, '', 'ppm', '[min:0;max:2000;step:10;default:800]')]),
+    EbusMessage('CO2LowerLimit', 'CO2LowerLimit', 0x4080, 0x90, 'w', [Field('', 'UIR', 2, 1.0, '', 'ppm', '[min:0;max:2000;step:10;default:800]', range_from_limits(0, 2000, 10, 800, 1.0))]),
     BrinkConfigEbusMessage('CO2LowerLimit', 'CO2LowerLimit', 0x90, 'r', False, 1.0, '', 'ppm'),
-    EbusMessage('CO2UpperLimit', 'CO2UpperLimit', 0x4080, 0x91, 'w', [Field('', 'UIR', 2, 1.0, '', 'ppm', '[min:0;max:2000;step:10;default:1000]')]),
+    EbusMessage('CO2UpperLimit', 'CO2UpperLimit', 0x4080, 0x91, 'w', [Field('', 'UIR', 2, 1.0, '', 'ppm', '[min:0;max:2000;step:10;default:1000]', range_from_limits(0, 2000, 10, 1000, 1.0))]),
     BrinkConfigEbusMessage('CO2UpperLimit', 'CO2UpperLimit', 0x91, 'r', False, 1.0, '', 'ppm'),
 ]

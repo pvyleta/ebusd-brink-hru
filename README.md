@@ -72,8 +72,13 @@ The use is simple:
  3. In the file, replace `[fill_your_slave_address_here]` with slave address of your device, (e.g. '3c')
  4. Now you can use the file in `ebusd`
 
+## Limits of written values
+Writable numbers carry their limits from the Brink Service Tool in the `range` column, in the unit of the value (e.g. `15-35:0.5` for the bypass temperature). ebusd 25.1 and newer refuse a write outside of these limits and pass min, max and step on to Home Assistant; older versions ignore the column. The limits belong to the SW version the file is made for, so with a file from `ebusd-configuration-known-slave-address` (latest SW, 'Plus' variant) they may differ from your unit. The `min` and `max` fields of the read message show what your unit reports itself.
+
 ## ebusd-mqtt
 Contains useful adaptation of the `mqtt-hassio.cfg` file from the ebus repo, that is suitable for controlling Brink HRUs. The original is aimed mostly at water heaters and not ventilation units, so it was extended.
+
+It is the file shipped with ebusd 26.1 with these changes: more message names pass the filter, writable messages are included, and air flow (m³/h), volume (m³), pressure (Pa), CO2 (ppm) and counters of hours and days get a matching Home Assistant device class.
 
 ## ebusd-scan
 This is work-in-progress. The hope is, that we would be able to automate the selection of right file in ebusd through properly scanning various fields in this file, however, after several tries, this looks like way more difficult thing to achieve, than originally thought. 

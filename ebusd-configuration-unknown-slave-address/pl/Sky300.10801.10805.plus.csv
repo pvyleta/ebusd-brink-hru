@@ -1,4 +1,4 @@
-# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment,field4,part (m/s),datatypes/templates,divider/values,unit,comment,field5,part (m/s),datatypes/templates,divider/values,unit,comment
+type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range
 ## Ta konfiguracja ebus może działać dla Ubbink, VisionAIR, serii WOLF CWL, Viessmann oraz niektórych innych systemów, które są po prostu przemarkowane urządzeniami Brink
 ## źródła:
 ## - Oryginalny pomysł i niektóre dzielniki: https://github.com/dstrigl/ebusd-config-brink-renovent-excellent-300
@@ -23,17 +23,17 @@ w,,PrzywracanieUstawienFabrycznych,FactoryReset,,,40ff,466163746f72795265736574
 w,,ResetujPowiadomienia,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriaBledow,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,TrybWentylatora,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High,,Temporary settings which resets after few minutes
-w,,TrybWentylatoraDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,IGN:2,,,
+w,,TrybWentylatoraDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,TrybWentylatoraAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,TrybWentylatoraAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
 w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
 w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,step,,UCH,,,,flow,,UIR,,m³/h,,unknown,,HEX:2,,,Not decoded yet
-r,,PrzeplywMaksymalnyFiltra,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,ZuzycieFiltraDni,TotalFilterDays,,,4050,22,,,UIR,,Days,,min,,UIR,,Days,,max,,UIR,,Days,,step,,UIR,,Days,,default,,UIR,,Days,
-r,,ZuzycieFiltra,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
-r,,CzasPracy,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,min,,UIR,-5,Hours,,max,,UIR,-5,Hours,,step,,UIR,-5,Hours,,default,,UIR,-5,Hours,
-r,,PrzeplywCalkowity,TotalFlow,,,4050,25,,,UIR,-1000,m³,,min,,UIR,-1000,m³,,max,,UIR,-1000,m³,,step,,UIR,-1000,m³,,default,,UIR,-1000,m³,
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+r,,PrzeplywMaksymalnyFiltra,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,ZuzycieFiltraDni,TotalFilterDays,,,4050,22,,,UIR,,Days,,,min,,UIR,,Days,,,max,,UIR,,Days,,,step,,UIR,,Days,,,default,,UIR,,Days,
+r,,ZuzycieFiltra,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
+r,,CzasPracy,TotalOperatingHours,,,4050,24,,,UIR,-5,Hours,,,min,,UIR,-5,Hours,,,max,,UIR,-5,Hours,,,step,,UIR,-5,Hours,,,default,,UIR,-5,Hours,
+r,,PrzeplywCalkowity,TotalFlow,,,4050,25,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
 
 ## Aktualny stan i czujniki ##
 r,,TrybWentylatora,FanMode,,,4022,01,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High;4=Auto,,
@@ -77,93 +77,93 @@ r,,StatusCzujnika4CO2,CO2Sensor4Status,,,4022,2e,,,UIR,0=Error;1=NotInitialized;
 r,,PoziomCzujnika4CO2,CO2Sensor4Value,,,4022,2f,,,UIR,,ppm,
 
 ## Parametry konfiguracyjne ## (wartości w nawiasach obok pola to definicje tych wartości pól z Narzędzia serwisowego Brink.)
-w,,PrzeplywPowietrzaTryb0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50]
-r,,PrzeplywPowietrzaTryb0,FlowMode0,,,4050,21,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:0],max,,SIR,,m³/h,[max:50],step,,SIR,,m³/h,[step:50],default,,SIR,,m³/h,[default:50]
-w,,PrzeplywPowietrzaTryb1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:300;step:5;default:100]
-r,,PrzeplywPowietrzaTryb1,FlowMode1,,,4050,01,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:100]
-w,,PrzeplywPowietrzaTryb2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:300;step:5;default:150]
-r,,PrzeplywPowietrzaTryb2,FlowMode2,,,4050,02,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:150]
-w,,PrzeplywPowietrzaTryb3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:300;step:5;default:225]
-r,,PrzeplywPowietrzaTryb3,FlowMode3,,,4050,03,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:50],max,,SIR,,m³/h,[max:300],step,,SIR,,m³/h,[step:5],default,,SIR,,m³/h,[default:225]
-w,,TemperaturaByPassu,BypassTemp,,,4080,04,,,SIR,10,°C,[min:150;max:350;step:5;default:240]
-r,,TemperaturaByPassu,BypassTemp,,,4050,04,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:350],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:240]
-w,,HisteryzaByPassu,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20]
-r,,HisteryzaByPassu,BypassTempHyst,,,4050,30,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:50],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:20]
+w,,PrzeplywPowietrzaTryb0,FlowMode0,,,4080,21,,,SIR,,m³/h,[min:0;max:50;step:50;default:50],0-50:50
+r,,PrzeplywPowietrzaTryb0,FlowMode0,,,4050,21,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:0],,max,,SIR,,m³/h,[max:50],,step,,SIR,,m³/h,[step:50],,default,,SIR,,m³/h,[default:50]
+w,,PrzeplywPowietrzaTryb1,FlowMode1,,,4080,01,,,SIR,,m³/h,[min:50;max:300;step:5;default:100],50-300:5
+r,,PrzeplywPowietrzaTryb1,FlowMode1,,,4050,01,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:100]
+w,,PrzeplywPowietrzaTryb2,FlowMode2,,,4080,02,,,SIR,,m³/h,[min:50;max:300;step:5;default:150],50-300:5
+r,,PrzeplywPowietrzaTryb2,FlowMode2,,,4050,02,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:150]
+w,,PrzeplywPowietrzaTryb3,FlowMode3,,,4080,03,,,SIR,,m³/h,[min:50;max:300;step:5;default:225],50-300:5
+r,,PrzeplywPowietrzaTryb3,FlowMode3,,,4050,03,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:50],,max,,SIR,,m³/h,[max:300],,step,,SIR,,m³/h,[step:5],,default,,SIR,,m³/h,[default:225]
+w,,TemperaturaByPassu,BypassTemp,,,4080,04,,,SIR,10,°C,[min:150;max:350;step:5;default:240],15-35:0.5
+r,,TemperaturaByPassu,BypassTemp,,,4050,04,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:350],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:240]
+w,,HisteryzaByPassu,BypassTempHyst,,,4080,30,,,SIR,10,°C,[min:0;max:50;step:5;default:20],0-5:0.5
+r,,HisteryzaByPassu,BypassTempHyst,,,4050,30,,,SIR,10,°C,,,min,,SIR,10,°C,[min:0],,max,,SIR,10,°C,[max:50],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:20]
 w,,DaneDotByPassu,BypassMode,,,4080,1b,,,UIR,0=Auto;1=Closed;2=Open,,[min:0;max:2;step:1;default:0]
-r,,DaneDotByPassu,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,IGN:6,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
+r,,DaneDotByPassu,BypassMode,,,4050,1b,,,UIR,0=Auto;1=Closed;2=Open,,,,,,IGN:6,,,,,default,,UIR,0=Auto;1=Closed;2=Open,,[default:0] - min/max/step fields of enum message omitted
 w,,CentralneOgrzewanieOdzyskCiepla,CVWTWMode,,,4080,07,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
-r,,CentralneOgrzewanieOdzyskCiepla,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
+r,,CentralneOgrzewanieOdzyskCiepla,CVWTWMode,,,4050,07,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
 w,,DopuszczalnaNierownowagaPrzeplywu,UnbalanceMode,,,4080,08,,,UIR,0=Not Permitted;1=Permitted,,[min:0;max:1;step:1;default:1]
-r,,DopuszczalnaNierownowagaPrzeplywu,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,IGN:6,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
-w,,StalaNierownowaga,UnbalanceFlow,,,4080,09,,,SIR,,m³/h,[min:-100;max:100;step:1;default:0]
-r,,StalaNierownowaga,UnbalanceFlow,,,4050,09,,,SIR,,m³/h,,min,,SIR,,m³/h,[min:-100],max,,SIR,,m³/h,[max:100],step,,SIR,,m³/h,[step:1],default,,SIR,,m³/h,[default:0]
+r,,DopuszczalnaNierownowagaPrzeplywu,UnbalanceMode,,,4050,08,,,UIR,0=Not Permitted;1=Permitted,,,,,,IGN:6,,,,,default,,UIR,0=Not Permitted;1=Permitted,,[default:1] - min/max/step fields of enum message omitted
+w,,StalaNierownowaga,UnbalanceFlow,,,4080,09,,,SIR,,m³/h,[min:-100;max:100;step:1;default:0],-100-100:1
+r,,StalaNierownowaga,UnbalanceFlow,,,4050,09,,,SIR,,m³/h,,,min,,SIR,,m³/h,[min:-100],,max,,SIR,,m³/h,[max:100],,step,,SIR,,m³/h,[step:1],,default,,SIR,,m³/h,[default:0]
 w,,PodlaczenieNagrzewnicyWstepnej,PreheaterPresent,,,4080,31,,,UIR,0=no;1=yes,,[min:0;max:1;step:1;default:0]
-r,,PodlaczenieNagrzewnicyWstepnej,PreheaterPresent,,,4050,31,,,UIR,0=no;1=yes,,,,,IGN:6,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
-w,,TypDodatkowejNagrzewnicy,ExtraHeaterType,,,4080,0a,,,UIR,,,[min:0;max:2;step:1;default:0]
-r,,TypDodatkowejNagrzewnicy,ExtraHeaterType,,,4050,0a,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:2],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,TemperaturaNagrzewnicyWtornej,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210]
-r,,TemperaturaNagrzewnicyWtornej,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:300],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:210]
+r,,PodlaczenieNagrzewnicyWstepnej,PreheaterPresent,,,4050,31,,,UIR,0=no;1=yes,,,,,,IGN:6,,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
+w,,TypDodatkowejNagrzewnicy,ExtraHeaterType,,,4080,0a,,,UIR,,,[min:0;max:2;step:1;default:0],0-2:1
+r,,TypDodatkowejNagrzewnicy,ExtraHeaterType,,,4050,0a,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:2],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,TemperaturaNagrzewnicyWtornej,PostheaterTemp,,,4080,0b,,,SIR,10,°C,[min:150;max:300;step:5;default:210],15-30:0.5
+r,,TemperaturaNagrzewnicyWtornej,PostheaterTemp,,,4050,0b,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:300],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:210]
 w,,WyborWejscia1,Input1Mode,,,4080,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[min:0;max:4;step:1;default:0]
-r,,WyborWejscia1,Input1Mode,,,4050,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,IGN:6,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:0] - min/max/step fields of enum message omitted
-w,,MinNapiecieWejscia1,Input1VMin,,,4080,0d,,,SIR,10,V,[min:0;max:100;step:5;default:0]
-r,,MinNapiecieWejscia1,Input1VMin,,,4050,0d,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:0]
-w,,MaxNapiecieWejscia1,Input1VMax,,,4080,0e,,,SIR,10,V,[min:0;max:100;step:5;default:100]
-r,,MaxNapiecieWejscia1,Input1VMax,,,4050,0e,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:100]
+r,,WyborWejscia1,Input1Mode,,,4050,0c,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,,IGN:6,,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:0] - min/max/step fields of enum message omitted
+w,,MinNapiecieWejscia1,Input1VMin,,,4080,0d,,,SIR,10,V,[min:0;max:100;step:5;default:0],0-10:0.5
+r,,MinNapiecieWejscia1,Input1VMin,,,4050,0d,,,SIR,10,V,,,min,,SIR,10,V,[min:0],,max,,SIR,10,V,[max:100],,step,,SIR,10,V,[step:5],,default,,SIR,10,V,[default:0]
+w,,MaxNapiecieWejscia1,Input1VMax,,,4080,0e,,,SIR,10,V,[min:0;max:100;step:5;default:100],0-10:0.5
+r,,MaxNapiecieWejscia1,Input1VMax,,,4050,0e,,,SIR,10,V,,,min,,SIR,10,V,[min:0],,max,,SIR,10,V,[max:100],,step,,SIR,10,V,[step:5],,default,,SIR,10,V,[default:100]
 w,,WarunkiKontakt1,CN1Coupling,,,4080,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
-r,,WarunkiKontakt1,CN1Coupling,,,4050,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
+r,,WarunkiKontakt1,CN1Coupling,,,4050,0f,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
 w,,WlotKontaktPracyWentylatora1,CN1Inlet,,,4080,10,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[min:0;max:7;step:1;default:5]
-r,,WlotKontaktPracyWentylatora1,CN1Inlet,,,4050,10,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,IGN:6,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
+r,,WlotKontaktPracyWentylatora1,CN1Inlet,,,4050,10,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,,IGN:6,,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
 w,,WyciagKontaktTrybuWentylatora1,CN1Exhaust,,,4080,11,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[min:0;max:7;step:1;default:5]
-r,,WyciagKontaktTrybuWentylatora1,CN1Exhaust,,,4050,11,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,IGN:6,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
+r,,WyciagKontaktTrybuWentylatora1,CN1Exhaust,,,4050,11,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,,IGN:6,,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
 w,,WyborWejscia2,Input2Mode,,,4080,12,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[min:0;max:4;step:1;default:1]
-r,,WyborWejscia2,Input2Mode,,,4050,12,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,IGN:6,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:1] - min/max/step fields of enum message omitted
-w,,MinNapiecieWejscia2,Input2VMin,,,4080,13,,,SIR,10,V,[min:0;max:100;step:5;default:0]
-r,,MinNapiecieWejscia2,Input2VMin,,,4050,13,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:0]
-w,,MaxNapiecieWejscia2,Input2VMax,,,4080,14,,,SIR,10,V,[min:0;max:100;step:5;default:100]
-r,,MaxNapiecieWejscia2,Input2VMax,,,4050,14,,,SIR,10,V,,min,,SIR,10,V,[min:0],max,,SIR,10,V,[max:100],step,,SIR,10,V,[step:5],default,,SIR,10,V,[default:100]
+r,,WyborWejscia2,Input2Mode,,,4050,12,,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,,,,,IGN:6,,,,,default,,UIR,0=Normally Closed;1=0-10V input;2=Normally Open;3=12V Bypass Open/0V Bypass Closed;4=0V Bypass Open/12V Bypass Closed,,[default:1] - min/max/step fields of enum message omitted
+w,,MinNapiecieWejscia2,Input2VMin,,,4080,13,,,SIR,10,V,[min:0;max:100;step:5;default:0],0-10:0.5
+r,,MinNapiecieWejscia2,Input2VMin,,,4050,13,,,SIR,10,V,,,min,,SIR,10,V,[min:0],,max,,SIR,10,V,[max:100],,step,,SIR,10,V,[step:5],,default,,SIR,10,V,[default:0]
+w,,MaxNapiecieWejscia2,Input2VMax,,,4080,14,,,SIR,10,V,[min:0;max:100;step:5;default:100],0-10:0.5
+r,,MaxNapiecieWejscia2,Input2VMax,,,4050,14,,,SIR,10,V,,,min,,SIR,10,V,[min:0],,max,,SIR,10,V,[max:100],,step,,SIR,10,V,[step:5],,default,,SIR,10,V,[default:100]
 w,,WarunkiKontakt2,CN2Coupling,,,4080,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[min:0;max:4;step:1;default:0]
-r,,WarunkiKontakt2,CN2Coupling,,,4050,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,IGN:6,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
+r,,WarunkiKontakt2,CN2Coupling,,,4050,15,,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on;2=on if bypass open condition satisfied;3=bypass control;4=Bedroom valve,,[default:0] - min/max/step fields of enum message omitted
 w,,WlotKontaktPracyWentylatora2,CN2Inlet,,,4080,16,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[min:0;max:7;step:1;default:5]
-r,,WlotKontaktPracyWentylatora2,CN2Inlet,,,4050,16,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,IGN:6,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
+r,,WlotKontaktPracyWentylatora2,CN2Inlet,,,4050,16,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,,IGN:6,,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
 w,,WyciagKontaktTrybuWentylatora2,CN2Exhaust,,,4080,17,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[min:0;max:7;step:1;default:5]
-r,,WyciagKontaktTrybuWentylatora2,CN2Exhaust,,,4050,17,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,IGN:6,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
+r,,WyciagKontaktTrybuWentylatora2,CN2Exhaust,,,4050,17,,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,,,,,IGN:6,,,,,default,,UIR,0=FanOff;1=Minimal flow 50m³/h;2=FanMode1;3=FanMode2;4=FanMode3;5=ManualSwitch;6=MaximalFlow;7=FanNotActive,,[default:5] - min/max/step fields of enum message omitted
 w,,GWC,EWTMode,,,4080,18,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:0]
-r,,GWC,EWTMode,,,4050,18,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
-w,,MinimalnaTemperaturaGWC,EWTTempMin,,,4080,19,,,SIR,10,°C,[min:0;max:100;step:5;default:50]
-r,,MinimalnaTemperaturaGWC,EWTTempMin,,,4050,19,,,SIR,10,°C,,min,,SIR,10,°C,[min:0],max,,SIR,10,°C,[max:100],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:50]
-w,,MaksymalnaTemperaturaGWC,EWTTempMax,,,4080,1a,,,SIR,10,°C,[min:150;max:400;step:5;default:250]
-r,,MaksymalnaTemperaturaGWC,EWTTempMax,,,4050,1a,,,SIR,10,°C,,min,,SIR,10,°C,[min:150],max,,SIR,10,°C,[max:400],step,,SIR,10,°C,[step:5],default,,SIR,10,°C,[default:250]
-w,,CzujnikWilgotnosciWzglednejObecny,RHTSensorPresent,,,4080,32,,,UIR,,,[min:0;max:1;step:1;default:0]
-r,,CzujnikWilgotnosciWzglednejObecny,RHTSensorPresent,,,4050,32,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:1],step,,UIR,,,[step:1],default,,UIR,,,[default:0]
-w,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0]
-r,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4050,33,,,SIR,,,,min,,SIR,,,[min:-2],max,,SIR,,,[max:2],step,,SIR,,,[step:1],default,,SIR,,,[default:0]
-w,,LimitDolnyCzujnika1CO2,CO2Sensor1LowerLimit,,,4080,34,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,LimitDolnyCzujnika1CO2,CO2Sensor1LowerLimit,,,4050,34,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,LimitGornyCzujnika1CO2,CO2Sensor1UpperLimit,,,4080,35,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,LimitGornyCzujnika1CO2,CO2Sensor1UpperLimit,,,4050,35,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,LimitDolnyCzujnika2CO2,CO2Sensor2LowerLimit,,,4080,36,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,LimitDolnyCzujnika2CO2,CO2Sensor2LowerLimit,,,4050,36,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,LimitGornyCzujnika2CO2,CO2Sensor2UpperLimit,,,4080,37,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,LimitGornyCzujnika2CO2,CO2Sensor2UpperLimit,,,4050,37,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,LimitDolnyCzujnika3CO2,CO2Sensor3LowerLimit,,,4080,38,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,LimitDolnyCzujnika3CO2,CO2Sensor3LowerLimit,,,4050,38,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,LimitGornyCzujnika3CO2,CO2Sensor3UpperLimit,,,4080,39,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,LimitGornyCzujnika3CO2,CO2Sensor3UpperLimit,,,4050,39,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
-w,,LimitDolnyCzujnika4CO2,CO2Sensor4LowerLimit,,,4080,3a,,,UIR,,ppm,[min:400;max:2000;step:25;default:400]
-r,,LimitDolnyCzujnika4CO2,CO2Sensor4LowerLimit,,,4050,3a,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:400]
-w,,LimitGornyCzujnika4CO2,CO2Sensor4UpperLimit,,,4080,3b,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200]
-r,,LimitGornyCzujnika4CO2,CO2Sensor4UpperLimit,,,4050,3b,,,UIR,,ppm,,min,,UIR,,ppm,[min:400],max,,UIR,,ppm,[max:2000],step,,UIR,,ppm,[step:25],default,,UIR,,ppm,[default:1200]
+r,,GWC,EWTMode,,,4050,18,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:0] - min/max/step fields of enum message omitted
+w,,MinimalnaTemperaturaGWC,EWTTempMin,,,4080,19,,,SIR,10,°C,[min:0;max:100;step:5;default:50],0-10:0.5
+r,,MinimalnaTemperaturaGWC,EWTTempMin,,,4050,19,,,SIR,10,°C,,,min,,SIR,10,°C,[min:0],,max,,SIR,10,°C,[max:100],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:50]
+w,,MaksymalnaTemperaturaGWC,EWTTempMax,,,4080,1a,,,SIR,10,°C,[min:150;max:400;step:5;default:250],15-40:0.5
+r,,MaksymalnaTemperaturaGWC,EWTTempMax,,,4050,1a,,,SIR,10,°C,,,min,,SIR,10,°C,[min:150],,max,,SIR,10,°C,[max:400],,step,,SIR,10,°C,[step:5],,default,,SIR,10,°C,[default:250]
+w,,CzujnikWilgotnosciWzglednejObecny,RHTSensorPresent,,,4080,32,,,UIR,,,[min:0;max:1;step:1;default:0],0-1:1
+r,,CzujnikWilgotnosciWzglednejObecny,RHTSensorPresent,,,4050,32,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:1],,step,,UIR,,,[step:1],,default,,UIR,,,[default:0]
+w,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4080,33,,,SIR,,,[min:-2;max:2;step:1;default:0],-2-2:1
+r,,CzuloscCzujnikaWilgotnosciWzglednej,RHTSensorSensitivity,,,4050,33,,,SIR,,,,,min,,SIR,,,[min:-2],,max,,SIR,,,[max:2],,step,,SIR,,,[step:1],,default,,SIR,,,[default:0]
+w,,LimitDolnyCzujnika1CO2,CO2Sensor1LowerLimit,,,4080,34,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,LimitDolnyCzujnika1CO2,CO2Sensor1LowerLimit,,,4050,34,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,LimitGornyCzujnika1CO2,CO2Sensor1UpperLimit,,,4080,35,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,LimitGornyCzujnika1CO2,CO2Sensor1UpperLimit,,,4050,35,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,LimitDolnyCzujnika2CO2,CO2Sensor2LowerLimit,,,4080,36,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,LimitDolnyCzujnika2CO2,CO2Sensor2LowerLimit,,,4050,36,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,LimitGornyCzujnika2CO2,CO2Sensor2UpperLimit,,,4080,37,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,LimitGornyCzujnika2CO2,CO2Sensor2UpperLimit,,,4050,37,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,LimitDolnyCzujnika3CO2,CO2Sensor3LowerLimit,,,4080,38,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,LimitDolnyCzujnika3CO2,CO2Sensor3LowerLimit,,,4050,38,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,LimitGornyCzujnika3CO2,CO2Sensor3UpperLimit,,,4080,39,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,LimitGornyCzujnika3CO2,CO2Sensor3UpperLimit,,,4050,39,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
+w,,LimitDolnyCzujnika4CO2,CO2Sensor4LowerLimit,,,4080,3a,,,UIR,,ppm,[min:400;max:2000;step:25;default:400],400-2000:25
+r,,LimitDolnyCzujnika4CO2,CO2Sensor4LowerLimit,,,4050,3a,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:400]
+w,,LimitGornyCzujnika4CO2,CO2Sensor4UpperLimit,,,4080,3b,,,UIR,,ppm,[min:400;max:2000;step:25;default:1200],400-2000:25
+r,,LimitGornyCzujnika4CO2,CO2Sensor4UpperLimit,,,4050,3b,,,UIR,,ppm,,,min,,UIR,,ppm,[min:400],,max,,UIR,,ppm,[max:2000],,step,,UIR,,ppm,[step:25],,default,,UIR,,ppm,[default:1200]
 w,,CzujnikiCO2Uaktywnione,CO2SensorsActivated,,,4080,3c,,,UIR,0=no;1=yes,,[min:0;max:1;step:1;default:0]
-r,,CzujnikiCO2Uaktywnione,CO2SensorsActivated,,,4050,3c,,,UIR,0=no;1=yes,,,,,IGN:6,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
-w,,KorekcjaPrzeplywu,FlowCorrection,,,4080,3f,,,UIR,,%,[min:90;max:110;step:1;default:100]
-r,,KorekcjaPrzeplywu,FlowCorrection,,,4050,3f,,,UIR,,%,,min,,UIR,,%,[min:90],max,,UIR,,%,[max:110],step,,UIR,,%,[step:1],default,,UIR,,%,[default:100]
+r,,CzujnikiCO2Uaktywnione,CO2SensorsActivated,,,4050,3c,,,UIR,0=no;1=yes,,,,,,IGN:6,,,,,default,,UIR,0=no;1=yes,,[default:0] - min/max/step fields of enum message omitted
+w,,KorekcjaPrzeplywu,FlowCorrection,,,4080,3f,,,UIR,,%,[min:90;max:110;step:1;default:100],90-110:1
+r,,KorekcjaPrzeplywu,FlowCorrection,,,4050,3f,,,UIR,,%,,,min,,UIR,,%,[min:90],,max,,UIR,,%,[max:110],,step,,UIR,,%,[step:1],,default,,UIR,,%,[default:100]
 w,,LacznikPozycjiDomyslnej,SwitchDefaultPos,,,4080,40,,,UIR,0=off;1=on,,[min:0;max:1;step:1;default:1]
-r,,LacznikPozycjiDomyslnej,SwitchDefaultPos,,,4050,40,,,UIR,0=off;1=on,,,,,IGN:6,,,,default,,UIR,0=off;1=on,,[default:1] - min/max/step fields of enum message omitted
-w,,InterfejsModBus,ModbusInterface,,,4080,41,,,UIR,,,[min:0;max:3;step:2;default:1]
-r,,InterfejsModBus,ModbusInterface,,,4050,41,,,UIR,,,,min,,UIR,,,[min:0],max,,UIR,,,[max:3],step,,UIR,,,[step:2],default,,UIR,,,[default:1]
-w,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4080,42,,,UIR,,,[min:1;max:247;step:1;default:11]
-r,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4050,42,,,UIR,,,,min,,UIR,,,[min:1],max,,UIR,,,[max:247],step,,UIR,,,[step:1],default,,UIR,,,[default:11]
+r,,LacznikPozycjiDomyslnej,SwitchDefaultPos,,,4050,40,,,UIR,0=off;1=on,,,,,,IGN:6,,,,,default,,UIR,0=off;1=on,,[default:1] - min/max/step fields of enum message omitted
+w,,InterfejsModBus,ModbusInterface,,,4080,41,,,UIR,,,[min:0;max:3;step:2;default:1],0-3
+r,,InterfejsModBus,ModbusInterface,,,4050,41,,,UIR,,,,,min,,UIR,,,[min:0],,max,,UIR,,,[max:3],,step,,UIR,,,[step:2],,default,,UIR,,,[default:1]
+w,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4080,42,,,UIR,,,[min:1;max:247;step:1;default:11],1-247:1
+r,,AdresUrzadzeniaPodrzednegoModBus,ModbusSlaveAddress,,,4050,42,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:247],,step,,UIR,,,[step:1],,default,,UIR,,,[default:11]
 w,,PredkoscModBus,ModbusSpeed,,,4080,43,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[min:0;max:7;step:1;default:3]
-r,,PredkoscModBus,ModbusSpeed,,,4050,43,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,IGN:6,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:3] - min/max/step fields of enum message omitted
+r,,PredkoscModBus,ModbusSpeed,,,4050,43,,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,,,,,IGN:6,,,,,default,,UIR,0=1200 Baud;1=2400 Baud;2=4800 Baud;3=9600 Baud;4=19k2 Baud;5=38k4 Baud;6=56k Baud;7=115k Baud,,[default:3] - min/max/step fields of enum message omitted
 w,,ParzystoscModBus,ModbusParity,,,4080,44,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[min:0;max:3;step:1;default:1]
-r,,ParzystoscModBus,ModbusParity,,,4050,44,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,IGN:6,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
+r,,ParzystoscModBus,ModbusParity,,,4050,44,,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,,,,,IGN:6,,,,,default,,UIR,0=No Parity;1=Even Parity;2=Odd Parity;3=Unknown,,[default:1] - min/max/step fields of enum message omitted
