@@ -18,7 +18,6 @@ w,,PrzywracanieUstawienFabrycznych,FactoryReset,,,40ff,466163746f72795265736574
 w,,ResetujPowiadomienia,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
 r,,HistoriaBledow,RequestErrorList,,,4090,,,,HEX:18,,,
 w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone; Zone2 = sleeping (quiet) zone
-r,,ZoneValveStatus,ZoneValveStatus,,,40a1,,,,IGN:1,,,,state,,UCH,3=Moving;4=InPosition,,,,,IGN:2,,,,zone,,UCH,0=Both;1=Zone1;2=Zone2,,
 
 ## Aktualny stan i czujniki ##
 r,,WersjaOprogramowania,SoftwareVersion,,,4022,00,,,STR:13,,,
@@ -26,8 +25,8 @@ r,,IDUrzadzenia,DeviceID,,,4022,80,,,UCH,,,
 r,,AdresowanieEBus,EBusAddressing,,,4022,50,,,ULR,,,
 r,,NumerSeryjny,SerialNumber,,,4022,51,,,STR:12,,,
 r,,CzasPracy,OperatingTime,,,4022,83,,,ULR,,h,
-r,,StatusZaworu,ValveStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
-r,,PozycjaZaworu,ValvePosition,,,4022,81,,,UIR,,,
+r,,StatusZaworu,ValveStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,
+r,,PozycjaZaworu,ValvePosition,,,4022,81,,,UCH,,,
 r,,LiczbaStopniPozycjiKoncowej,EndPositionStepCount,,,4022,89,,,UIR,,Steps,
 r,,LiczbaStopniPozycji,PositionStepCount,,,4022,8a,,,UIR,,Steps,
 r,,KierunekBiegu,RunDirection,,,4022,8b,,,UIR,0=CW;1=CCW,,

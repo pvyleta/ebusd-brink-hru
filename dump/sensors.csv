@@ -1394,8 +1394,8 @@ ValveT01,0,99999,PositionStepCount,PositionStepCount,PositionSchrittzähler,Recu
 ValveT01,0,99999,RunDirection,RunDirection,Laufrichtung,SentidoDeCarrera,SensDeLaCourse,DirezioneDiFunzionamento,Looprichting,KierunekBiegu,0x8b,,UInt16,1.0,0=CW;1=CCW,2
 ValveT01,0,99999,SerialNumber,SerialNumber,Seriennummer,NúmeroDeSerie,NuméroDeSérie,NumeroDiSerie,Serienummer,NumerSeryjny,0x51,,String,1.0,,12
 ValveT01,0,99999,SoftwareVersion,SoftwareVersion,SoftwareVersion,VersiónDeSoftware,VersionDuLogiciel,VersioneDelSoftware,SoftwareVersie,WersjaOprogramowania,0x00,,String,1.0,,13
-ValveT01,0,99999,ValvePosition,ValvePosition,Ventilstellung,PosiciónDeVálvula,PositionSoupape,PosizioneValvola,PositieKlep,PozycjaZaworu,0x81,,UInt16,1.0,,2
-ValveT01,0,99999,ValveStatus,ValveStatus,Ventilstatus,EstadoDeVálvula,ÉtatSoupape,StatoValvola,StatusKlep,StatusZaworu,0x82,,UInt16,1.0,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,2
+ValveT01,0,99999,ValvePosition,ValvePosition,Ventilstellung,PosiciónDeVálvula,PositionSoupape,PosizioneValvola,PositieKlep,PozycjaZaworu,0x81,,UInt16,1.0,,1
+ValveT01,0,99999,ValveStatus,ValveStatus,Ventilstatus,EstadoDeVálvula,ÉtatSoupape,StatoValvola,StatusKlep,StatusZaworu,0x82,,UInt16,1.0,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,1
 Vitovent200W,10104,10104,BypassCurrent,BypassCurrent,StromBypass,CorrienteDeDesviación,ByPassActuel,ImpostazioniDiBypass,BypassStroom,ByPassuPrąd,0x0d,,UInt16,1.0,,2
 Vitovent200W,10104,10104,BypassStatus,BypassStatus,StatusBypass,EstadoDeDesviación,StatutDuByPass,StatoDelBypass,BypassStatus,StatusByPassu,0x0e,,UInt16,1.0,0=Initializing;1=Opening;2=Closing;3=Open;4=Closed;5=Error;6=Calibrating;255=Error,2
 Vitovent200W,10104,10104,Contact1Position,Contact1Position,PositionSchalteingang1,PosiciónDelContacto1,PositionContact1,PosizioneContatto1,Schakelcontact1Positie,Kontakt1Pozycję,0x1b,,,1.0,0=Off;1=On,2
