@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/pvyleta/ebusd-brink-hru/discussions/categories/q-a
+    about: Questions about setting up or using the configuration files go to Discussions.
