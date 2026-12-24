@@ -1,7 +1,35 @@
+from collections import Counter
+
 from parse_xaml import get_message_name
 
 MSG_TYPE_WRITE = 'w'
 MSG_TYPE_READ = 'r'
+
+
+# ebusd stops reading a file at a second message of the same type with a name it already has (it compares names without regard to case),
+# and the Service Tool shows some sensors of one device under the same name, e.g. Temperature of the inlet and of the exhaust fan sensor.
+# Such sensors are named by their Service Tool name instead, in every language. A sensor that the Service Tool itself calls by the
+# shared English name (SoftwareVersion next to SoftwareVersionBaseModule) keeps its translated name.
+def unique_message_names(translated: list[str], english: list[str], service_tool: list[str]) -> list[str]:
+    count = Counter(name.lower() for name in translated)
+    return [service_tool[index] if count[name.lower()] > 1 and service_tool[index] != english[index] else name
+            for index, name in enumerate(translated)]
+
+
+# Fails when ebusd would not read all of a file: two messages of the same type with the same name or with the same telegram.
+def assert_unique_messages(file_str: str, file_name: str):
+    names: set[tuple[str, str]] = set()
+    telegrams: set[tuple[str, str]] = set()
+    for line in file_str.split('\n'):
+        columns = line.split(',')
+        if columns[0] not in [MSG_TYPE_READ, MSG_TYPE_WRITE]:
+            continue
+        name = (columns[0], columns[2].lower())
+        telegram = (columns[0], columns[6] + columns[7])
+        assert name not in names, f'{file_name}: second {columns[0]} message named {columns[2]}'
+        assert telegram not in telegrams, f'{file_name}: second {columns[0]} message with telegram {columns[6]} {columns[7]}'
+        names.add(name)
+        telegrams.add(telegram)
 
 
 def multiplier_to_divider(multiplier: float) -> str:
@@ -98,10 +126,13 @@ class EbusMessage:
     def __repr__(self):
         return str(self)
     
+    def message_name(self, language: str) -> str:
+        return get_message_name(self.parameter_name, language) + self.suffix
+
     def dump(self, language: str, circuit: str = '', slave_address: str = '') -> str:
         # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,range
         id_str = pad_hex_string_from_number(self.id) if self.id else ''
-        result = f'{self.type},{circuit},{get_message_name(self.parameter_name, language)}{self.suffix},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
+        result = f'{self.type},{circuit},{self.message_name(language)},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
         fields: list[list[str]] = []
         for field in self.fields:
             values_str = multiplier_to_divider(field.multiplier) if field.values == '' else field.values 

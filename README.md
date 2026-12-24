@@ -72,6 +72,13 @@ The use is simple:
  3. In the file, replace `[fill_your_slave_address_here]` with slave address of your device, (e.g. '3c')
  4. Now you can use the file in `ebusd`
 
+## Message names
+A message is named by the translation of its name in the Brink Service Tool, and its comment holds the name the Service Tool uses internally. ebusd reads a file only up to a second message with the same name or the same telegram, so the files differ from the Service Tool data where it has such a pair:
+
+ - Sensors of one device that the Service Tool shows under the same name are named by their internal name in every language. These are the temperature and humidity of the two fan sensors and the versions of the modules of Flair and Vitovent 300-W H32S (e.g. `InletFanSensorTemperature`, `SoftwareVersionUIFModule`).
+ - A common counter (`4050` `22`-`25`) is left out where the device has a sensor with the same name, e.g. the operating time of Flair (`4022 83`).
+ - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are left out. The Service Tool gives them the ID of another sensor, and their real ID is not known.
+
 ## Limits of written values
 Writable numbers carry their limits from the Brink Service Tool in the `range` column, in the unit of the value (e.g. `15-35:0.5` for the bypass temperature). ebusd 25.1 and newer refuse a write outside of these limits and pass min, max and step on to Home Assistant; older versions ignore the column. The limits belong to the SW version the file is made for, so with a file from `ebusd-configuration-known-slave-address` (latest SW, 'Plus' variant) they may differ from your unit. The `min` and `max` fields of the read message show what your unit reports itself.
 
