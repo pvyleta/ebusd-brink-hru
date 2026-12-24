@@ -1,4 +1,4 @@
-from ebus_message import EbusMessage, Field
+from ebus_message import BrinkConfigEbusMessage, EbusMessage, Field
 
 # Brink eBUS CO2 sensors are separate slaves on the bus. The Service Tool only knows the values the HRU itself reports (CO2Sensor[1-4]Value),
 # and those stay empty when the sensors are wired for demand ventilation (zone valve + Air Control).
@@ -7,7 +7,7 @@ from ebus_message import EbusMessage, Field
 # 40A1 without data is answered with 0n 04 00 00 HH LL ..., where n is the sensor number and HHLL the CO2 level in ppm.
 # The second byte was always 04, which might be the status (4=Running in CO2SensorStatus), but no other value was observed. Trailing bytes are not decoded.
 #
-# Not included: the sensors also keep their own lower (0x90) and upper (0x91) ppm limit, seen only as 4080 writes from Air Control.
+# The sensors keep their own ppm limits (4050 90/91), read on a real sensor by altaraneu. Writing (4080) was only seen from Air Control, so it is left out.
 class CO2Sensor:
     def __init__(self, number: int, slave_address: int):
         self.device_name = f'CO2Sensor{number}'
@@ -25,3 +25,8 @@ co2_sensors = [
 # There is no Service Tool translation for this name, so get_name falls back to it in all languages
 CO2_LEVEL_NAME = 'CO2Level'
 co2_level_message = EbusMessage(CO2_LEVEL_NAME, CO2_LEVEL_NAME, 0x40a1, None, 'r', [Field('', 'IGN:4', 4, 1.0, '', ''), Field('', 'UIR', 2, 1.0, '', 'ppm')])
+
+co2_limit_messages = [
+    BrinkConfigEbusMessage('CO2LowerLimit', 'CO2LowerLimit', 0x90, 'r', False, 1.0, '', 'ppm'),
+    BrinkConfigEbusMessage('CO2UpperLimit', 'CO2UpperLimit', 0x91, 'r', False, 1.0, '', 'ppm'),
+]
