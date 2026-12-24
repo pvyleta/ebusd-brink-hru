@@ -170,7 +170,13 @@ SENSOR_CORRECTIONS: dict[str, dict] = {
     'PressureExhaust': {'datatype': 'UInt16'},
     'InletPressure': {'datatype': 'UInt16'},
     'ExhaustPressure': {'datatype': 'UInt16'},
+    # Text on the Flair devices; the Vitovent 300-W H32S devices use the Flair's converter, but their record has no datatype.
+    'HardwareVersionExtensionModule': {'datatype': 'String'},
 }
+
+# The Service Tool gives these sensors the ID of another sensor of the same device (Flair, Vitovent 300-W H32S), and a device answers one
+# ID with one value. The IDs next to them show that the other sensor is the right one (src/out.py), so the simulated device has these not.
+SENSORS_WITH_ID_OF_ANOTHER_SENSOR = {'WTWActiveFunction': 0x25, 'HardwareVersionUIFModule': 0xf1}
 
 NOT_HRU = ('ValveT01', 'MultiRoomCtrlT01')
 
@@ -245,11 +251,14 @@ def unit_for(device: str, first_version: int | None = None, last_version: int | 
 
     sensors = []
     for record in matching(dump('sensors')):
+        if SENSORS_WITH_ID_OF_ANOTHER_SENSOR.get(record['name']) == int(record['id'], 16):
+            continue
         record = dict(record, **SENSOR_CORRECTIONS.get(record['name'], {}))
         sensors.append(Sensor(record))
     parameters = [Parameter(record) for record in matching(dump('params'))]
     if not sensors and not parameters:
         raise LookupError(f'dump/ has nothing for {device} {first_version}-{last_version}')
     if device not in NOT_HRU:
-        parameters += [Parameter(record) for record in HRU_COUNTERS]
+        own = {parameter.id for parameter in parameters}  # DecentralAir70 has a parameter of its own under the ID of a counter
+        parameters += [counter for counter in map(Parameter, HRU_COUNTERS) if counter.id not in own]
     return BrinkUnit(device, sensors, parameters, VALVE_COMMANDS if device == 'ValveT01' else HRU_COMMANDS)
