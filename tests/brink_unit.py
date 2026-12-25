@@ -148,10 +148,10 @@ HRU_COMMANDS = [
     Command(0x4090, '00', ERROR_LIST, shown=ERROR_LIST_SHOWN, seen_on='Sky300: three E101 that are over'),
     Command(0x40a1, '00000000|00010001|00020002|00030003', seen_on='Sky300: fan mode'),
     Command(0x40a3, '01(00|01|02|03)[0-9a-f]{4}', seen_on='Excellent 400, issue #5: fan mode demand, last two bytes ignored'),
-    Command(0x40a3, '0200[0-9a-f]{4}', seen_on='Excellent 400, PR #7: flow demand in m3/h'),
+    Command(0x40a3, '0200[0-9a-f]{4}', seen_on='Excellent 400, PR #7, and Sky300 in control type 3: flow demand in m3/h'),
     Command(0x40cb, '0101000[0-3]', seen_on='Sky300 and Air Control: fixed fan mode'),
     Command(0x40cb, '0100ffff', seen_on='Excellent 400, PR #7: release of the fixed fan mode'),
-    Command(0x40a2, '00|02', seen_on='Excellent 400, issue #3: control type; 01 was never sent to a unit'),
+    Command(0x40a2, '00|02|03', seen_on='Excellent 400, issue #3 (00, 02) and Sky300 (00, 03): control type; 01 was never sent to a unit'),
     Command(0x40ca, '01', '020300553000', [Item(0, 1, 2), Item(1, 1, 3), Item(2, 2, 85), Item(4, 2, '3000')],
             seen_on='Excellent 400, issue #3: CO2 control, step 3, 85 m3/h'),
 ]

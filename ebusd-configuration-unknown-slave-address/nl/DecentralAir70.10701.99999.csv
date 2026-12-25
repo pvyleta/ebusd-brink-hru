@@ -26,9 +26,9 @@ w,,VentilatorMode,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x0002000
 w,,VentilatorModeDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,VentilatorModeAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,VentilatorModeAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
-w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
-w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s. A Sky300 follows it only in ControlType Demand
+w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2;3=Demand,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. In Demand the unit follows FlowDemand. Tested on Excellent 400 (Standard and CO2) and Sky300 (Standard and Demand)
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2;3=Demand,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
 
 ## Huidige staat en sensoren ##
 r,,SoftwareVersie,SoftwareVersion,,,4022,00,,,STR:13,,,

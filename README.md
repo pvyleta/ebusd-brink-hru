@@ -98,8 +98,6 @@ The Service Tool sends more than the files hold. The telegrams below change how 
 
 | Telegram | Device | What the Service Tool does with it |
 |---|---|---|
-| `40A2 03` | HRU | control type 3. Sent before the flow demands below, when the tool sets the air flow of the unit while it calibrates a multi room system. `ControlType` offers only 0 and 2 |
-| `40A3 02 ff hi lo` | HRU | air flow demand in m³/h; the unit answers with 11 bytes. The tool repeats it every 50 seconds, and never sets the control type back. `FlowDemand` sends `02 00` |
 | `40A3 00 ff 00 00` | HRU | "heartbeat". Defined in the tool, never sent by it |
 | `40A1 ff` | zone valve | "heartbeat": the valve answers with the 7 bytes it returns for `ZoneValve`, and the tool reads from them whether it is turning. A read without data moves the valve ([#3](https://github.com/pvyleta/ebusd-brink-hru/issues/3)); `ff` should not, but nobody has tried |
 | `40C2 05 hi lo` | zone valve | turn to an angle of 0-90 degrees. The tool sends it to `0a` and `0b`, where it expects the two valves of a multi room system |
@@ -120,9 +118,11 @@ The fan and control messages below are not in the Service Tool data. They were d
 | `FanModeAlternative` | `40CB 0101` + mode | Sky300, one Excellent 400 | another Excellent 400 ([#5](https://github.com/pvyleta/ebusd-brink-hru/issues/5)) |
 | `FanModeAlternativeRelease` | `40CB 0100FFFF` | Excellent 400 | Sky300 (nothing visible when sent in High) |
 | `FanModeDemand` | `40A3 01` + mode | Excellent 400 | Sky300 |
-| `FlowDemand` | `40A3 0200` + m³/h | Excellent 400 | Sky300 in control type Standard |
-| `ControlType` | `40A2` + type | Excellent 400 | not tried elsewhere |
+| `FlowDemand` | `40A3 0200` + m³/h | Excellent 400, Sky300 in control type Demand | Sky300 in control type Standard |
+| `ControlType` | `40A2` + type | Excellent 400 (Standard, CO2), Sky300 (Standard, Demand) | not tried elsewhere |
 | `ControlStatus` (read) | `40CA 01` | Excellent 300, Excellent 400, Sky300 | |
+
+Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. The demand was still held more than two minutes after the last one; whether it ever times out is not known. Back in Standard the unit ran in Reduced, not in the fan mode it had before.
 
 Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 
