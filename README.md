@@ -3,9 +3,13 @@ Collection of Brink HRU configuration files for ebusd
 
 Questions: ask in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 
-The configuration files were created by parsing the [Brink Service Tool](https://www.brinkclimatesystems.nl/tools/software-brink-service-tool-en) decompiled through [JetBrains DotPeak](https://www.jetbrains.com/decompiler/). The decompiled source code is not distributed in this repo for it likely being a violation of the license agreement, though decompiling SW with the intention of interfacing to it can be considered legal. This is also a reason why parsing the code through independent python script was used, rather than re-using portions of the decompiled source code in a new C# binary.
+What changed, and what to check before you update: [Releases](https://github.com/pvyleta/ebusd-brink-hru/releases). v2 and v3 have breaking changes.
 
-For few parameters, other sources than the decompiled Brink Service Tool was used, such as datasheets, random internet forums etc. This is always noted in the source code, or even in the produced files.
+ebusd's own [configuration](https://github.com/john30/ebusd-configuration) also has Brink files, one generic file per slave address. The files here are made for each model and software version. [john30/ebusd-configuration#785](https://github.com/john30/ebusd-configuration/pull/785) proposes to add part of what was found here to the generic ones.
+
+The configuration files were created by parsing the [Brink Service Tool](https://www.brinkclimatesystems.nl/tools/software-brink-service-tool-en) decompiled through [JetBrains dotPeek](https://www.jetbrains.com/decompiler/). The decompiled source code is not distributed in this repo for it likely being a violation of the license agreement, though decompiling SW with the intention of interfacing to it can be considered legal. This is also a reason why parsing the code through independent python script was used, rather than re-using portions of the decompiled source code in a new C# binary.
+
+For a few parameters, other sources than the decompiled Brink Service Tool were used, such as datasheets, random internet forums etc. This is always noted in the source code, or even in the produced files.
 
 # Supported devices
 
@@ -48,10 +52,17 @@ Currently, the ebusd-configuration for these heat recovery units is present:
 
  Note, that Brink devices are re-branded as Viessmann, Wolf, VisionAIR, Ubbink and maybe others, so these configuration files are (mostly) applicable for those as well.
 
+# How to use a file
+
+ 1. Take the file for your unit from `ebusd-configuration-known-slave-address`, or prepare one from `ebusd-configuration-unknown-slave-address` as described below.
+ 2. Put it in a folder `encon` inside your ebusd configuration directory, e.g. `/path/to/config/encon/3c.Sky300.csv`. The file name has to start with the slave address of the device.
+ 3. Start ebusd with `--scanconfig --configpath=/path/to/config`.
+ 4. For Home Assistant, also use [mqtt-hassio.cfg](ebusd-mqtt/mqtt-hassio.cfg) with `--mqttint=/path/to/mqtt-hassio.cfg --mqttjson`.
+
 # repo structure
 
 ## ebusd-configuration-known-slave-address
-If you find your device in this folder, you may consider yourself lucky - there can be used verbatim in ebusd. The files contain parameters for the latest SW version, for the 'Plus' variant of the HRU unit, so not all parameters might be applicable for your device. If you want a .csv file that matches your device perfectly, you need to look into `ebusd-configuration-unknown-slave-address`
+If you find your device in this folder, you may consider yourself lucky - these files can be used verbatim in ebusd. The files contain parameters for the latest SW version, for the 'Plus' variant of the HRU unit, so not all parameters might be applicable for your device. If you want a .csv file that matches your device perfectly, you need to look into `ebusd-configuration-unknown-slave-address`
 
 All files are provided with language mutations for English, German, French, Italian, Spanish, Dutch and Polish in the respective subdirectories.
 
@@ -62,15 +73,15 @@ This folder contains all known Brink devices in all known SW versions and basic/
 
 All files are provided with language mutations for English, German, French, Italian, Spanish, Dutch and Polish in the respective subdirectories.
 
-The naming format is [device].[first_sw_version].[last_sw_version].[plus].csv (Files for basic devices, or for devices that does not even have a 'plus' variant have no 'plus' suffix)
+The naming format is [device].[first_sw_version].[last_sw_version].[plus].csv (Files for basic devices, or for devices that do not have a 'plus' variant, have no 'plus' suffix)
 
 The use is simple: 
 
  1. Find out your device type and SW version (e.g. from the wall controller) and pick the appropriate file.
  2. Figure out the slave address of your device (can be easily found from ebusd logs - Brink devices respond as manufacturer ENCON to the 0704 id scan message, which might help you to find it)
- 2. Rename the file to that address (in hexa, e.g. `3c.csv`)
- 3. In the file, replace `[fill_your_slave_address_here]` with slave address of your device, (e.g. '3c')
- 4. Now you can use the file in `ebusd`
+ 3. Rename the file to that address (in hexa, e.g. `3c.csv`)
+ 4. In the file, replace `[fill_your_slave_address_here]` with slave address of your device (e.g. `3c`)
+ 5. Now you can [use the file](#how-to-use-a-file) in ebusd
 
 ## Message names
 A message is named by the translation of its name in the Brink Service Tool, and its comment holds the name the Service Tool uses internally. ebusd reads a file only up to a second message with the same name or the same telegram, so the files differ from the Service Tool data where it has such a pair:
@@ -110,8 +121,11 @@ The Service Tool sends more than the files hold. The telegrams below change how 
 
 The Service Tool also has a table for Brink Air Control (state of its time program in `4022 a0`-`b0`, settings `4050 a0`-`a2`) and one for the Allure air heater (`4023`-`4027`). There is no file for them: the one Air Control we tried did not answer on its slave address.
 
+## Error list and reset
+`ErrorHistory` shows up to ten error codes (`error1`-`error10`) and the state of each (`status1`-`status10`: `NotActive`, `Active`, `ActiveBlocking`). `ResetNotifications` clears the error list (`Errors`), the filter warning (`Filter`) or both (`ErrorsAndFilter`). `Errors` was tested on a Sky300, `ErrorsAndFilter` was not tried on a device.
+
 ## Messages tried on real units
-The fan and control messages below are not in the Service Tool data. They were decoded from what Brink Air Control sends, and not every unit reacts to them. A unit acknowledges them even when it does nothing.
+The Service Tool sends control type Demand and `FlowDemand`. The other fan and control messages below are not in its data; they were decoded from what Brink Air Control sends. Not every unit reacts to them. A unit acknowledges them even when it does nothing.
 
 | Message | Telegram | Works on | No effect on |
 |---|---|---|---|
@@ -172,8 +186,10 @@ Contains useful adaptation of the `mqtt-hassio.cfg` file from the ebus repo, tha
 
 It is the file shipped with ebusd 26.1 with these changes: more message names pass the filter, writable messages are included, and air flow (m³/h), volume (m³), pressure (Pa), CO2 (ppm) and counters of hours and days get a matching Home Assistant device class. The entity name is built with `%fieldname` instead of `%fieldnamemult`, which ebusd 23.3 does not know; for these files both give the same names.
 
+`ErrorHistory` is not announced to Home Assistant, because it would add 24 entities, most of them `unknown` while the list is short. Add `|error` to `filter-name` if you want them.
+
 ## ebusd-scan
-This is work-in-progress. The hope is, that we would be able to automate the selection of right file in ebusd through properly scanning various fields in this file, however, after several tries, this looks like way more difficult thing to achieve, than originally thought. 
+This is not finished, and nobody has worked on it since March 2024. The hope was that we would be able to automate the selection of right file in ebusd through properly scanning various fields in this file, however, after several tries, this looks like a far more difficult thing to achieve than originally thought. 
  
 <!---
 ## ebusd-configuration-deprecated
@@ -187,7 +203,7 @@ Since Brink uses non-standard identification response (0704h message), it is not
 -->
 
 ## src
-Contains the python scripts used to parse the decompiled Brink Service Tool. They are not exactly pretty, but they do the jobs and they contain reasonable number of sanity checks. The scripts are expected to be run from the root repo directory, i.e. `python .\src\main.py`
+Contains the python scripts used to parse the decompiled Brink Service Tool. They are not exactly pretty, but they do the job and they contain reasonable number of sanity checks. The scripts are expected to be run from the root repo directory, i.e. `python .\src\main.py`
 
 ## tests
 Checks that run on every pull request with ebusd 23.3 and 26.1: every file is loaded, the English files are run against a simulated Brink device, and what ebusd announces to Home Assistant is checked with Home Assistant's own rules. See [tests/README.md](tests/README.md) for how to run them yourself and what to do when one fails.
