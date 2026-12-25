@@ -194,6 +194,12 @@ class UnitCheck:
         answer = found.answer if isinstance(found, Command) else found.answer()
         fields = [field for field in message['fielddefs'] if field['slave']]
         if any(field['isbits'] for field in fields):
+            # fields of bits share bytes, so they are not compared one by one, but as the whole line ebusd shows
+            if isinstance(found, Command) and found.shown is not None:
+                shown, _ = self.exchange(f'read -f -c {message["circuit"]} {message["name"]}')
+                self.counts['reads'] += 1
+                if shown != found.shown:
+                    self.problem(message, f'ebusd shows "{shown}" for the answer {answer.hex()}, expected "{found.shown}"')
             return
         expected_length = sum(field['length'] for field in fields)
         if expected_length != len(answer):

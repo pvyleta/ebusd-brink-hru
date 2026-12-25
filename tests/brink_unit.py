@@ -108,19 +108,26 @@ def parse_values(values: str | None) -> dict[int, str]:
 class Command:
     """A telegram outside of the Service Tool data: PBSB, a pattern for the data in hex, the answer, and what the answer means."""
 
-    def __init__(self, pbsb: int, data: str, answer: str = '', items: list[Item] | None = None, seen_on: str = ''):
+    def __init__(self, pbsb: int, data: str, answer: str = '', items: list[Item] | None = None, seen_on: str = '', shown: str | None = None):
         self.pbsb = pbsb
         self.data = re.compile(data)
         self.answer = bytes.fromhex(answer)
         self.items = items or []
         self.seen_on = seen_on
+        self.shown = shown  # what ebusd should show for the whole answer, for a message with fields of single bits
+
+
+# The error list a Sky300 sent: valid, no filter warning, no slaves, three times error 101, each with status 1.
+ERROR_LIST = '030000' + '656565' + '00' * 7 + '1101000000'
+ERROR_LIST_SHOWN = 'Yes;No;0;0;101;101;101;0;0;0;0;0;0;0;NotActive;NotActive;NotActive;None;None;None;None;None;None;None'
 
 
 # Telegrams of the heat recovery units. Sources are in src/ebus_message.py next to each message.
 HRU_COMMANDS = [
     Command(0x40ff, '466163746f72795265736574', seen_on='Service Tool: factory reset is the text FactoryReset'),
-    Command(0x4091, '0000|0001|0100|0101', seen_on='Service Tool: reset of errors and of the filter warning'),
-    Command(0x4090, '', '00' * 18, [Item(0, 18, '00' * 18)], seen_on='Service Tool: error history'),
+    Command(0x4091, '000001', '000100', seen_on='Sky300: error list reset, answered with "filter not requested, errors successful"'),
+    Command(0x4091, '000000|000100|000101', '000000', seen_on='Service Tool: reset of the filter warning; the answer is made up'),
+    Command(0x4090, '00', ERROR_LIST, shown=ERROR_LIST_SHOWN, seen_on='Sky300: three E101 that are over'),
     Command(0x40a1, '00000000|00010001|00020002|00030003', seen_on='Sky300: fan mode'),
     Command(0x40a3, '01(00|01|02|03)[0-9a-f]{4}', seen_on='Excellent 400, issue #5: fan mode demand, last two bytes ignored'),
     Command(0x40a3, '0200[0-9a-f]{4}', seen_on='Excellent 400, PR #7: flow demand in m3/h'),
@@ -135,8 +142,8 @@ HRU_COMMANDS = [
 # so a telegram without data is not known here on purpose (issue #3).
 VALVE_COMMANDS = [
     Command(0x40ff, '466163746f72795265736574', seen_on='Service Tool'),
-    Command(0x4091, '0000|0001|0100|0101', seen_on='Service Tool'),
-    Command(0x4090, '', '00' * 18, [Item(0, 18, '00' * 18)], seen_on='Service Tool'),
+    Command(0x4091, '000000|000001|000100|000101', '000000', seen_on='Service Tool; the answer is made up'),
+    Command(0x4090, '00', ERROR_LIST, shown=ERROR_LIST_SHOWN, seen_on='Service Tool; the answer is the one of a Sky300'),
     Command(0x40a1, '00|01|02', '00040100010200', seen_on='ValveT01, issue #3'),
 ]
 

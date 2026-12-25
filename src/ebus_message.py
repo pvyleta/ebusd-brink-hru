@@ -102,10 +102,11 @@ class Field:
         return str(self)
 
 class EbusMessage:
-    def __init__(self, name: str, parameter_name: str, pbsb: int, id: int|None, type: str, fields: list[Field], suffix: str = ''):
+    # id: the bytes after PBSB as a number, or as hex text where they start with 00 (a number cannot say that)
+    def __init__(self, name: str, parameter_name: str, pbsb: int, id: int|str|None, type: str, fields: list[Field], suffix: str = ''):
         self.name: str = name
         self.pbsb: int = pbsb
-        self.id: int|None = id
+        self.id: int|str|None = id
         self.type: str = type
         self.fields: list[Field] = fields
         self.parameter_name = parameter_name # This one is necessary for correct translation
@@ -131,7 +132,7 @@ class EbusMessage:
 
     def dump(self, language: str, circuit: str = '', slave_address: str = '') -> str:
         # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,range
-        id_str = pad_hex_string_from_number(self.id) if self.id else ''
+        id_str = self.id if isinstance(self.id, str) else pad_hex_string_from_number(self.id) if self.id else ''
         result = f'{self.type},{circuit},{self.message_name(language)},{self.name},,{slave_address},{self.pbsb:04x},{id_str}'
         fields: list[list[str]] = []
         for field in self.fields:
@@ -171,19 +172,33 @@ class BrinkConfigEbusMessage(EbusMessage):
             raise RuntimeError()
 
 
+ERROR_STATUS = '0=None;1=NotActive;2=Active;3=ActiveBlocking'
+
 brink_wtw_commands_list: list[EbusMessage] = [
     # Factory reset is a write to address 40FF with no ID and a string "FactoryReset" in ascii -> "40FF0C466163746F72795265736574"
     # EbusMessage('FactoryReset', 0x40ff, None, 'w', [Field('', 'STR:12', 12, 1.0, '0x466163746F72795265736574=FactoryReset', '')]),
     EbusMessage('FactoryReset', 'diagnosticsViewbtnFactoryReset', 0x40ff, 0x466163746F72795265736574, 'w', []),
 
-    # Filter and error reset is split to two messages - one for writing and one for reading. I am unaware how to otherwise specify this so that MQTT would understand this Command-Response type of message
-    # ru,,ResetErrors,409103FFFFFF,,,4091,3c0001,,,UIR,0=ResetNotRequested;1=ResetSuccessful;2=ResetRelayed;3=NoErrorsFound;4=ResetFailed;5=BlockingErrors,,,,,IGN:2,,,
-    # ru,,ResetFilter,409103FFFFFF,,,4091,3c0100,,,IGN:1,,,,,,UIR,0=ResetNotRequested;1=ResetSuccessful;2=ResetRelayed;3=FilterWarningWasNotSet;4=ResetFailed,,,,,IGN:1,,, 
-      
-    # Reset notification logic and response codes is based on HandleResetNotificationsResponse function from BCSServiceTool
-    EbusMessage('ResetNotifications', 'ResetNotificationDialogTitle', 0x4091, 0x00, 'w', [Field('', 'UIR', 2, 1.0, '0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested', '', 'NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.')]),
-    
-    EbusMessage('RequestErrorList', 'errorHistoryViewTableTitle', 0x4090, 0x00, 'r', [Field('', 'HEX:18', 18, 1.0, '', '')]),
+    # Reset of the filter warning and of the error list, as the Service Tool sends it. Three data bytes: the device (00 = this device,
+    # 01-09 = slave device of a cascade, ff = this device and its slaves), the filter warning (01 = reset) and the error list (01 = reset).
+    # The device answers with three bytes: the result for the filter warning, the result for the error list, and a byte the Service Tool ignores.
+    # Results: 0 = not requested, 1 = successful, 2 = sent to the slave, 3 = no errors found / filter warning was not set, 4 = failed,
+    # 5 = unsolved errors found. ebusd does not show the answer of a written message with one field, so read the error list afterwards.
+    # Verified on Sky300 Basic (S1.08.18, 2026-12-25): 00 00 01 was answered with 00 01 00 and emptied the error list; the filter warning stayed.
+    # Until then this message had two data bytes. Errors was 01 00, which the Sky300 took for "slave 1, nothing to reset" and answered with 02 02 01.
+    EbusMessage('ResetNotifications', 'ResetNotificationDialogTitle', 0x4091, None, 'w', [Field('', 'U3R', 3, 1.0, '0x000001=Errors;0x000100=Filter;0x000101=ErrorsAndFilter;0x000000=NoResetRequested', '', 'Resets the error list or the filter warning of this device. NoResetRequested does nothing and can be the idle state of a select in Home Assistant. ErrorsAndFilter was not tried on a device.')]),
+
+    # The error list, as the Service Tool reads it. The data byte is the device: 00 = this device, 01-09 = slave device of a cascade.
+    # Byte 0 of the answer: bit 0 = the list is valid, bit 2 = filter warning (bit 1 is set on a Sky300, meaning unknown). Byte 1: number of slaves.
+    # Byte 2: the device the list is of. Bytes 3-12: the last ten error codes, 0 = none. Bytes 13-17: one status of four bits per code, the low
+    # four bits first: 2 = active, 3 = active and blocking. The Service Tool shows any other status as not active.
+    # Sky300 Basic (S1.08.18, 2026-12-25): 03 00 00 65 65 65 00.. 11 01 00 00 00 with three E101 that the unit no longer acted on, and
+    # 03 00 00 00.. after the reset. So 1 is an error that is over, and 0 an empty place.
+    EbusMessage('RequestErrorList', 'errorHistoryViewTableTitle', 0x4090, '00', 'r',
+                [Field('valid', 'BI0', 0, 1.0, '0=No;1=Yes', ''), Field('filterwarning', 'BI2', 0, 1.0, '0=No;1=Yes', ''),
+                 Field('slaves', 'UCH', 1, 1.0, '', ''), Field('device', 'UCH', 1, 1.0, '', '', '0 = this device; 1-9 = slave device')]
+                + [Field(f'error{number}', 'UCH', 1, 1.0, '', '') for number in range(1, 11)]
+                + [Field(f'status{number}', 'BI0:4' if number % 2 else 'BI4:4', 0, 1.0, ERROR_STATUS, '') for number in range(1, 11)]),
 
     # This one is only temporary and resets after one or two minutes 
     EbusMessage('FanMode', 'parameterDescriptionFanMode', 0x40a1, None, 'w', [Field('', 'ULR', 4, 1.0, '0x0=Holiday;0x00010001=Reduced;0x00020002=Normal;0x00030003=High', '', 'Temporary settings which resets after few minutes')]),
