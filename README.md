@@ -122,7 +122,17 @@ The fan and control messages below are not in the Service Tool data. They were d
 | `ControlType` | `40A2` + type | Excellent 400 (Standard, CO2), Sky300 (Standard, Demand) | not tried elsewhere |
 | `ControlStatus` (read) | `40CA 01` | Excellent 300, Excellent 400, Sky300 | |
 
-Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. A demand that was not repeated was dropped after about 3 minutes: the unit then ran in Reduced, stayed in control type Demand and followed `FanModeAlternative` again. Back in Standard the unit also ran in Reduced, not in the fan mode it had before. Not tried: a fan mode written while a demand is held, and frost protection in this control type.
+Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. Back in Standard the unit ran in Reduced, not in the fan mode it had before.
+
+| In control type Demand | What the Sky300 did |
+|---|---|
+| a demand is not repeated | dropped after a little more than 3 minutes (held after 191 s, gone after 201 s). The unit then ran in Reduced, whatever fan mode was written last, and stayed in control type Demand |
+| `FanModeAlternative` while a demand is held | replaced the demand within 10 s; the next demand replaced the fan mode again |
+| demand of 50, 40 or 0 m³/h | all taken as 50, the fans do not stop. With an imbalance of -10 the unit then set 50 in and 60 out |
+| demand of 150 to 300 m³/h | taken as sent |
+| demand of 350 m³/h | taken as 300 |
+
+The answer to a demand carries the value the unit took. The demands above 120 m³/h were held for 12 seconds each, so the flow the unit really reaches at 300 was not measured. Not tried: frost protection in this control type.
 
 Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 
