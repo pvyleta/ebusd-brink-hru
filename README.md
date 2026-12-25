@@ -122,7 +122,7 @@ The fan and control messages below are not in the Service Tool data. They were d
 | `ControlType` | `40A2` + type | Excellent 400 (Standard, CO2), Sky300 (Standard, Demand) | not tried elsewhere |
 | `ControlStatus` (read) | `40CA 01` | Excellent 300, Excellent 400, Sky300 | |
 
-Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. The demand was still held more than two minutes after the last one; whether it ever times out is not known. Back in Standard the unit ran in Reduced, not in the fan mode it had before.
+Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. A demand that was not repeated was dropped after about 3 minutes: the unit then ran in Reduced, stayed in control type Demand and followed `FanModeAlternative` again. Back in Standard the unit also ran in Reduced, not in the fan mode it had before. Not tried: a fan mode written while a demand is held, and frost protection in this control type.
 
 Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 

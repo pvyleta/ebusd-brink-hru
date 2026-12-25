@@ -226,8 +226,9 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
     # Sky300 Basic (S1.08.18, 2026-12-25): no effect in control type Standard, followed in control type 3 (see ControlType). 120, 60 and 100 m3/h were
-    # reached within 45 s; the exhaust runs at the demand and the supply follows with the imbalance setting. The last demand was still held 136 s later
-    # without a repeat; whether it ever times out there is not known. The byte after 0x02 made no difference (00 and ff, which the Service Tool sends).
+    # reached within 45 s; the exhaust runs at the demand and the supply follows with the imbalance setting. A demand that is not repeated is dropped
+    # after about 3 minutes (still held after 159 s, gone after 217 s): the unit then runs fan mode Reduced, stays in control type 3 and follows
+    # FanModeAlternative and the imbalance setting again. The byte after 0x02 made no difference (00 and ff, which the Service Tool sends).
     # The unit answers with 11 bytes: 15 20 00 00 TT xx hi lo yy 00 00. TT = control type, hi lo = the demand it holds (0 in Standard);
     # xx yy were 03 04 for a demand ignored in Standard and 01 00 for one that was taken.
     EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s. A Sky300 follows it only in ControlType Demand')]),
