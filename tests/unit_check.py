@@ -319,12 +319,11 @@ class UnitCheck:
             expected.append((message, topic, str(value)))
         self.counts['mqtt writes'] = len(expected)
         deadline = time.monotonic() + 5 + 0.1 * len(expected)
-        arrived: list = []
-        while time.monotonic() < deadline and len(arrived) < len(expected):
+        # Waits for each message, not for a number of telegrams: ebusd repeats a telegram whose answer came too late.
+        missing = expected
+        while missing and time.monotonic() < deadline:
             time.sleep(0.05)
-            arrived += self.bus.take_log()
-        heads = [bytes([telegram.pb, telegram.sb]) + telegram.data for telegram, answer in arrived if answer is not None]
-        for message, topic, value in expected:
-            head = bytes(message['id'])
-            if not any(sent.startswith(head) for sent in heads):
-                self.problem(message, f'"{value}" published on {topic} did not reach the device')
+            heads = [bytes([telegram.pb, telegram.sb]) + telegram.data for telegram, answer in self.bus.take_log() if answer is not None]
+            missing = [write for write in missing if not any(sent.startswith(bytes(write[0]['id'])) for sent in heads)]
+        for message, topic, value in missing:
+            self.problem(message, f'"{value}" published on {topic} did not reach the device')
