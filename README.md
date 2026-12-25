@@ -99,11 +99,12 @@ The Service Tool sends more than the files hold. The telegrams below change how 
 | Telegram | Device | What the Service Tool does with it |
 |---|---|---|
 | `40A2 03` | HRU | control type 3. Sent before the flow demands below, when the tool sets the air flow of the unit while it calibrates a multi room system. `ControlType` offers only 0 and 2 |
-| `40A3 02 ff hi lo` | HRU | air flow demand in m³/h; the unit answers with 11 bytes. `FlowDemand` sends `02 00` |
-| `40A3 00 ff 00 00` | HRU | "heartbeat", repeated between the flow demands |
+| `40A3 02 ff hi lo` | HRU | air flow demand in m³/h; the unit answers with 11 bytes. The tool repeats it every 50 seconds, and never sets the control type back. `FlowDemand` sends `02 00` |
+| `40A3 00 ff 00 00` | HRU | "heartbeat". Defined in the tool, never sent by it |
 | `40A1 ff` | zone valve | "heartbeat": the valve answers with the 7 bytes it returns for `ZoneValve`, and the tool reads from them whether it is turning. A read without data moves the valve ([#3](https://github.com/pvyleta/ebusd-brink-hru/issues/3)); `ff` should not, but nobody has tried |
 | `40C2 05 hi lo` | zone valve | turn to an angle of 0-90 degrees. The tool sends it to `0a` and `0b`, where it expects the two valves of a multi room system |
-| `40C2 01 00` / `40C2 00 xx` | multi room controller | mode 0 while the tool calibrates / reset |
+| `40C2 01 00`, `40C2 01 01` | multi room controller | mode 0 when the tool starts to calibrate, mode 1 when it is done |
+| `40C2 00 xx` | multi room controller | reset |
 | `4080 64 00 01`, `4080 64 00 00` | Renovent Excellent, Sky and the units built like them | service test mode on and off. In it: `65`, `66` PWM of the supply and exhaust fan (0-4000), `6a`, `6b` preheater mode and power, `6c` bypass (1 open, 0 close), `68`, `69` display. `4022 19` reads the buttons (bits: menu, down, up, reset) |
 | `40C4 ...` | Flair, Elan, DecentralAir70 | test mode and tests of fans, bypass and preheater |
 | `40C2 00` | Elan, DecentralAir70, Air Control | soft reset |
