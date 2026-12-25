@@ -135,25 +135,26 @@ converters_map: dict[str, Converter] = {
     "ConverterUInt16ToEWTStatus": Converter("ConverterUInt16ToEWTStatus", "UIR", 1.0, 2, "0=OpenLow;1=Closed;2=OpenHigh"),
     "ConverterUInt16ToFanMode": Converter("ConverterUInt16ToFanMode", "UIR", 1.0, 2, "0=Holiday;1=Reduced;2=Normal;3=High;4=Auto"),
     "ConverterUInt16ToFanStatus": Converter("ConverterUInt16ToFanStatus", "UIR", 1.0, 2, "0=Initializing;1=ConstantFlow;2=ConstantPWM;3=Off;4=Error;5=MassBalance;6=Standby;7=ConstantRPM"),
-    "ConverterUInt16ToFanSwitch": Converter("ConverterUInt16ToFanSwitch", "UIR", 1.0, 2, "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"),
-    "ConverterUInt16ToFrostStatus": Converter("ConverterUInt16ToFrostStatus", "UIR", 1.0, 2, "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"),
+    "ConverterUInt16ToFanSwitch": Converter("ConverterUInt16ToFanSwitch", "UIR", 1.0, 2, "0=Position_0;1=Position_1;2=Position_2;3=Position_3"),
+    "ConverterUInt16ToFrostStatus": Converter("ConverterUInt16ToFrostStatus", "UIR", 1.0, 2, "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"),
     "ConverterUInt16ToHeaterStatus": Converter("ConverterUInt16ToHeaterStatus", "UIR", 1.0, 2, "0=Initializing;1=Off;2=On"),
     "ConverterUInt16ToHumidityBoostState": Converter("ConverterUInt16ToHumidityBoostState", "UIR", 1.0, 2, "0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable"),
     "ConverterUInt16ToMRCStatus": Converter("ConverterUInt16ToMRCStatus", "UIR", 1.0, 2, "0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running"),
     "ConverterUInt16ToModbusFanStatus": Converter("ConverterUInt16ToModbusFanStatus", "UIR", 1, 2, "0=NotInitialized;2=NoCommunication;3=Idle;4=Running;5=Blocked;6=Error"),
     "ConverterUInt16ToOnOff": Converter("ConverterUInt16ToOnOff", "UIR", 1.0, 2, "0=Off;1=On"),
     "ConverterUInt16ToPercentage": Converter("ConverterUInt16ToPercentage", "UIR", 1.0, 2, ""),
-    "ConverterUInt16ToPressure": Converter("ConverterUInt16ToPressure", "UIR", 0.1, 2, ""),
+    # Signed in spite of its name: the Service Tool reads the duct pressures as signed numbers and this converter casts the value to a signed one before it divides by ten
+    "ConverterUInt16ToPressure": Converter("ConverterUInt16ToPressure", "SIR", 0.1, 2, ""),
     "ConverterUInt16ToRotateDirection": Converter("ConverterUInt16ToRotateDirection", "UIR", 1.0, 2, "0=CW;1=CCW"),
     "ConverterUInt16ToUNumber": Converter("ConverterUInt16ToUNumber", "UIR", 1.0, 2, ""),
     "ConverterUInt16ToValveStatus": Converter("ConverterUInt16ToValveStatus", "UIR", 1.0, 2, "0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating"),
-    "ConverterUInt16ToWTWFunction": Converter("ConverterUInt16ToWTWFunction", "UIR", 1.0, 2, "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"),
+    "ConverterUInt16ToWTWFunction": Converter("ConverterUInt16ToWTWFunction", "UIR", 1.0, 2, "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"),
     "ConverterUInt32ToUNumber": Converter("ConverterUInt32ToUNumber", "ULR", 1.0, 4, ""),
 
     "ConverterUInt16ToAir70FanStatus": Converter("ConverterUInt16ToAir70FanStatus", "UIR", 1.0, 2, "0=Off;1=On;2=Blocked;255=Error"),
     "ConverterUInt16ToSystemStatus": Converter("ConverterUInt16ToSystemStatus", "UIR", 1.0, 2, "0=PowerUp;1=Off;2=TemporaryOff;3=Normal;4=CoolingDown;5=FrostMode;6=FrostModeReduced;7=FanOff;100=TestMode"),
     "ConverterUInt16ToAir70SystemStatus_02": Converter("ConverterUInt16ToAir70SystemStatus_02", "UIR", 1.0, 2, "0=PowerUp;1=Off;2=TemporaryOff;3=Normal;4=CoolingDown;5=FrostMode;6=FrostModeReduced;7=FanOff;8=SelfTestMode;9=TestMode"),
-    "ConverterUInt16ToVentilationMode": Converter("ConverterUInt16ToVentilationMode", "UIR", 1.0, 2, "0=Off;1=Preset_01;1=Preset_01;2=Preset_02;3=Preset_03;4=Preset_04;5=Preset_05;240=AutoMode"),
+    "ConverterUInt16ToVentilationMode": Converter("ConverterUInt16ToVentilationMode", "UIR", 1.0, 2, "0=Off;1=Preset_01;2=Preset_02;3=Preset_03;4=Preset_04;5=Preset_05;240=AutoMode"),
     "ConverterUInt16ToAir70VentilationMode_02": Converter("ConverterUInt16ToAir70VentilationMode_02", "UIR", 1.0, 2, "0=Preset_01;1=Preset_02;2=Preset_03;3=Preset_04;4=Preset_05;240=AutoMode;254=Off"),
     "ConverterUInt16ToElanFanStatus": Converter("ConverterUInt16ToElanFanStatus", "UIR", 1.0, 2, "0=NotInitialized;1=Initializing;2=Stopped;3=Running;4=Error"),
     "ConverterUInt16ToElanFrostStatus": Converter("ConverterUInt16ToElanFrostStatus", "UIR", 1.0, 2, "0=NoFrost;1=FrostLevel_1;2=FrostLevel_2"),
@@ -172,6 +173,7 @@ converters_map: dict[str, Converter] = {
     "ConverterUInt32ToDeviceID": Converter("ConverterUInt32ToDeviceID", "ULR", 1.0, 4, ""),  # length based on CmdReadParameterDeviceID for flair units
     "ConverterUInt16ToDeviceType": Converter("ConverterUInt16ToDeviceType", "UIR", 1.0, 2, ""),  # length based on CmdReadParameterDeviceType
     "ConverterUInt16ToUIFButtonsStatus": Converter("ConverterUInt16ToUIFButtonsStatus", "UIR", 1.0, 2, ""),  # length based on CmdReadActualUIFButtons
+    # The next two answers hold several values; their fields are in sensor_fields (ebus_message.py), type and length here are of the whole answer
     "ConverterUInt32ToEBusAddressing": Converter("ConverterUInt32ToEBusAddressing", "ULR", 1.0, 4, ""),  # length based on CmdReadActualEBusAddressing
     "ConverterByteArrayToMRCConfigurationStatus": Converter("ConverterByteArrayToMRCConfigurationStatus", "HEX:9", 1.0, 9, ""),  # length based on ReadActualMRCConfigurationStatus_HandleResponse; seems only first 7 bytes is used
     "ConverterUInt16ToVolumeFact1000": Converter("ConverterUInt16ToVolumeFact1000", "UIR", 1000, 2, ""),  # length based on CmdReadActualFiltersUsedIn1000M3

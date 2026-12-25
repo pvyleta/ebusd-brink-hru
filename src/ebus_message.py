@@ -225,20 +225,27 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # when it is not repeated, so it must be re-sent periodically (we use 30 s). The byte after 0x02 varies in the frames from Air Control (meaning unknown);
     # 00 is accepted, so it is part of the ID here. Air Control frames with another value there are not decoded by this message.
     # 0 m3/h is not possible this way - use FanModeAlternative=Holiday to stop the unit and FanModeAlternativeRelease afterwards.
-    # No effect on Sky300 Basic (S1.08.18, 2026-12-24) in control type Standard: 120 m3/h sent three times 30 s apart, acknowledged, flow settings unchanged.
-    # Not tried there in control type CO2, which is what Air Control uses when it sends this.
-    EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s')]),
+    # Sky300 Basic (S1.08.18, 2026-12-25): no effect in control type Standard, followed in control type 3 (see ControlType). 120, 60 and 100 m3/h were
+    # reached within 45 s; the exhaust runs at the demand and the supply follows with the imbalance setting. The last demand was still held 136 s later
+    # without a repeat; whether it ever times out there is not known. The byte after 0x02 made no difference (00 and ff, which the Service Tool sends).
+    # The unit answers with 11 bytes: 15 20 00 00 TT xx hi lo yy 00 00. TT = control type, hi lo = the demand it holds (0 in Standard);
+    # xx yy were 03 04 for a demand ignored in Standard and 01 00 for one that was taken.
+    EbusMessage('FlowDemand', 'FlowDemand', 0x40a3, 0x0200, 'w', [Field('', 'UIR', 2, 1.0, '', 'm³/h', 'Requested air flow (min 50) - repeat about every 30 s. A Sky300 follows it only in ControlType Demand')]),
 
     # Sets how the whole unit is controlled, not just the fan speed. Verified by altaraneu on Renovent Excellent 400 with Air Control disconnected (#3), read back
     # with ControlStatus: 02 -> CO2, step 3, 85 m3/h; 00 -> standard, step 1, 50 m3/h; 02 -> back to CO2. Not known: whether it survives a power cut, and other units.
     # Air Control also uses 01 (time program), but nobody has tried sending it, so it is not offered here.
-    EbusMessage('ControlType', 'ControlType', 0x40a2, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Standard;2=CO2', '', 'CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400')]),
+    # 03 is what the Service Tool sets before it sends flow demands (multi room calibration). Sky300 Basic (S1.08.18, 2026-12-25): the unit answers
+    # 00 TT, keeps its flow until the first FlowDemand, then follows it; FanMode reads Auto and ControlStatus shows type 3 with the demand as flow.
+    # Back to 00 left the unit in fan mode Reduced, not in the High it had before, so the fan mode has to be set again.
+    EbusMessage('ControlType', 'ControlType', 0x40a2, None, 'w', [Field('', 'UCH', 1, 1.0, '0=Standard;2=CO2;3=Demand', '', 'CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. In Demand the unit follows FlowDemand. Tested on Excellent 400 (Standard and CO2) and Sky300 (Standard and Demand)')]),
 
     # Read-only. Air Control asks the unit this; the answer was seen on Excellent 300 (#4) and Excellent 400 (#3): TT SS FF FF xx xx
     # TT = control type as set with 40A2, SS = step (fan mode 1 = Reduced matched on Excellent 300), FFFF = air flow. The last two bytes are not understood
     # (30 00, 20 00 and 21 00 were seen), so they are given raw to help with decoding them.
     # Sky300 Basic (S1.08.18, 2026-12-24): 00 03 5a 00 20 00 in High with flow settings 80 in / 90 out, so the flow is the exhaust one; reading it changed nothing.
-    EbusMessage('ControlStatus', 'ControlStatus', 0x40ca, 0x01, 'r', [Field('type', 'UCH', 1, 1.0, '0=Standard;1=TimeProgram;2=CO2', ''), Field('step', 'UCH', 1, 1.0, '', ''), Field('flow', 'UIR', 2, 1.0, '', 'm³/h'), Field('unknown', 'HEX:2', 2, 1.0, '', '', 'Not decoded yet')]),
+    # In control type 3 with a demand of 120 m3/h: 03 03 00 78 20 00 (the step stays the one it had).
+    EbusMessage('ControlStatus', 'ControlStatus', 0x40ca, 0x01, 'r', [Field('type', 'UCH', 1, 1.0, '0=Standard;1=TimeProgram;2=CO2;3=Demand', ''), Field('step', 'UCH', 1, 1.0, '', ''), Field('flow', 'UIR', 2, 1.0, '', 'm³/h'), Field('unknown', 'HEX:2', 2, 1.0, '', '', 'Not decoded yet')]),
     
     # This is readable on Sky300, but it is virtual dpswitch on flair units, and seems to have no use elsewhere - definitely unable to figure out what it could mean...
     # BrinkConfigEbusMessage('DeviceType', 'parameterDescriptionDeviceType', 0x00, 'r', False, 1.0, '', ''),
@@ -273,6 +280,47 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # - ParameterEBusGroupNumber = "405001D0";
     # - ParameterEBusSlaveNumber = "405001D1";
     # - ParameterHeartBeatTimeout = "405001D2";
+]
+
+# Sensors (4022) whose answer holds more than one value, by their Service Tool name. The fields are what the views of the Service Tool
+# take from the answer (ActualState view models); none of them was read from a real device.
+ON_OFF = '0=Off;1=On'
+MRC_DEVICE_STATUS = '0=NotInConfig;1=NotFound;2=Error;3=OK'
+MRC_ZONES = ['kitchen'] + [f'unit{number}' for number in range(1, 7)]
+
+sensor_fields: dict[str, list[Field]] = {
+    # Four bytes: the address pool group and the slave number of the device (the parameters EBusGroupNumber and EBusSlaveNumber),
+    # then its master and its slave address on the bus
+    'EBusAddressing': [Field('poolgroup', 'UCH', 1, 1.0, '', ''), Field('slavenumber', 'UCH', 1, 1.0, '', ''),
+                       Field('master', 'HEX', 1, 1.0, '', ''), Field('slave', 'HEX', 1, 1.0, '', '')],
+    # Nine bytes. One byte per zone (kitchen, unit 1-6): the low four bits are the state of its valve, the high four bits the one of
+    # its CO2 sensor. The Service Tool does not use the last two bytes.
+    'MRCConfigurationStatus': [field for zone in MRC_ZONES for field in (Field(f'{zone}valve', 'BI0:4', 0, 1.0, MRC_DEVICE_STATUS, ''),
+                                                                         Field(f'{zone}co2', 'BI4:4', 0, 1.0, MRC_DEVICE_STATUS, ''))]
+                              + [Field('', 'IGN:2', 2, 1.0, '', '')],
+}
+
+# Sensors of the multi room controller that the Service Tool reads in its views but does not have in its table of sensors, each with the
+# first software version whose view reads it. Names and fields follow the views; the units of the times are not known.
+# None of them was read from a real controller.
+brink_multi_room_sensors_list: list[tuple[int, EbusMessage]] = [
+    # Two bytes each; bits 0-6 of the first are kitchen and unit 1-6, the second is not used. PresenceSwitches are the presence switches of
+    # the zones, CO2Switches the presence as the CO2 sensors see it (the Service Tool calls both a switch).
+    (10102, EbusMessage('PresenceSwitches', 'PresenceSwitches', 0x4022, 0xa1, 'r',
+                        [Field(zone, f'BI{bit}', 0, 1.0, ON_OFF, '') for bit, zone in enumerate(MRC_ZONES)] + [Field('', 'IGN:1', 1, 1.0, '', '')])),
+    (10102, EbusMessage('CO2Switches', 'CO2Switches', 0x4022, 0xa2, 'r',
+                        [Field(zone, f'BI{bit}', 0, 1.0, ON_OFF, '') for bit, zone in enumerate(MRC_ZONES)] + [Field('', 'IGN:1', 1, 1.0, '', '')])),
+    (10102, EbusMessage('KitchenBoostSwitches', 'KitchenBoostSwitches', 0x4022, 0xa3, 'r',
+                        [Field('switch1', 'BI0', 0, 1.0, ON_OFF, ''), Field('switch2', 'BI1', 0, 1.0, ON_OFF, ''),
+                         Field('runtime1', 'UIR', 2, 1.0, '', ''), Field('runtime2', 'UIR', 2, 1.0, '', '')])),
+    (10102, EbusMessage('BathroomSwitches', 'BathroomSwitches', 0x4022, 0xa4, 'r',
+                        [Field('switch1', 'BI0', 0, 1.0, ON_OFF, ''), Field('switch2', 'BI1', 0, 1.0, ON_OFF, ''),
+                         Field('startdelay1', 'UIR', 2, 1.0, '', ''), Field('runtime1', 'UIR', 2, 1.0, '', ''),
+                         Field('startdelay2', 'UIR', 2, 1.0, '', ''), Field('runtime2', 'UIR', 2, 1.0, '', '')])),
+    # Four bytes with four bits per zone, the low four bits first; the last four bits are not used
+    (10102, EbusMessage('ValvePositions', 'ValvePositions', 0x4022, 0xa5, 'r',
+                        [Field(zone, 'BI4:4' if index % 2 else 'BI0:4', 0, 1.0, '', '') for index, zone in enumerate(MRC_ZONES)])),
+    (10103, EbusMessage('CO2SensorValues', 'CO2SensorValues', 0x4022, 0xa6, 'r', [Field(zone, 'UIR', 2, 1.0, '', 'ppm') for zone in MRC_ZONES])),
 ]
 
 # Zone valve (ValveT01, slave 0x09 on the bus with Excellent 400). Sniffed from Brink Air Control 510498, verified with Air Control disconnected

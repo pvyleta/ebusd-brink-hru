@@ -26,9 +26,9 @@ w,,TrybWentylatora,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x000200
 w,,TrybWentylatoraDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,TrybWentylatoraAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,TrybWentylatoraAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
-w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
-w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s. A Sky300 follows it only in ControlType Demand
+w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2;3=Demand,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. In Demand the unit follows FlowDemand. Tested on Excellent 400 (Standard and CO2) and Sky300 (Standard and Demand)
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2;3=Demand,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
 
 ## Aktualny stan i czujniki ##
 r,,WersjaOprogramowania,SoftwareVersion,,,4022,00,,,STR:13,,,
@@ -36,7 +36,7 @@ r,,WersjaOprogramowaniaDodatkowego,PlusSoftwareVersion,,,4022,f0,,,STR:13,,,
 r,,TrybWentylatora,VentilationMode,,,4022,01,,,UIR,0=Preset_01;1=Preset_02;2=Preset_03;3=Preset_04;4=Preset_05;240=AutoMode;254=Off,,
 r,,PredkoscWentylatora,SpeedFan,,,4022,02,,,UIR,,rpm,
 r,,Mikroprzelacznik,DipswitchValue,,,4022,04,,,UIR,,,
-r,,PrzelaczycPozycje,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
+r,,PrzelaczycPozycje,FlowSwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3,,
 r,,TempWewn,TemperatureInside,,,4022,07,,,SIR,10,°C,
 r,,TempZewn,TemperatureOutside,,,4022,08,,,SIR,10,°C,
 r,,NastawaPrzeplywu,FlowSetpoint,,,4022,09,,,UIR,,m³/h,
@@ -44,7 +44,7 @@ r,,PrzeplywRzeczywisty,FlowActualValue,,,4022,0b,,,UIR,,m³/h,
 r,,StatusByPassu,BypassStatus,,,4022,0e,,,UIR,0=Initializing;1=Opening;2=Closing;3=Open;4=Closed;5=Error;6=Calibrating;255=Error,,
 r,,StatusNagrzewnicyWstepnej,PreheaterStatus,,,4022,0f,,,UIR,0=Initializing;1=Off;2=On,,
 r,,MocNagrzewnicyWstepnej,PreheaterPower,,,4022,10,,,UIR,,%,
-r,,StatusSystemuPrzeciwzamrozeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
+r,,StatusSystemuPrzeciwzamrozeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
 r,,StatusZasilaniaEBus,EBusPowerStatus,,,4022,17,,,UIR,0=PowerUp;1=Initialize;2=PowerOff;3=PowerOn;4=WaitForPowerOff;5=SlavePowerOff;255=Error,,
 r,,PowiadomienieOStanieFiltrow,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
 r,,NacisnietyPrzycisk,UIFButtons,,,4022,19,,,UIR,,,

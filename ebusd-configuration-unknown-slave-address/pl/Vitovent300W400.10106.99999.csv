@@ -26,9 +26,9 @@ w,,TrybWentylatora,FanMode,,,40a1,,,,ULR,0x0=Holiday;0x00010001=Reduced;0x000200
 w,,TrybWentylatoraDemand,FanModeDemand,,,40a3,01,,,UCH,0=Holiday;1=Reduced;2=Normal;3=High,,Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300,,,,IGN:2,,,
 w,,TrybWentylatoraAlternative,FanModeAlternative,,,40cb,0101,,,UIR,0=Holiday;1=Reduced;2=Normal;3=High,,Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel
 w,,TrybWentylatoraAlternativeRelease,FanModeAlternativeRelease,,,40cb,0100ffff
-w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s
-w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. Tested only on Excellent 400
-r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
+w,,FlowDemand,FlowDemand,,,40a3,0200,,,UIR,,m³/h,Requested air flow (min 50) - repeat about every 30 s. A Sky300 follows it only in ControlType Demand
+w,,ControlType,ControlType,,,40a2,,,,UCH,0=Standard;2=CO2;3=Demand,,CAUTION: changes how the whole unit is controlled and the air flow can change at once. Read ControlStatus first and note the type to be able to go back. In Demand the unit follows FlowDemand. Tested on Excellent 400 (Standard and CO2) and Sky300 (Standard and Demand)
+r,,ControlStatus,ControlStatus,,,40ca,01,type,,UCH,0=Standard;1=TimeProgram;2=CO2;3=Demand,,,,step,,UCH,,,,,flow,,UIR,,m³/h,,,unknown,,HEX:2,,,Not decoded yet
 r,,PrzeplywMaksymalnyFiltra,FilterNotificationFlow,,,4050,1c,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
 r,,ZuzycieFiltraDni,TotalFilterDays,,,4050,22,,,UIR,,Days,,,min,,UIR,,Days,,,max,,UIR,,Days,,,step,,UIR,,Days,,,default,,UIR,,Days,
 r,,ZuzycieFiltra,TotalFilterFlow,,,4050,23,,,UIR,-1000,m³,,,min,,UIR,-1000,m³,,,max,,UIR,-1000,m³,,,step,,UIR,-1000,m³,,,default,,UIR,-1000,m³,
@@ -43,8 +43,8 @@ r,,AktualnyNawiew,InletFlow,,,4022,0b,,,UIR,,m³/h,
 r,,AktualnyWywiewFlow,ExhaustFlow,,,4022,0c,,,UIR,,m³/h,
 r,,AktualnaPredkoscNawiewu,InletFanSpeed,,,4022,02,,,UIR,,rpm,
 r,,AktualnaPredkoscWywiewu,ExhaustFanSpeed,,,4022,03,,,UIR,,rpm,
-r,,PozycjaPerilex,PerilexPosition,,,4022,05,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
-r,,PrzelaczycPozycje,SwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3;,,
+r,,PozycjaPerilex,PerilexPosition,,,4022,05,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3,,
+r,,PrzelaczycPozycje,SwitchPosition,,,4022,06,,,UIR,0=Position_0;1=Position_1;2=Position_2;3=Position_3,,
 r,,Kontakt1Pozycje,Contact1Position,,,4022,1b,,,UIR,0=Off;1=On,,
 r,,Kontakt2Pozycje,Contact2Position,,,4022,1c,,,UIR,0=Off;1=On,,
 r,,WartoscMikrolacznikach,DipswitchValue,,,4022,04,,,UIR,,,
@@ -56,7 +56,7 @@ r,,MocNagrzewnicyWstepnej,PreheaterPower,,,4022,10,,,UIR,,%,
 r,,StatusNagrzewnicyWtornej,PostheaterStatus,,,4022,1d,,,UIR,0=Initializing;1=Off;2=On,,
 r,,MocNagrzewnicyWtornej,PostheaterPower,,,4022,1e,,,UIR,,%,
 r,,StatusGWC,EWTStatus,,,4022,1f,,,UIR,0=OpenLow;1=Closed;2=OpenHigh,,
-r,,StatusSystemuPrzeciwzamrozeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
+r,,StatusSystemuPrzeciwzamrozeniowego,FrostStatus,,,4022,16,,,UIR,0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked,,
 r,,StatusWentylatorow,FanStatus,,,4022,11,,,UIR,0=Initializing;1=ConstantFlow;2=ConstantPWM;3=Off;4=Error;5=MassBalance;6=Standby;7=ConstantRPM,,
 r,,TempWewn,InsideTemperature,,,4022,07,,,SIR,10,°C,
 r,,TempZewn,OutsideTemperature,,,4022,08,,,SIR,10,°C,
@@ -64,8 +64,8 @@ r,,UstawieniaOpcjiTemp,OptionTemperature,,,4022,1a,,,SIR,10,°C,
 r,,PowiadomienieOStanieFiltrow,FilterStatus,,,4022,18,,,UIR,0=Clean;1=Dirty,,
 r,,RelativeHumidity,RelativeHumidity,,,4022,20,,,SIR,10,%,
 r,,HumidityBoostState,HumidityBoostState,,,4022,21,,,UIR,0=Error;1=NotInitialized;2=SensorNotActive;3=PowerUpDelay;4=NormalRH;5=BoostRising;6=BoostStable;7=BoostDecending;8=BoostRHLowLevelStable,Pa,
-r,,AktualneCisnienieNawiewu,PressureInlet,,,4022,14,,,UIR,10,Pa,
-r,,AktualneCisnienieWywiewu,PressureExhaust,,,4022,15,,,UIR,10,Pa,
+r,,AktualneCisnienieNawiewu,PressureInlet,,,4022,14,,,SIR,10,Pa,
+r,,AktualneCisnienieWywiewu,PressureExhaust,,,4022,15,,,SIR,10,Pa,
 r,,BledyZlaczaEBus,EBusSyncGenErrorCount,,,4022,64,,,UIR,,,
 r,,StatusCzujnika1CO2,CO2Sensor1Status,,,4022,28,,,UIR,0=Error;1=NotInitialized;2=Idle;3=WarmingUp;4=Running;5=Calibrating;6=SelfTest,,
 r,,PoziomCzujnika1CO2,CO2Sensor1Value,,,4022,29,,,UIR,,ppm,

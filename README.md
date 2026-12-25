@@ -77,7 +77,38 @@ A message is named by the translation of its name in the Brink Service Tool, and
 
  - Sensors of one device that the Service Tool shows under the same name are named by their internal name in every language. These are the temperature and humidity of the two fan sensors and the versions of the modules of Flair and Vitovent 300-W H32S (e.g. `InletFanSensorTemperature`, `SoftwareVersionUIFModule`).
  - A common counter (`4050` `22`-`25`) is left out where the device has a sensor with the same name, e.g. the operating time of Flair (`4022 83`).
- - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are left out. The Service Tool gives them the ID of another sensor, and their real ID is not known.
+ - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are read with `4022 26` and `4022 f3`, which is what the Service Tool sends for them. Its table of sensors gives them the ID of another sensor.
+
+## Messages that follow what the Service Tool does
+The table of sensors in the Service Tool has mistakes, so these messages follow what the tool does with the answer when it shows the value. None of them was compared with a real device. If you have one, please tell us in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions) what it sends.
+
+| Message | Devices | In the files |
+|---|---|---|
+| duct pressures (`4022 14`, `15`) | all units | signed number; as an unsigned one, -0.1 Pa showed as 6553.5 |
+| `WTWActiveFunction`, `HardwareVersionUIFModule` | Flair, Vitovent 300-W H32S | `4022 26` and `4022 f3` |
+| `FilterDaysLeft` | Elan 4, Elan 10 | the device sends hours, shown as days |
+| `EBusAddressing` (`4022 50`) | zone valve, multi room controller, Flair, Vitovent 300-W H32S | four values: address pool group, slave number, master address, slave address |
+| `MRCStatus` | multi room controller | one byte, as the states of the zone valve |
+| `MRCConfigurationStatus` | multi room controller | state of the valve and of the CO2 sensor of each zone |
+| `PresenceSwitches`, `CO2Switches`, `KitchenBoostSwitches`, `BathroomSwitches`, `ValvePositions` (`4022 a1`-`a5`) | multi room controller from SW 1.01.02 | not in the table of sensors at all |
+| `CO2SensorValues` (`4022 a6`) | multi room controller from SW 1.01.03 | the same |
+
+## Known from the Service Tool, but not in the files
+The Service Tool sends more than the files hold. The telegrams below change how a device runs or move its parts, and nobody has reported sending them with ebusd, so they stay out of the files until somebody tries them on a device they can watch. Bytes are hex after the length byte, `hi lo` is a 16-bit number.
+
+| Telegram | Device | What the Service Tool does with it |
+|---|---|---|
+| `40A3 00 ff 00 00` | HRU | "heartbeat". Defined in the tool, never sent by it |
+| `40A1 ff` | zone valve | "heartbeat": the valve answers with the 7 bytes it returns for `ZoneValve`, and the tool reads from them whether it is turning. A read without data moves the valve ([#3](https://github.com/pvyleta/ebusd-brink-hru/issues/3)); `ff` should not, but nobody has tried |
+| `40C2 05 hi lo` | zone valve | turn to an angle of 0-90 degrees. The tool sends it to `0a` and `0b`, where it expects the two valves of a multi room system |
+| `40C2 01 00`, `40C2 01 01` | multi room controller | mode 0 when the tool starts to calibrate, mode 1 when it is done |
+| `40C2 00 xx` | multi room controller | reset |
+| `4080 64 00 01`, `4080 64 00 00` | Renovent Excellent, Sky and the units built like them | service test mode on and off. In it: `65`, `66` PWM of the supply and exhaust fan (0-4000), `6a`, `6b` preheater mode and power, `6c` bypass (1 open, 0 close), `68`, `69` display. `4022 19` reads the buttons (bits: menu, down, up, reset) |
+| `40C4 ...` | Flair, Elan, DecentralAir70 | test mode and tests of fans, bypass and preheater |
+| `40C2 00` | Elan, DecentralAir70, Air Control | soft reset |
+| `40CC 02 01`, `40CC 02 02` | Flair | filter reset and appliance reset. Defined in the tool, never sent by it |
+
+The Service Tool also has a table for Brink Air Control (state of its time program in `4022 a0`-`b0`, settings `4050 a0`-`a2`) and one for the Allure air heater (`4023`-`4027`). There is no file for them: the one Air Control we tried did not answer on its slave address.
 
 ## Messages tried on real units
 The fan and control messages below are not in the Service Tool data. They were decoded from what Brink Air Control sends, and not every unit reacts to them. A unit acknowledges them even when it does nothing.
@@ -87,9 +118,11 @@ The fan and control messages below are not in the Service Tool data. They were d
 | `FanModeAlternative` | `40CB 0101` + mode | Sky300, one Excellent 400 | another Excellent 400 ([#5](https://github.com/pvyleta/ebusd-brink-hru/issues/5)) |
 | `FanModeAlternativeRelease` | `40CB 0100FFFF` | Excellent 400 | Sky300 (nothing visible when sent in High) |
 | `FanModeDemand` | `40A3 01` + mode | Excellent 400 | Sky300 |
-| `FlowDemand` | `40A3 0200` + m³/h | Excellent 400 | Sky300 in control type Standard |
-| `ControlType` | `40A2` + type | Excellent 400 | not tried elsewhere |
+| `FlowDemand` | `40A3 0200` + m³/h | Excellent 400, Sky300 in control type Demand | Sky300 in control type Standard |
+| `ControlType` | `40A2` + type | Excellent 400 (Standard, CO2), Sky300 (Standard, Demand) | not tried elsewhere |
 | `ControlStatus` (read) | `40CA 01` | Excellent 300, Excellent 400, Sky300 | |
+
+Control type Demand (`40A2 03`) is what the Service Tool sets before it sends flow demands while it calibrates a multi room system; it repeats the demand every 50 seconds and never sets the control type back. On the Sky300 the unit kept its flow until the first `FlowDemand`, then ran the exhaust at the demand and the supply with the imbalance setting on top, and `FanMode` read Auto. The demand was still held more than two minutes after the last one; whether it ever times out is not known. Back in Standard the unit ran in Reduced, not in the fan mode it had before.
 
 Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 

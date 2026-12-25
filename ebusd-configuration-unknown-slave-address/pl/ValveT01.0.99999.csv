@@ -27,7 +27,7 @@ w,,ZoneValve,ZoneValve,,,40a1,,,,UCH,0=Both;1=Zone1;2=Zone2,,Zone1 = living zone
 ## Aktualny stan i czujniki ##
 r,,WersjaOprogramowania,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,IDUrzadzenia,DeviceID,,,4022,80,,,UCH,,,
-r,,AdresowanieEBus,EBusAddressing,,,4022,50,,,ULR,,,
+r,,AdresowanieEBus,EBusAddressing,,,4022,50,poolgroup,,UCH,,,,,slavenumber,,UCH,,,,,master,,HEX,,,,,slave,,HEX,,,
 r,,NumerSeryjny,SerialNumber,,,4022,51,,,STR:12,,,
 r,,CzasPracy,OperatingTime,,,4022,83,,,ULR,,h,
 r,,StatusZaworu,ValveStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=NotCalibrated;3=Traveling;4=InPosition;5=Calibrating,,

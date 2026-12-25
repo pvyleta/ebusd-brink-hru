@@ -396,7 +396,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -529,7 +529,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -738,7 +738,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -1137,7 +1137,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -1270,7 +1270,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -1479,7 +1479,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -1726,7 +1726,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -2049,7 +2049,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -2448,7 +2448,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -2771,7 +2771,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -3018,7 +3018,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -3151,7 +3151,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": null,
@@ -3360,7 +3360,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -3683,7 +3683,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -3702,7 +3702,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -4025,7 +4025,7 @@
         "multiplier": "1.0",
         "name": "VentilationMode",
         "unit": "",
-        "values": "0=Off;1=Preset_01;1=Preset_01;2=Preset_02;3=Preset_03;4=Preset_04;5=Preset_05;240=AutoMode"
+        "values": "0=Off;1=Preset_01;2=Preset_02;3=Preset_03;4=Preset_04;5=Preset_05;240=AutoMode"
     },
     {
         "datatype": "UInt16",
@@ -4348,7 +4348,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -4367,7 +4367,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -4709,7 +4709,7 @@
         "multiplier": "1.0",
         "name": "ActiveSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -4823,7 +4823,7 @@
         "multiplier": "1.0",
         "name": "EBusSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -4934,7 +4934,7 @@
         "id": "0x26",
         "last_version": "99999",
         "length": "2",
-        "multiplier": "1.0",
+        "multiplier": "0.041666666666666664",
         "name": "FilterDaysLeft",
         "unit": "",
         "values": ""
@@ -5108,7 +5108,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -5127,7 +5127,7 @@
         "multiplier": "1.0",
         "name": "ActiveSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -5393,7 +5393,7 @@
         "multiplier": "1.0",
         "name": "EBusSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -5504,7 +5504,7 @@
         "id": "0x26",
         "last_version": "99999",
         "length": "2",
-        "multiplier": "1.0",
+        "multiplier": "0.041666666666666664",
         "name": "FilterDaysLeft",
         "unit": "",
         "values": ""
@@ -5678,7 +5678,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -5906,7 +5906,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -6039,7 +6039,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -6248,7 +6248,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -6628,7 +6628,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -6761,7 +6761,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -6970,7 +6970,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -7217,7 +7217,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -7350,7 +7350,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -7559,7 +7559,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -7958,7 +7958,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -8091,7 +8091,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -8300,7 +8300,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -8547,7 +8547,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -8661,7 +8661,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -8851,7 +8851,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -9098,7 +9098,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -9231,7 +9231,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -9440,7 +9440,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -9839,7 +9839,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -9972,7 +9972,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -10181,7 +10181,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -10580,7 +10580,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -10713,7 +10713,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -10922,7 +10922,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -11206,7 +11206,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -11701,7 +11701,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -11771,7 +11771,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -11986,7 +11986,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -12303,13 +12303,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -12612,7 +12612,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -13107,7 +13107,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -13177,7 +13177,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -13392,7 +13392,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -13709,13 +13709,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -14018,7 +14018,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -14513,7 +14513,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -14583,7 +14583,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -14798,7 +14798,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -15115,13 +15115,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -15424,7 +15424,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -15919,7 +15919,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -15989,7 +15989,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -16204,7 +16204,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -16521,13 +16521,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -16830,7 +16830,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -17325,7 +17325,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -17395,7 +17395,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -17610,7 +17610,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -17927,13 +17927,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -18236,7 +18236,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -18731,7 +18731,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -18801,7 +18801,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -19035,7 +19035,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -19352,13 +19352,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -19661,7 +19661,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -20156,7 +20156,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -20226,7 +20226,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -20460,7 +20460,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -20777,13 +20777,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -20874,7 +20874,7 @@
         "first_version": "0",
         "id": "0x82",
         "last_version": "10101",
-        "length": "2",
+        "length": "1",
         "multiplier": "1.0",
         "name": "MRCStatus",
         "unit": "",
@@ -21007,7 +21007,7 @@
         "first_version": "10102",
         "id": "0x82",
         "last_version": "10102",
-        "length": "2",
+        "length": "1",
         "multiplier": "1.0",
         "name": "MRCStatus",
         "unit": "",
@@ -21140,7 +21140,7 @@
         "first_version": "10103",
         "id": "0x82",
         "last_version": "99999",
-        "length": "2",
+        "length": "1",
         "multiplier": "1.0",
         "name": "MRCStatus",
         "unit": "",
@@ -21391,7 +21391,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -21657,7 +21657,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -22037,7 +22037,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -22170,7 +22170,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -22379,7 +22379,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -22626,7 +22626,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -22759,7 +22759,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -22968,7 +22968,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -23367,7 +23367,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -23500,7 +23500,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -23709,7 +23709,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -24108,7 +24108,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -24241,7 +24241,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -24450,7 +24450,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -24697,7 +24697,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -24811,7 +24811,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -25001,7 +25001,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -25248,7 +25248,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -25381,7 +25381,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -25590,7 +25590,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -25989,7 +25989,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -26122,7 +26122,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -26331,7 +26331,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -26787,7 +26787,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -27110,7 +27110,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -27224,7 +27224,7 @@
         "multiplier": "1.0",
         "name": "DispSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -27376,7 +27376,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -27699,7 +27699,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -28098,7 +28098,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -28231,7 +28231,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -28440,7 +28440,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -28839,7 +28839,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -28972,7 +28972,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -29181,7 +29181,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -29580,7 +29580,7 @@
         "multiplier": "1.0",
         "name": "FrostStatus",
         "unit": "",
-        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
+        "values": "0=Initializing;1=NoFrost;17=NoFrost;2=DefrostWait;3=Preheater;18=Preheater;4=Error;255=Error;5=VeluHeater;6=VeluFanCtrl;7=TableFanCtrl;19=TableFanCtrl;8=Sky150Heater;9=FanCtrlFanOff;10=FanCtrlFanRestart;11=FanCtrlCurve1;12=FanCtrlCurve2;13=FanCtrlCurve3;14=FanCtrlCurve4;15=HeaterCoolDown;16=Blocked"
     },
     {
         "datatype": "UInt16",
@@ -29713,7 +29713,7 @@
         "multiplier": "1.0",
         "name": "PerilexPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -29922,7 +29922,7 @@
         "multiplier": "1.0",
         "name": "SwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -30206,7 +30206,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -30701,7 +30701,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -30771,7 +30771,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -30986,7 +30986,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -31303,13 +31303,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -31612,7 +31612,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -32107,7 +32107,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -32177,7 +32177,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -32411,7 +32411,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -32728,13 +32728,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -33037,7 +33037,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -33532,7 +33532,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -33602,7 +33602,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -33817,7 +33817,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -34134,13 +34134,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,
@@ -34443,7 +34443,7 @@
         "length": "4",
         "multiplier": "1.0",
         "name": "EBusAddressing",
-        "unit": "V",
+        "unit": "",
         "values": ""
     },
     {
@@ -34938,7 +34938,7 @@
         "multiplier": "1.0",
         "name": "FlowSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "UInt16",
@@ -35008,7 +35008,7 @@
         "display_name_nl": "Hardwareversie",
         "display_name_pl": "WersjaSprz\u0119tu",
         "first_version": "10101",
-        "id": "0xf1",
+        "id": "0xf3",
         "last_version": "99999",
         "length": "4",
         "multiplier": "1.0",
@@ -35223,7 +35223,7 @@
         "multiplier": "1.0",
         "name": "LocalUIFSwitchPosition",
         "unit": "",
-        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3;"
+        "values": "0=Position_0;1=Position_1;2=Position_2;3=Position_3"
     },
     {
         "datatype": "Int16",
@@ -35540,13 +35540,13 @@
         "display_name_nl": "ActieveFunctieWTW",
         "display_name_pl": "AktywnaFunkcjaWTW",
         "first_version": "10101",
-        "id": "0x25",
+        "id": "0x26",
         "last_version": "99999",
         "length": "2",
         "multiplier": "1.0",
         "name": "WTWActiveFunction",
-        "unit": "Pa",
-        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=MAnual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
+        "unit": "",
+        "values": "0=Standby;1=Bootloader;2=NonBlockingError;3=BlockingError;4=Manual;5=Holiday;6=NightVentilation;7=Party;8=BypassBoost;9=NormalBoost;10=AutoCO2;11=AutoEBus;12=AutoModbus;13=AutoLanWLanPortal;14=AutoLanWLanLocal"
     },
     {
         "datatype": null,

@@ -26,11 +26,16 @@ r,,ErrorHistory,RequestErrorList,,,4090,00,valid,,BI0,0=No;1=Yes,,,,filterwarnin
 ## Curent state and sensors ##
 r,,SoftwareVersion,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,DeviceID,DeviceID,,,4022,80,,,UCH,,,
-r,,EBusAddressing,EBusAddressing,,,4022,50,,,ULR,,,
+r,,EBusAddressing,EBusAddressing,,,4022,50,poolgroup,,UCH,,,,,slavenumber,,UCH,,,,,master,,HEX,,,,,slave,,HEX,,,
 r,,SerialNumber,SerialNumber,,,4022,51,,,STR:12,,,
 r,,OperatingTime,OperatingTime,,,4022,83,,,ULR,,h,
-r,,MRCStatus,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
-r,,MRCConfigurationStatus,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
+r,,MRCStatus,MRCStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
+r,,MRCConfigurationStatus,MRCConfigurationStatus,,,4022,a0,kitchenvalve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,kitchenco2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,,,IGN:2,,,
+r,,PresenceSwitches,PresenceSwitches,,,4022,a1,kitchen,,BI0,0=Off;1=On,,,,unit1,,BI1,0=Off;1=On,,,,unit2,,BI2,0=Off;1=On,,,,unit3,,BI3,0=Off;1=On,,,,unit4,,BI4,0=Off;1=On,,,,unit5,,BI5,0=Off;1=On,,,,unit6,,BI6,0=Off;1=On,,,,,,IGN:1,,,
+r,,CO2Switches,CO2Switches,,,4022,a2,kitchen,,BI0,0=Off;1=On,,,,unit1,,BI1,0=Off;1=On,,,,unit2,,BI2,0=Off;1=On,,,,unit3,,BI3,0=Off;1=On,,,,unit4,,BI4,0=Off;1=On,,,,unit5,,BI5,0=Off;1=On,,,,unit6,,BI6,0=Off;1=On,,,,,,IGN:1,,,
+r,,KitchenBoostSwitches,KitchenBoostSwitches,,,4022,a3,switch1,,BI0,0=Off;1=On,,,,switch2,,BI1,0=Off;1=On,,,,runtime1,,UIR,,,,,runtime2,,UIR,,,
+r,,BathroomSwitches,BathroomSwitches,,,4022,a4,switch1,,BI0,0=Off;1=On,,,,switch2,,BI1,0=Off;1=On,,,,startdelay1,,UIR,,,,,runtime1,,UIR,,,,,startdelay2,,UIR,,,,,runtime2,,UIR,,,
+r,,ValvePositions,ValvePositions,,,4022,a5,kitchen,,BI0:4,,,,,unit1,,BI4:4,,,,,unit2,,BI0:4,,,,,unit3,,BI4:4,,,,,unit4,,BI0:4,,,,,unit5,,BI4:4,,,,,unit6,,BI0:4,,,
 
 ## Configuration parameters ## (values in brackets next to field are definitions of those fields values from Brink Service Tool.)
 r,,EBusGroupNumber,EBusGroupNumber,,,4050,d0,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:8],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]

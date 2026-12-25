@@ -84,6 +84,21 @@ manual_current_to_converter = {
 
 manual_current_to_converter_unused = copy.deepcopy(manual_current_to_converter)
 
+# The table of sensors in the Service Tool (the ParameterDataModel files this script reads) has copy and paste mistakes. These are put right
+# by what the Service Tool does when it shows the sensor (WTWDataItemManager for the telegram, the ActualState view models for the answer).
+# The ID in the table belongs to another sensor of the same device (0x25 exhaust fan PWM, 0xf1 hardware version of the base module),
+# and ebusd stops reading a file at a second message with the same telegram. Not read from a real device.
+sensor_id_sent: dict[str, int] = {'CurrentWTWActiveFunction': 0x26, 'CurrentHardwareVersionUIFModule': 0xf3}
+# The unit in the table is the one of the sensor the line was copied from (Pa, V)
+sensor_without_unit: list[str] = ['CurrentWTWActiveFunction', 'CurrentEBusAddressing']
+
+
+def corrected(sensor: Sensor) -> Sensor:
+    sensor.id = sensor_id_sent.get(sensor.name_current, sensor.id)
+    if sensor.name_current in sensor_without_unit:
+        sensor.unit = ''
+    return sensor
+
 # Ensures that the CMD read length matches the converters. Turns out, we found few bugs in our and Brink code as well this way.
 def check_converter(sensor: Sensor, device_name: str):
     assert sensor.converter
@@ -112,6 +127,17 @@ def check_converter(sensor: Sensor, device_name: str):
     elif device_name == 'ValveT01' and sensor.name_current in ['CurrentValveStatus', 'CurrentValvePosition', 'CurrentRunDirection', 'CurrentConfigurationValid']:
         sensor.converter.length = 1
         sensor.converter.type = "UCH"
+        sensor.converter_match = "patched"
+    # The same for the status of the multi room controller: the Service Tool shows it only when the answer has one byte. Not read from a real controller.
+    elif device_name == 'MultiRoomCtrlT01' and sensor.name_current == 'CurrentMRCStatus':
+        sensor.converter = copy.deepcopy(sensor.converter)
+        sensor.converter.length = 1
+        sensor.converter.type = "UCH"
+        sensor.converter_match = "patched"
+    # The Service Tool divides the value by 24 and rounds up before it shows the days left, so these devices send hours. Not read from a real device.
+    elif device_name in ['Elan4', 'Elan10'] and sensor.name_current == 'CurrentFilterDaysLeft':
+        sensor.converter = copy.deepcopy(sensor.converter)
+        sensor.converter.multiplier = 1 / 24
         sensor.converter_match = "patched"
 
 
@@ -176,7 +202,7 @@ def get_dict_devices_sensor(
                     print(f'Command {command.cmd} pbsb {command.pbsb} - skipping')
                     continue
 
-                sensors.append(Sensor(int(m.group('id'), 16), m.group('name'), name_current, name_param, value_type_dict[m.group('unit')], int(m.group('update_rate')), command))
+                sensors.append(corrected(Sensor(int(m.group('id'), 16), m.group('name'), name_current, name_param, value_type_dict[m.group('unit')], int(m.group('update_rate')), command)))
 
             # We need to check separately for flair/elan/decentral/vitovent units that have different definition
             # this._currentBypassSenseLevel = new ParameterData("parameterDescriptionBypassSenseLevel", "m3/h", (ushort) 2, FlairEBusCommands.CmdReadActualBypassSenseLevel.Cmd);
@@ -213,7 +239,7 @@ def get_dict_devices_sensor(
                     continue
                 
 
-                sensors.append(Sensor(int(command.id, 16), m.group('name'), name_current, name_param, value_type_dict[m.group('unit')], int(m.group('update_rate')), command))
+                sensors.append(corrected(Sensor(int(command.id, 16), m.group('name'), name_current, name_param, value_type_dict[m.group('unit')], int(m.group('update_rate')), command)))
 
             dict_devices_sensor[device_version] = sensors
 
