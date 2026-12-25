@@ -272,6 +272,47 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # - ParameterHeartBeatTimeout = "405001D2";
 ]
 
+# Sensors (4022) whose answer holds more than one value, by their Service Tool name. The fields are what the views of the Service Tool
+# take from the answer (ActualState view models); none of them was read from a real device.
+ON_OFF = '0=Off;1=On'
+MRC_DEVICE_STATUS = '0=NotInConfig;1=NotFound;2=Error;3=OK'
+MRC_ZONES = ['kitchen'] + [f'unit{number}' for number in range(1, 7)]
+
+sensor_fields: dict[str, list[Field]] = {
+    # Four bytes: the address pool group and the slave number of the device (the parameters EBusGroupNumber and EBusSlaveNumber),
+    # then its master and its slave address on the bus
+    'EBusAddressing': [Field('poolgroup', 'UCH', 1, 1.0, '', ''), Field('slavenumber', 'UCH', 1, 1.0, '', ''),
+                       Field('master', 'HEX', 1, 1.0, '', ''), Field('slave', 'HEX', 1, 1.0, '', '')],
+    # Nine bytes. One byte per zone (kitchen, unit 1-6): the low four bits are the state of its valve, the high four bits the one of
+    # its CO2 sensor. The Service Tool does not use the last two bytes.
+    'MRCConfigurationStatus': [field for zone in MRC_ZONES for field in (Field(f'{zone}valve', 'BI0:4', 0, 1.0, MRC_DEVICE_STATUS, ''),
+                                                                         Field(f'{zone}co2', 'BI4:4', 0, 1.0, MRC_DEVICE_STATUS, ''))]
+                              + [Field('', 'IGN:2', 2, 1.0, '', '')],
+}
+
+# Sensors of the multi room controller that the Service Tool reads in its views but does not have in its table of sensors, each with the
+# first software version whose view reads it. Names and fields follow the views; the units of the times are not known.
+# None of them was read from a real controller.
+brink_multi_room_sensors_list: list[tuple[int, EbusMessage]] = [
+    # Two bytes each; bits 0-6 of the first are kitchen and unit 1-6, the second is not used. PresenceSwitches are the presence switches of
+    # the zones, CO2Switches the presence as the CO2 sensors see it (the Service Tool calls both a switch).
+    (10102, EbusMessage('PresenceSwitches', 'PresenceSwitches', 0x4022, 0xa1, 'r',
+                        [Field(zone, f'BI{bit}', 0, 1.0, ON_OFF, '') for bit, zone in enumerate(MRC_ZONES)] + [Field('', 'IGN:1', 1, 1.0, '', '')])),
+    (10102, EbusMessage('CO2Switches', 'CO2Switches', 0x4022, 0xa2, 'r',
+                        [Field(zone, f'BI{bit}', 0, 1.0, ON_OFF, '') for bit, zone in enumerate(MRC_ZONES)] + [Field('', 'IGN:1', 1, 1.0, '', '')])),
+    (10102, EbusMessage('KitchenBoostSwitches', 'KitchenBoostSwitches', 0x4022, 0xa3, 'r',
+                        [Field('switch1', 'BI0', 0, 1.0, ON_OFF, ''), Field('switch2', 'BI1', 0, 1.0, ON_OFF, ''),
+                         Field('runtime1', 'UIR', 2, 1.0, '', ''), Field('runtime2', 'UIR', 2, 1.0, '', '')])),
+    (10102, EbusMessage('BathroomSwitches', 'BathroomSwitches', 0x4022, 0xa4, 'r',
+                        [Field('switch1', 'BI0', 0, 1.0, ON_OFF, ''), Field('switch2', 'BI1', 0, 1.0, ON_OFF, ''),
+                         Field('startdelay1', 'UIR', 2, 1.0, '', ''), Field('runtime1', 'UIR', 2, 1.0, '', ''),
+                         Field('startdelay2', 'UIR', 2, 1.0, '', ''), Field('runtime2', 'UIR', 2, 1.0, '', '')])),
+    # Four bytes with four bits per zone, the low four bits first; the last four bits are not used
+    (10102, EbusMessage('ValvePositions', 'ValvePositions', 0x4022, 0xa5, 'r',
+                        [Field(zone, 'BI4:4' if index % 2 else 'BI0:4', 0, 1.0, '', '') for index, zone in enumerate(MRC_ZONES)])),
+    (10103, EbusMessage('CO2SensorValues', 'CO2SensorValues', 0x4022, 0xa6, 'r', [Field(zone, 'UIR', 2, 1.0, '', 'ppm') for zone in MRC_ZONES])),
+]
+
 # Zone valve (ValveT01, slave 0x09 on the bus with Excellent 400). Sniffed from Brink Air Control 510498, verified with Air Control disconnected
 # (commands sent from master address 0x31). One data byte selects the zone; the valve answers with 7 bytes 00 SS 01 00 ZZ PP MM, where
 # SS = 03 moving / 04 stopped, ZZ = zone (the one it is leaving while it moves), PP = position as in ValvePosition, MM = 01 while moving.

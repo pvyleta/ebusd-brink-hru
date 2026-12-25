@@ -77,7 +77,21 @@ A message is named by the translation of its name in the Brink Service Tool, and
 
  - Sensors of one device that the Service Tool shows under the same name are named by their internal name in every language. These are the temperature and humidity of the two fan sensors and the versions of the modules of Flair and Vitovent 300-W H32S (e.g. `InletFanSensorTemperature`, `SoftwareVersionUIFModule`).
  - A common counter (`4050` `22`-`25`) is left out where the device has a sensor with the same name, e.g. the operating time of Flair (`4022 83`).
- - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are left out. The Service Tool gives them the ID of another sensor, and their real ID is not known.
+ - `WTWActiveFunction` and `HardwareVersionUIFModule` of Flair and Vitovent 300-W H32S are read with `4022 26` and `4022 f3`, which is what the Service Tool sends for them. Its table of sensors gives them the ID of another sensor.
+
+## Messages that follow what the Service Tool does
+The table of sensors in the Service Tool has mistakes, so these messages follow what the tool does with the answer when it shows the value. None of them was compared with a real device. If you have one, please tell us in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions) what it sends.
+
+| Message | Devices | In the files |
+|---|---|---|
+| duct pressures (`4022 14`, `15`) | all units | signed number; as an unsigned one, -0.1 Pa showed as 6553.5 |
+| `WTWActiveFunction`, `HardwareVersionUIFModule` | Flair, Vitovent 300-W H32S | `4022 26` and `4022 f3` |
+| `FilterDaysLeft` | Elan 4, Elan 10 | the device sends hours, shown as days |
+| `EBusAddressing` (`4022 50`) | zone valve, multi room controller, Flair, Vitovent 300-W H32S | four values: address pool group, slave number, master address, slave address |
+| `MRCStatus` | multi room controller | one byte, as the states of the zone valve |
+| `MRCConfigurationStatus` | multi room controller | state of the valve and of the CO2 sensor of each zone |
+| `PresenceSwitches`, `CO2Switches`, `KitchenBoostSwitches`, `BathroomSwitches`, `ValvePositions` (`4022 a1`-`a5`) | multi room controller from SW 1.01.02 | not in the table of sensors at all |
+| `CO2SensorValues` (`4022 a6`) | multi room controller from SW 1.01.03 | the same |
 
 ## Messages tried on real units
 The fan and control messages below are not in the Service Tool data. They were decoded from what Brink Air Control sends, and not every unit reacts to them. A unit acknowledges them even when it does nothing.

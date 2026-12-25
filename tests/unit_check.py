@@ -195,7 +195,7 @@ class UnitCheck:
         fields = [field for field in message['fielddefs'] if field['slave']]
         if any(field['isbits'] for field in fields):
             # fields of bits share bytes, so they are not compared one by one, but as the whole line ebusd shows
-            if isinstance(found, Command) and found.shown is not None:
+            if found.shown is not None:
                 shown, _ = self.exchange(f'read -f -c {message["circuit"]} {message["name"]}')
                 self.counts['reads'] += 1
                 if shown != found.shown:

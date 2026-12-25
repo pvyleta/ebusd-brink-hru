@@ -24,11 +24,11 @@ r,,GespeicherteFehler,RequestErrorList,,,4090,00,valid,,BI0,0=No;1=Yes,,,,filter
 ## Aktueller Zustand und Sensoren ##
 r,,SoftwareVersion,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,GeraeteID,DeviceID,,,4022,80,,,UCH,,,
-r,,EBusAdressierung,EBusAddressing,,,4022,50,,,ULR,,,
+r,,EBusAdressierung,EBusAddressing,,,4022,50,poolgroup,,UCH,,,,,slavenumber,,UCH,,,,,master,,HEX,,,,,slave,,HEX,,,
 r,,Seriennummer,SerialNumber,,,4022,51,,,STR:12,,,
 r,,Betriebsdauer,OperatingTime,,,4022,83,,,ULR,,h,
-r,,MRCStatus,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
-r,,MRCKonfigurationsstatus,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
+r,,MRCStatus,MRCStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
+r,,MRCKonfigurationsstatus,MRCConfigurationStatus,,,4022,a0,kitchenvalve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,kitchenco2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,,,IGN:2,,,
 
 ## Konfigurationsparameter ## (Werte in Klammern neben dem Feld sind Definitionen dieser Feldwerte aus dem Brink Service Tool.)
 r,,NummerEBusGruppe,EBusGroupNumber,,,4050,d0,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:8],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]

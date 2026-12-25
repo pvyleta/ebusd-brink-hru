@@ -23,6 +23,7 @@ Give file names after the options to check only those. `--no-mqtt` leaves out th
 The simulated device (`brink_unit.py`) does not learn anything from the CSV files:
 
 - sensors (`4022`) and parameters (`4050`, `4080`) with their type, multiplier and limits come from `dump/`, the data parsed from the Brink Service Tool, for the software version of the file;
+- sensors that the Service Tool reads in its views but has not in its table of sensors are listed in `VIEW_SENSORS` in `brink_unit.py`, with a made-up answer of the length the tool expects;
 - all other telegrams are listed in `COMMANDS` in `brink_unit.py`. Only telegrams that somebody saw on a real device belong there.
 
 The device does not answer a telegram it does not know, so a new message outside of the Service Tool data fails until its telegram is added to `COMMANDS`, with a note where it was seen. That is on purpose: a message nobody tried on a device is how the zone valve got a "read" that moved it.

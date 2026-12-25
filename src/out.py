@@ -11,7 +11,7 @@ from parameter import Parameter
 from known_devices import known_devices
 from co2_sensor import CO2Sensor, co2_sensors, co2_level_message, co2_limit_messages
 from sw_version import sw_version_to_friendly_str
-from ebus_message import multiplier_to_divider, range_from_limits, csv_fields, brink_wtw_commands_list, brink_valve_commands_list, unique_message_names, assert_unique_messages, MSG_TYPE_READ
+from ebus_message import multiplier_to_divider, range_from_limits, csv_fields, brink_wtw_commands_list, brink_valve_commands_list, brink_multi_room_sensors_list, sensor_fields, unique_message_names, assert_unique_messages, MSG_TYPE_READ
 from parse_xaml import get_name, get_message_name
 from comments_translations import translations
 
@@ -19,16 +19,10 @@ DEPRECATED_DIR = "ebusd-configuration-deprecated"
 DUMP_DIR = "dump"
 DEVICES_UNKNOWN_DIR = "ebusd-configuration-unknown-slave-address"
 DEVICES_KNOWN_DIR = "ebusd-configuration-known-slave-address"
+LATEST_VERSION = 99999  # the files for a known slave address are for the latest software
 # The first line of a file names the columns for ebusd; a line starting with # would not count. The columns from *name on repeat for every field.
 # ebusd older than 25.1 does not know the range column and ignores it.
 CSV_HEADER = 'type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comment,range\n'
-
-
-# The Service Tool gives these sensors of the Flair and Vitovent 300-W H32S devices the ID of another sensor of the same device, and ebusd
-# stops reading a file at a second message with the same telegram. The IDs next to them show which of the two is wrong: 0x24/0x25 are the
-# PWM values of the two fans, 0xf0/0xf1 the software and hardware version of the base module. The real IDs of these two are not known
-# (0xf3 is the gap between the UIF module versions, but nobody has read it from a device), so they are left out of the files.
-SENSORS_WITH_ID_OF_ANOTHER_SENSOR = {'WTWActiveFunction': 0x25, 'HardwareVersionUIFModule': 0xf1}
 
 
 SensorDump = namedtuple('SensorDump', ['device_name', 'first_version', 'last_version', 'name', 'display_name_en', 'display_name_de', 'display_name_es', 'display_name_fr', 'display_name_it', 'display_name_nl', 'display_name_pl', 'id', 'unit', 'datatype', 'multiplier', 'values', 'length'])
@@ -103,14 +97,8 @@ def sensor_name(sensor: Sensor) -> str:
     return sensor.name_current.removeprefix('Current')
 
 
-# The sensors that go to a file
-def listed_sensors(sensors: list[Sensor]) -> list[Sensor]:
-    return [sensor for sensor in sensors if SENSORS_WITH_ID_OF_ANOTHER_SENSOR.get(sensor_name(sensor)) != sensor.id]
-
-
-# Message names of listed_sensors(sensors), in the same order
+# Message names of the sensors, in the same order
 def sensor_message_names(sensors: list[Sensor], language: str) -> list[str]:
-    sensors = listed_sensors(sensors)
     return unique_message_names(
         [get_message_name('parameterDescription' + sensor.name_description, language) for sensor in sensors],
         [get_name('parameterDescription' + sensor.name_description, 'en') for sensor in sensors],
@@ -120,6 +108,10 @@ def sensor_message_names(sensors: list[Sensor], language: str) -> list[str]:
 def csv_line_sensor(sensor: Sensor, message_name: str, device_name: str, slave_address: str) -> str:
     # type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
     assert sensor.converter
+    if fields := sensor_fields.get(sensor_name(sensor)):
+        columns = [[field.name, '', field.datatype, field.values, field.unit, field.comment, field.range] for field in fields]
+        return f'r,{device_name},{message_name},{sensor_name(sensor)},,{slave_address},4022,{sensor.id:02x}{csv_fields(columns)}\n'
+
     values = sensor.converter.values
     type = sensor.converter.type
     
@@ -173,8 +165,18 @@ def convert_to_ebus_datatype(datatype: str) -> str:
 
 def csv_from_sensors(sensors: list[Sensor], language: str, device_name: str = '', slave_address = ''):
     file_str = ""
-    for sensor, message_name in zip(listed_sensors(sensors), sensor_message_names(sensors, language)):
+    for sensor, message_name in zip(sensors, sensor_message_names(sensors, language)):
         file_str += csv_line_sensor(sensor, message_name, device_name, slave_address, )
+    return file_str
+
+
+# Sensors that are not in the table of sensors of the Service Tool, for a device with this software version or newer
+def csv_from_extra_sensors(device_name: str, first_version: int, language: str) -> str:
+    file_str = ""
+    if device_name == 'MultiRoomCtrlT01':
+        for since_version, msg in brink_multi_room_sensors_list:
+            if first_version >= since_version:
+                file_str += msg.dump(language)
     return file_str
 
 
@@ -233,6 +235,7 @@ def csv_known_device(sensors: list[Sensor], parameters: list[Parameter], device_
     file_str += csv_common_commands(device_name, language, {name.lower() for name in sensor_message_names(sensors, language)})
     file_str += translations[language]['COMMENT_CURRENT_STATE']
     file_str += csv_from_sensors(sensors, language)
+    file_str += csv_from_extra_sensors(device_name, LATEST_VERSION, language)
     file_str += translations[language]['COMMENT_PARAMETERS']
     file_str += csv_from_parameters(parameters, language, True)
     return file_str
@@ -295,6 +298,7 @@ def write_unknown_address_devices(device_models: dict[str, DeviceModel], languag
                         if version_range.contains(subversion):
                             file_str += translations[language]['COMMENT_CURRENT_STATE']
                             file_str += csv_from_sensors(sensors, language)
+                            file_str += csv_from_extra_sensors(device_name, subversion.first_version, language)
                     for version_range, parameters in device_model.parameters.items():
                         if version_range.contains(subversion):
                             file_str += translations[language]['COMMENT_PARAMETERS']

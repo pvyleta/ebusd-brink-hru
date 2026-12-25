@@ -70,6 +70,8 @@ CASES = [
          replace('r,,OutsideTemperature,', 'r,,InsideTemperature,'), 'duplicate name'),
     Case('unsigned type for a value that can be negative', SKY300,
          in_line('r,,FixedImbalance,', 'SIR', 'UIR'), 'reads 65436'),
+    Case('a duct pressure read as an unsigned number', SKY300,
+         in_line('r,,ActualInletPressure,', 'SIR,10,Pa', 'UIR,10,Pa'), 'reads 6541.6'),
     Case('wrong divisor', SKY300,
          in_line('r,,BypassTemperature,', 'SIR,10,', 'SIR,100,'), 'reads 2.4'),
     Case('two sensors with swapped IDs', SKY300,

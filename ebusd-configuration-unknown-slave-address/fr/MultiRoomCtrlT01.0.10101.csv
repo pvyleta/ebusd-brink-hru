@@ -24,11 +24,11 @@ r,,HistoriqueDesErreurs,RequestErrorList,,,4090,00,valid,,BI0,0=No;1=Yes,,,,filt
 ## État actuel et capteurs ##
 r,,VersionDuLogiciel,SoftwareVersion,,,4022,00,,,STR:13,,,
 r,,IdentifiantDuPeripherique,DeviceID,,,4022,80,,,UCH,,,
-r,,AdressageEBus,EBusAddressing,,,4022,50,,,ULR,,,
+r,,AdressageEBus,EBusAddressing,,,4022,50,poolgroup,,UCH,,,,,slavenumber,,UCH,,,,,master,,HEX,,,,,slave,,HEX,,,
 r,,NumeroDeSerie,SerialNumber,,,4022,51,,,STR:12,,,
 r,,TempsDeFonctionnement,OperatingTime,,,4022,83,,,ULR,,h,
-r,,EtatMRC,MRCStatus,,,4022,82,,,UIR,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
-r,,StatutDeConfigurationMRC,MRCConfigurationStatus,,,4022,a0,,,HEX:9,,,
+r,,EtatMRC,MRCStatus,,,4022,82,,,UCH,0=Error;1=NotInitialized;2=Idle;3=PowerUp;4=Running,,
+r,,StatutDeConfigurationMRC,MRCConfigurationStatus,,,4022,a0,kitchenvalve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,kitchenco2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit1co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit2co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit3co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit4co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit5co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6valve,,BI0:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,unit6co2,,BI4:4,0=NotInConfig;1=NotFound;2=Error;3=OK,,,,,,IGN:2,,,
 
 ## Paramètres de configuration ## (les valeurs entre parenthèses à côté du champ sont des définitions de ces valeurs de champ du Brink Service Tool.)
 r,,NumeroGroupeEBus,EBusGroupNumber,,,4050,d0,,,UIR,,,,,min,,UIR,,,[min:1],,max,,UIR,,,[max:8],,step,,UIR,,,[step:1],,default,,UIR,,,[default:1]
