@@ -20,8 +20,8 @@ type,circuit,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,unit,comm
 
 ## GEMEENSCHAPPELIJKE HRU COMMANDO'S ## (WTWCommands.cs - Sommige zijn mogelijk niet van toepassing op dit apparaat, gebruik met voorzichtigheid)
 w,,FabrieksinstellingenInstellen,FactoryReset,,,40ff,466163746f72795265736574
-w,,ResetMeldingen,ResetNotifications,,,4091,,,,UIR,0x0100=Errors;0x0001=Filter;0x0101=ErrorsAndFilter;0x0000=NoResetRequested,,NoResetRequested is a dummy message doing nothing. It might be useful for integration in MQTT and HA automation. ErrorsAndFilter seems not working for me - but is specified.
-r,,FoutHistorie,RequestErrorList,,,4090,,,,HEX:18,,,
+w,,ResetMeldingen,ResetNotifications,,,4091,,,,U3R,0x000001=Errors;0x000100=Filter;0x000101=ErrorsAndFilter;0x000000=NoResetRequested,,Resets the error list or the filter warning of this device. NoResetRequested does nothing and can be the idle state of a select in Home Assistant. ErrorsAndFilter was not tried on a device.
+r,,FoutHistorie,RequestErrorList,,,4090,00,valid,,BI0,0=No;1=Yes,,,,filterwarning,,BI2,0=No;1=Yes,,,,slaves,,UCH,,,,,device,,UCH,,,0 = this device; 1-9 = slave device,,error1,,UCH,,,,,error2,,UCH,,,,,error3,,UCH,,,,,error4,,UCH,,,,,error5,,UCH,,,,,error6,,UCH,,,,,error7,,UCH,,,,,error8,,UCH,,,,,error9,,UCH,,,,,error10,,UCH,,,,,status1,,BI0:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status2,,BI4:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status3,,BI0:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status4,,BI4:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status5,,BI0:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status6,,BI4:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status7,,BI0:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status8,,BI4:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status9,,BI0:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,,,status10,,BI4:4,0=None;1=NotActive;2=Active;3=ActiveBlocking,,
 
 ## Huidige staat en sensoren ##
 r,,SoftwareVersie,SoftwareVersion,,,4022,00,,,STR:13,,,
