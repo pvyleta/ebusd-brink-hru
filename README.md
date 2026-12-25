@@ -93,6 +93,34 @@ The fan and control messages below are not in the Service Tool data. They were d
 
 Sky300 means a Sky300 Basic with SW S1.08.18. If you try one of these on another unit, please tell us the result in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
 
+## What Brink Air Control sends
+Recorded on a Sky300 Basic (SW S1.08.18) with a Brink Air Control connected next to ebusd. The Air Control is master `1F`.
+
+| When | Telegram | |
+|---|---|---|
+| all the time | `0704` to about 80 addresses in turn, four tries each | looks for devices at `00`, `08`-`0E`, `12`, `18`-`1E`, `20`-`2F`, `32`, `34`, `38`-`3E`, `40`-`5E`, `78`, `7C`-`87` |
+| after it found the unit | reads `4050` `01` `02` `03` `21` and `4022 00`, writes `4080 01` | flow of the four modes and SW version; it wrote the flow of mode 1 back with the value it had read |
+| every 5 s | `4022 01` | reads `FanMode` |
+| every 31 s | `40CB 0101` + mode, then `40CA 01` | `FanModeAlternative` with the mode of its timer programme, then `ControlStatus` |
+| once at start | `40A3 01` + mode + `0000` | `FanModeDemand`; the unit answers 11 bytes, `15 20 00 00 00 MM 00 00 04 00 00`, where `MM` followed the fan mode (3 in High, 1 in Reduced) |
+| every 5 min | `4090 00` | reads the error list |
+| Info screen | `4022` `00` `07` `08` `0E` `16` `14` `15` `0B` `0C` `20` `29` `2B` `2D` `2F` | SW version, temperatures, bypass, frost, pressures, flows, RH, CO2 sensors 1-4 |
+| Installer, Device settings | `4050` `01`-`04` `07`-`1B` `21` `30`-`3C` `3F`-`44` and `05` `1E` `4A`-`4F` `61` `62` `74` | reads only. The Sky300 answers `05` (1, limits 0-1) and `1E` (0), which the Service Tool does not list for it, and `FF` bytes for `4A`-`4F`, `61`, `62` and `74` |
+
+It did not send `40A1` or `FanModeAlternativeRelease` there. Because it repeats its fan mode every 31 s, a mode written by ebusd in between lasts half a minute at most while the Air Control is connected.
+
+The unit itself (master `37`) sends `40A0` + supply and extract flow setting (two bytes each, m³/h) every 5 s to the addresses `56`-`5E` in turn, for linked units. Nothing answers when there are none.
+
+## Recording the bus with ebusd
+ebusd can record every telegram on the bus, also the ones between other devices and the ones it has no definition for. `ebusctl raw` switches it on and off while ebusd runs; nothing is sent to the bus. The log then holds lines like `[bus notice] <1f3c40cb040101000125000200012d00`. [tools/decode_raw.py](tools/decode_raw.py) turns such a log into one line per telegram with sender, target, command, data and answer, checks the CRCs and adds the message names of the CSV files you give it:
+
+```sh
+python3 tools/decode_raw.py ebusd.log --csv 3c.Sky300.csv --not-from 31 --summary   # each telegram of the other masters once, with counts
+python3 tools/decode_raw.py ebusd.log --from 1f --max-repeat 12                     # timeline of one master without its periodic telegrams
+```
+
+If you record a Brink controller, note the time of each thing you press, and share what you find in [Discussions](https://github.com/pvyleta/ebusd-brink-hru/discussions).
+
 ## Limits of written values
 Writable numbers carry their limits from the Brink Service Tool in the `range` column, in the unit of the value (e.g. `15-35:0.5` for the bypass temperature). ebusd 25.1 and newer refuse a write outside of these limits and pass min, max and step on to Home Assistant; older versions ignore the column. The limits belong to the SW version the file is made for, so with a file from `ebusd-configuration-known-slave-address` (latest SW, 'Plus' variant) they may differ from your unit. The `min` and `max` fields of the read message show what your unit reports itself.
 

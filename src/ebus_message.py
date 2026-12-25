@@ -192,9 +192,11 @@ brink_wtw_commands_list: list[EbusMessage] = [
     # Verified on Renovent Excellent 400 without Air Control, where neither FanMode nor FanModeAlternative had any effect: https://github.com/pvyleta/ebusd-brink-hru/issues/5
     # Did not work on Sky300 (again on 2026-12-24: Sky300 Basic, S1.08.18, control type Standard - acknowledged, mode unchanged).
     # Air Control in CO2 mode overrides it with its own periodic 40A3 02 demand.
+    # The Sky300 answers 11 bytes: 15 20 00 00 00 MM 00 00 04 00 00. MM followed the fan mode (03 in High, 01 right after Air Control set Reduced), the rest is not understood.
     EbusMessage('FanModeDemand', 'parameterDescriptionFanMode', 0x40a3, 0x01, 'w', [Field('', 'UCH', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Worked on an Excellent 400 where the other two fan mode messages had no effect; did not work on Sky300'), Field('', 'IGN:2', 2, 1.0, '', '')], 'Demand'),
     
     # This one does not reset after one minute, at least in my Sky300 with latest SW; this is the message sent by Brink AirControl wall panel
+    # (recorded on Sky300 Basic S1.08.18 on 2026-12-25: every 31 s with the mode of its timer programme, each time followed by a read of ControlStatus)
     EbusMessage('FanModeAlternative', 'parameterDescriptionFanMode', 0x40cb, 0x0101, 'w', [Field('', 'UIR', 1, 1.0, '0=Holiday;1=Reduced;2=Normal;3=High', '', 'Does not reset after one minute with Sky300 with latest SW; this message is sent by Brink AirControl wall panel')], 'Alternative'),
 
     # Releases the fixed mode set by FanModeAlternative (first byte after the ID 0x01 is an 'enable' flag: 01 = fixed mode, 00 = release with mode 0xffff).
@@ -228,6 +230,7 @@ brink_wtw_commands_list: list[EbusMessage] = [
 
     # ## Control Commands - No further knowledge of meaning, or list of compatible units
     # w,,ApplianceCascade,ApplianceCascade,,,40A0,,,,HEX:4,,,
+    #    -> a Sky300 sends it itself every 5 s to the slaves 56..5E in turn (linked units): supply and extract flow setting, two bytes each (0050005a = 80 / 90 m3/h)
     # w,,ApplianceStatus,ApplianceStatus,,,40A1,,,,HEX:6,,,
 
     # # WTWCommandControlMode_HandleResponse sends 0x03 - can we figure out the meaning?
