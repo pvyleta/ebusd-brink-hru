@@ -93,6 +93,24 @@ The table of sensors in the Service Tool has mistakes, so these messages follow 
 | `PresenceSwitches`, `CO2Switches`, `KitchenBoostSwitches`, `BathroomSwitches`, `ValvePositions` (`4022 a1`-`a5`) | multi room controller from SW 1.01.02 | not in the table of sensors at all |
 | `CO2SensorValues` (`4022 a6`) | multi room controller from SW 1.01.03 | the same |
 
+## Known from the Service Tool, but not in the files
+The Service Tool sends more than the files hold. The telegrams below change how a device runs or move its parts, and nobody has reported sending them with ebusd, so they stay out of the files until somebody tries them on a device they can watch. Bytes are hex after the length byte, `hi lo` is a 16-bit number.
+
+| Telegram | Device | What the Service Tool does with it |
+|---|---|---|
+| `40A2 03` | HRU | control type 3. Sent before the flow demands below, when the tool sets the air flow of the unit while it calibrates a multi room system. `ControlType` offers only 0 and 2 |
+| `40A3 02 ff hi lo` | HRU | air flow demand in m³/h; the unit answers with 11 bytes. `FlowDemand` sends `02 00` |
+| `40A3 00 ff 00 00` | HRU | "heartbeat", repeated between the flow demands |
+| `40A1 ff` | zone valve | "heartbeat": the valve answers with the 7 bytes it returns for `ZoneValve`, and the tool reads from them whether it is turning. A read without data moves the valve ([#3](https://github.com/pvyleta/ebusd-brink-hru/issues/3)); `ff` should not, but nobody has tried |
+| `40C2 05 hi lo` | zone valve | turn to an angle of 0-90 degrees. The tool sends it to `0a` and `0b`, where it expects the two valves of a multi room system |
+| `40C2 01 00` / `40C2 00 xx` | multi room controller | mode 0 while the tool calibrates / reset |
+| `4080 64 00 01`, `4080 64 00 00` | Renovent Excellent, Sky and the units built like them | service test mode on and off. In it: `65`, `66` PWM of the supply and exhaust fan (0-4000), `6a`, `6b` preheater mode and power, `6c` bypass (1 open, 0 close), `68`, `69` display. `4022 19` reads the buttons (bits: menu, down, up, reset) |
+| `40C4 ...` | Flair, Elan, DecentralAir70 | test mode and tests of fans, bypass and preheater |
+| `40C2 00` | Elan, DecentralAir70, Air Control | soft reset |
+| `40CC 02 01`, `40CC 02 02` | Flair | filter reset and appliance reset. Defined in the tool, never sent by it |
+
+The Service Tool also has a table for Brink Air Control (state of its time program in `4022 a0`-`b0`, settings `4050 a0`-`a2`) and one for the Allure air heater (`4023`-`4027`). There is no file for them: the one Air Control we tried did not answer on its slave address.
+
 ## Messages tried on real units
 The fan and control messages below are not in the Service Tool data. They were decoded from what Brink Air Control sends, and not every unit reacts to them. A unit acknowledges them even when it does nothing.
 
