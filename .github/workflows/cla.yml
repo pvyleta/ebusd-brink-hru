@@ -1,23 +1,23 @@
-# Asks everyone but the owner of this repository to agree to the CLA (CLA_FILE below) before their pull request is
-# merged. The pull request gets the commit status "CLA": red until its author posts PHRASE as a comment, then green.
-# The comments on the pull request are the record; nothing is stored elsewhere. Pull requests of the owner and of bots
-# are skipped.
+# Asks everyone but the owner of this repository to agree to the CLA (CLA_FILE below). The pull request gets the commit
+# status "CLA": red until its author posts PHRASE as a comment, then green. The status says what to do and links to the
+# text as it was then. Nobody can edit or delete a status, so it is also the record. Pull requests of the owner and of
+# bots are skipped.
 #
-# pull_request_target gives the token write access also for a pull request from a fork. That is safe only because this
-# job never checks out or runs anything from the pull request. Keep it that way.
+# Anybody can start this job, so its token can do nothing but set a status, and it never checks out or runs anything
+# from the pull request. Keep both that way.
 name: CLA
 
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
   issue_comment:
-    types: [created, edited]
+    types: [created, edited, deleted]
 
 permissions: {}
 
 jobs:
   cla:
-    # On a comment: only one by the author of an open pull request, and an edit only by the author too.
+    # On a comment: only what the author of an open pull request does with their own comment.
     if: >-
       (github.event_name == 'pull_request_target'
       && github.event.pull_request.user.login != github.repository_owner
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      pull-requests: write # the comments
+      pull-requests: read
       statuses: write
     concurrency:
       group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
@@ -43,35 +43,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number || github.event.issue.number }}
-          CLA_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/CLA.md # the text as it is now
+          CLA_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/CLA.md
           PHRASE: I have read the CLA and I agree to it
         run: |
           pull=$(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
           read -r sha author <<<"$pull"
-          gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' | jq -s . >comments.json
 
-          # The phrase has to be a whole line: neither a quote of the request ("> ...") nor "..., except clause 2"
-          # is an agreement. Spaces, bold or code marks and a full stop around it are fine.
-          signed=$(jq -r --arg author "$author" --arg phrase "$PHRASE" '
-            [.[] | select(.user.login == $author)
-              | select(.body | split("\n") | any(gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase)))
-              | "\(.html_url) \(.updated_at)"] | first // ""' comments.json)
-          read -r signed_url signed_at <<<"$signed" || true
-
-          comment_once() { # marker, text
-            jq -e --arg marker "$1" 'any(.[]; .user.login == "github-actions[bot]" and (.body | contains($marker)))' \
-              comments.json >/dev/null || gh api "repos/$REPO/issues/$PR/comments" -f body="$1"$'\n'"$2" --silent
-          }
+          # The phrase has to be a whole line: neither a quote of it ("> ...") nor "..., except clause 2" is an
+          # agreement. Spaces, bold or code marks and a full stop around it are fine.
+          signed=$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' |
+            jq -rs --arg author "$author" --arg phrase "$PHRASE" '
+              [.[] | select(.user.login == $author)
+                | select(.body | split("\n") | any(gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase)))
+                | .updated_at] | first // ""')
 
           if [[ -n "$signed" ]]; then
-            state=success description="$author agreed to the CLA"
-            # This comment is the record: it names the text and the sentence, also if the author deletes theirs.
-            comment_once '<!-- cla:signed -->' \
-              "$author [agreed]($signed_url) to the [CLA]($CLA_URL) at $signed_at with \"$PHRASE\". Thank you!"
+            state=success description="$author agreed to the CLA at $signed"
           else
-            state=failure description="$author has not agreed to the CLA yet"
-            comment_once '<!-- cla:request -->' \
-              "Thank you for the pull request! Before it can be merged, please read the [CLA]($CLA_URL) and post this as a comment:"$'\n\n'"\`\`\`"$'\n'"$PHRASE"$'\n'"\`\`\`"
+            state=failure description="Read the CLA (Details), then comment: $PHRASE"
           fi
           gh api "repos/$REPO/statuses/$sha" -f context=CLA -f state="$state" -f description="$description" \
             -f target_url="$CLA_URL" --silent
