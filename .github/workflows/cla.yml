@@ -1,0 +1,71 @@
+# Asks everyone but the owner of this repository to agree to the CLA (CLA_FILE below) before their pull request is
+# merged. The pull request gets the commit status "CLA": red until its author posts PHRASE as a comment, then green.
+# The comments on the pull request are the record; nothing is stored elsewhere. Pull requests of the owner and of bots
+# are skipped.
+#
+# pull_request_target gives the token write access also for a pull request from a fork. That is safe only because this
+# job never checks out or runs anything from the pull request. Keep it that way.
+name: CLA
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  cla:
+    # On a comment: only one by the author of an open pull request.
+    if: >-
+      (github.event_name == 'pull_request_target'
+      && github.event.pull_request.user.login != github.repository_owner
+      && github.event.pull_request.user.type != 'Bot')
+      || (github.event_name == 'issue_comment'
+      && github.event.issue.pull_request
+      && github.event.issue.state == 'open'
+      && github.event.comment.user.id == github.event.issue.user.id
+      && github.event.issue.user.login != github.repository_owner
+      && github.event.issue.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # the comments
+      statuses: write
+    concurrency:
+      group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      - name: Check for the author's agreement
+        shell: bash # with pipefail
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          CLA_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CLA.md
+          PHRASE: I have read the CLA and I agree to it
+        run: |
+          read -r sha author < <(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
+          gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' | jq -s . >comments.json
+
+          # The phrase has to start a line, so that quoting the request ("> ...") does not count as agreeing.
+          signed=$(jq -r --arg author "$author" --arg phrase "$PHRASE" '
+            [.[] | select(.user.login == $author)
+              | select(.body | split("\n") | any(ascii_downcase | ltrimstr("**") | startswith($phrase | ascii_downcase)))
+              | .html_url] | first // ""' comments.json)
+
+          comment_once() { # marker, text
+            jq -e --arg marker "$1" 'any(.[]; .user.login == "github-actions[bot]" and (.body | contains($marker)))' \
+              comments.json >/dev/null || gh api "repos/$REPO/issues/$PR/comments" -f body="$1"$'\n'"$2" --silent
+          }
+
+          if [[ -n "$signed" ]]; then
+            state=success description="$author agreed to the CLA"
+            comment_once '<!-- cla:signed -->' "$author [agreed]($signed) to the [CLA]($CLA_URL). Thank you!"
+          else
+            state=failure description="$author has not agreed to the CLA yet"
+            comment_once '<!-- cla:request -->' \
+              "Thank you for the pull request! Before it can be merged, please read the [CLA]($CLA_URL) and post this as a comment:"$'\n\n'"\`\`\`"$'\n'"$PHRASE"$'\n'"\`\`\`"
+          fi
+          gh api "repos/$REPO/statuses/$sha" -f context=CLA -f state="$state" -f description="$description" \
+            -f target_url="$CLA_URL" --silent
