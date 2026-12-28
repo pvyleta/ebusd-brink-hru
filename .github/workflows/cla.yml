@@ -11,13 +11,13 @@ on:
   pull_request_target:
     types: [opened, reopened, synchronize]
   issue_comment:
-    types: [created]
+    types: [created, edited]
 
 permissions: {}
 
 jobs:
   cla:
-    # On a comment: only one by the author of an open pull request.
+    # On a comment: only one by the author of an open pull request, and an edit only by the author too.
     if: >-
       (github.event_name == 'pull_request_target'
       && github.event.pull_request.user.login != github.repository_owner
@@ -26,6 +26,7 @@ jobs:
       && github.event.issue.pull_request
       && github.event.issue.state == 'open'
       && github.event.comment.user.id == github.event.issue.user.id
+      && github.event.sender.id == github.event.issue.user.id
       && github.event.issue.user.login != github.repository_owner
       && github.event.issue.user.type != 'Bot')
     runs-on: ubuntu-latest
@@ -45,13 +46,15 @@ jobs:
           CLA_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CLA.md
           PHRASE: I have read the CLA and I agree to it
         run: |
-          read -r sha author < <(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
+          pull=$(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
+          read -r sha author <<<"$pull"
           gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' | jq -s . >comments.json
 
-          # The phrase has to start a line, so that quoting the request ("> ...") does not count as agreeing.
+          # The phrase has to be a whole line: neither a quote of the request ("> ...") nor "..., except clause 2"
+          # is an agreement. Spaces, bold or code marks and a full stop around it are fine.
           signed=$(jq -r --arg author "$author" --arg phrase "$PHRASE" '
             [.[] | select(.user.login == $author)
-              | select(.body | split("\n") | any(ascii_downcase | ltrimstr("**") | startswith($phrase | ascii_downcase)))
+              | select(.body | split("\n") | any(gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase)))
               | .html_url] | first // ""' comments.json)
 
           comment_once() { # marker, text
