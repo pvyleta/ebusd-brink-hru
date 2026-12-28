@@ -1,0 +1,66 @@
+# Asks everyone but the owner of this repository to agree to the CLA (CLA_FILE below). The pull request gets the commit
+# status "CLA": red until its author posts PHRASE as a comment, then green. The status says what to do and links to the
+# text as it was then. Nobody can edit or delete a status, so it is also the record. Pull requests of the owner and of
+# bots are skipped.
+#
+# Anybody can start this job, so its token can do nothing but set a status, and it never checks out or runs anything
+# from the pull request. Keep both that way.
+name: CLA
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions: {}
+
+jobs:
+  cla:
+    # On a comment: only what the author of an open pull request does with their own comment.
+    if: >-
+      (github.event_name == 'pull_request_target'
+      && github.event.pull_request.user.login != github.repository_owner
+      && github.event.pull_request.user.type != 'Bot')
+      || (github.event_name == 'issue_comment'
+      && github.event.issue.pull_request
+      && github.event.issue.state == 'open'
+      && github.event.comment.user.id == github.event.issue.user.id
+      && github.event.sender.id == github.event.issue.user.id
+      && github.event.issue.user.login != github.repository_owner
+      && github.event.issue.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+      statuses: write
+    concurrency:
+      group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      - name: Check for the author's agreement
+        shell: bash # with pipefail
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          CLA_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/CLA.md
+          PHRASE: I have read the CLA and I agree to it
+        run: |
+          pull=$(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
+          read -r sha author <<<"$pull"
+
+          # The phrase has to be the whole comment: neither "..., except clause 2" nor a quote of it under
+          # "I don't agree to" counts. Spaces, bold or code marks and a full stop around it are fine.
+          signed=$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' |
+            jq -rs --arg author "$author" --arg phrase "$PHRASE" '
+              [.[] | select(.user.login == $author)
+                | select(.body | gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase))
+                | .updated_at] | first // ""')
+
+          if [[ -n "$signed" ]]; then
+            state=success description="$author agreed to the CLA at $signed"
+          else
+            state=failure description="Read the CLA (Details), then comment: $PHRASE"
+          fi
+          gh api "repos/$REPO/statuses/$sha" -f context=CLA -f state="$state" -f description="$description" \
+            -f target_url="$CLA_URL" --silent
