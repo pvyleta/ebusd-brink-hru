@@ -49,12 +49,12 @@ jobs:
           pull=$(gh api "repos/$REPO/pulls/$PR" --jq '"\(.head.sha) \(.user.login)"')
           read -r sha author <<<"$pull"
 
-          # The phrase has to be a whole line: neither a quote of it ("> ...") nor "..., except clause 2" is an
-          # agreement. Spaces, bold or code marks and a full stop around it are fine.
+          # The phrase has to be the whole comment: neither "..., except clause 2" nor a quote of it under
+          # "I don't agree to" counts. Spaces, bold or code marks and a full stop around it are fine.
           signed=$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[]' |
             jq -rs --arg author "$author" --arg phrase "$PHRASE" '
               [.[] | select(.user.login == $author)
-                | select(.body | split("\n") | any(gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase)))
+                | select(.body | gsub("^[\\s*`]+|[\\s*`.]+$"; "") | ascii_downcase == ($phrase | ascii_downcase))
                 | .updated_at] | first // ""')
 
           if [[ -n "$signed" ]]; then
